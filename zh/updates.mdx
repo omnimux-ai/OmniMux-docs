@@ -9,6 +9,33 @@ rss: true
 
 分页：**第 1 页** · [第 2 页](/zh/updates/page-2) · [第 3 页](/zh/updates/page-3)
 
+<a id="2026-12-20-seedance-2-6"></a>
+
+<Update label="2026 年 12 月 20 日" tags={["新模型", "视频"]} rss={{ title: "Seedance 2.6（720p/1080p/4K）与 Seedance 2.6 Flash（720p/1080p）上线" }}>
+
+  ## Seedance 2.6 与 Seedance 2.6 Flash
+
+  **Seedance 2.6（`seedance-2-6`）** 与 **Seedance 2.6 Flash（`seedance-2-6-flash`）** 现已上线 OmniMux。
+
+  ### Seedance 2.6（`seedance-2-6`）
+
+  - **分辨率：** `720p`、`1080p` 与 `4k`（不再支持 `480p`）。
+  - **能力：** 4 至 30 秒时长（`default` 支持 `-1` 自动时长），最多 30 张参考图、10 段参考视频与 10 段参考音频，并在 `default` 分组支持 `video_edit` 与 `video_extend`。
+  - **分组：** 经济档 `seedance-2-6-720p-eco`（无参考视频）、全能档 `seedance-2-6-720p-plus` / `seedance-2-6-1080p-plus`（全模态参考）与 `default`（`4k`、`video_edit`、`video_extend` 与 `-1` 自动时长需使用 `default`）。
+
+  ### Seedance 2.6 Flash（`seedance-2-6-flash`）
+
+  - **分辨率：** `720p` 与 `1080p`（不支持 `480p` 与 `4k`）。
+  - **能力：** 4 至 30 秒时长（`default` 支持 `-1` 自动时长），最多 10 张参考图、5 段参考视频与 5 段参考音频，并在 `default` 分组支持 `video_edit` 与 `video_extend`。
+  - **分组：** `auto` 分组按 `resolution` 自动路由至 `seedance-2-6-flash-720p` 或 `seedance-2-6-flash-1080p`；如需 `video_edit`、`video_extend` 或 `-1` 自动时长，请使用 `default`。
+
+  ### 链接
+
+  - [Seedance 2.6 文档](/zh/api-reference/video-series/models/seedance-2-6)
+  - [Seedance 2.6 Flash 文档](/zh/api-reference/video-series/models/seedance-2-6-flash)
+
+</Update>
+
 <a id="2026-12-16-public-asset-shuffle"></a>
 
 <Update label="2026 年 12 月 16 日" tags={["能力更新", "平台"]} rss={{ title: "公共素材随机排序" }}>
@@ -1073,20 +1100,6 @@ rss: true
   ### 链接
 
   - [文档](/zh/api-reference/account/usage-log-export)
-
-</Update>
-
-<a id="2026-10-15-video-plugin-compatibility"></a>
-
-<Update label="2026 年 10 月 15 日" tags={["平台", "视频"]} rss={{ title: "视频插件时长与上传兼容" }}>
-
-  只有已安装插件声明能力且模型说明允许时，自动时长（`-1`）才会被接受。预扣使用支持的最长时长，完成后结算报告的实际用量；正数时长仍遵循模型各自限制。
-
-  插件表单上传采用转发请求实际生成的内容边界。本次不改变角色工作台参考规则（动作迁移输入 2 至 30 秒、对象替换输入 4 至 30 秒、成片 4 至 30 整数秒）、媒体检查或上传上限，也不代表新视频模型启用或上架。
-
-  ### 链接
-
-  - [文档](/zh/faqs/features)
 
 </Update>
 

@@ -2,9 +2,58 @@
   "schema_version": 1,
   "page": 3,
   "page_size": 50,
-  "total": 105,
+  "total": 106,
   "total_pages": 3,
   "items": [
+    {
+      "id": "2026-05-20-omni-flash",
+      "published_at": "2026-05-20",
+      "type": "model_launch",
+      "modality": [
+        "video"
+      ],
+      "title": {
+        "en": "Omni Flash — duration video family",
+        "zh": "Omni Flash — 时长视频族"
+      },
+      "summary": {
+        "en": "Omni Flash and duration SKUs on OmniMux.",
+        "zh": "Omni Flash 及按时长 SKU 已在 OmniMux 可调用。"
+      },
+      "models": [
+        "gemini-omni-flash"
+      ],
+      "tags": [
+        "video"
+      ],
+      "links": [
+        {
+          "label": {
+            "en": "Omni Flash",
+            "zh": "Omni Flash"
+          },
+          "href": {
+            "en": "/en/api-reference/video-series/models/gemini-omni-flash",
+            "zh": "/zh/api-reference/video-series/models/gemini-omni-flash"
+          }
+        },
+        {
+          "label": {
+            "en": "Video task poll",
+            "zh": "视频任务查询"
+          },
+          "href": {
+            "en": "/en/api-reference/tasks/video-task",
+            "zh": "/zh/api-reference/tasks/video-task"
+          }
+        }
+      ],
+      "body": {
+        "en": "## Omni Flash\n\n**Omni Flash** (`gemini-omni-flash`) is available on OmniMux for fast video generation.\n\n### Model\n\n- **Model ID:** `gemini-omni-flash`\n- **API:** `POST /v1/video/generations` + poll `GET /v1/video/generations/{task_id}`",
+        "zh": "## Omni Flash\n\n**Omni Flash**（`gemini-omni-flash`）已在 OmniMux 可调用，用于快速视频生成。\n\n### 模型\n\n- **模型 ID：** `gemini-omni-flash`\n- **调用：** `POST /v1/video/generations` + 轮询 `GET /v1/video/generations/{task_id}`"
+      },
+      "schema_version": 1
+    },
     {
       "id": "2026-05-20-veo-3-1",
       "published_at": "2026-05-20",

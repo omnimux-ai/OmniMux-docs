@@ -9,6 +9,20 @@ rss: true
 
 分页：[第 1 页](/zh/updates) · **第 2 页** · [第 3 页](/zh/updates/page-3)
 
+<a id="2026-10-15-video-plugin-compatibility"></a>
+
+<Update label="2026 年 10 月 15 日" tags={["平台", "视频"]} rss={{ title: "视频插件时长与上传兼容" }}>
+
+  只有已安装插件声明能力且模型说明允许时，自动时长（`-1`）才会被接受。预扣使用支持的最长时长，完成后结算报告的实际用量；正数时长仍遵循模型各自限制。
+
+  插件表单上传采用转发请求实际生成的内容边界。本次不改变角色工作台参考规则（动作迁移输入 2 至 30 秒、对象替换输入 4 至 30 秒、成片 4 至 30 整数秒）、媒体检查或上传上限，也不代表新视频模型启用或上架。
+
+  ### 链接
+
+  - [文档](/zh/faqs/features)
+
+</Update>
+
 <a id="2026-10-15-plugin-request-compatibility"></a>
 
 <Update label="2026 年 10 月 15 日" tags={["平台", "文本"]} rss={{ title: "插件请求兼容与转换流结算" }}>
@@ -1227,26 +1241,6 @@ rss: true
   ### 链接
 
   - [MiniMax 完整参数](/zh/api-reference/text-series/minimax/complete)
-
-</Update>
-
-<a id="2026-05-20-omni-flash"></a>
-
-<Update label="2026 年 5 月 20 日" tags={["新模型", "视频"]} rss={{ title: "Omni Flash — 时长视频族" }}>
-
-  ## Omni Flash
-
-  **Omni Flash**（`gemini-omni-flash`）已在 OmniMux 可调用，用于快速视频生成。
-
-  ### 模型
-
-  - **模型 ID：** `gemini-omni-flash`
-  - **调用：** `POST /v1/video/generations` + 轮询 `GET /v1/video/generations/{task_id}`
-
-  ### 链接
-
-  - [Omni Flash](/zh/api-reference/video-series/models/gemini-omni-flash)
-  - [视频任务查询](/zh/api-reference/tasks/video-task)
 
 </Update>
 
