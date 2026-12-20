@@ -5,7 +5,7 @@ description: "Seedance 2.6 Flash 高速多模态视频生成（model `seedance-2
 api: "POST https://api.omnimux.ai/v1/video/generations"
 ---
 
-- 创建：`POST /v1/video/generations`，`model` 固定为 `seedance-2-6-flash`
+- 创建：`POST /v1/video/generations` 或 `POST /v1/videos`，`model` 固定为 `seedance-2-6-flash`
 - 异步任务：用返回的 `task_id` 查询 [查询视频任务](/zh/api-reference/tasks/video-task)
 - 支持 `720p` 与 `1080p` 分辨率（不支持 `480p` 与 `4k`）、4 至 30 秒时长（`default` 分组支持 `-1` 自动时长）、同步音画及多模态参考（图片最多 10 张、视频最多 5 段、音频最多 5 段）
 - 分组说明：使用 `auto` 分组时网关按 `resolution` 自动路由至 `seedance-2-6-flash-720p` 或 `seedance-2-6-flash-1080p`；如需视频编辑（`video_edit`）、视频延长（`video_extend`）或 `-1` 自动时长，请选用 `default` 分组
@@ -69,7 +69,7 @@ Base URL：`https://api.omnimux.ai`
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
 | `task_id` | string | 任务 id，用于轮询 |
-| `status` | string | 如 `pending` / `processing` / `completed` |
+| `status` | string | 如 `queued` / `pending` / `processing` / `completed` |
 
 轮询字段见 [查询视频任务](/zh/api-reference/tasks/video-task)。错误见右栏与 [错误码](/zh/faqs/connection-usage)。
 
@@ -126,7 +126,7 @@ curl --request POST \
 
 ```json 403
 {
-  "error": { "message": "Model not allowed", "type": "permission_error", "code": "forbidden" }
+  "error": { "message": "Forbidden", "type": "permission_error", "code": "forbidden" }
 }
 ```
 

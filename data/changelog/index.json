@@ -13,12 +13,12 @@
         "video"
       ],
       "title": {
-        "en": "Seedance 2.6 and Seedance 2.6 Flash Available with 720p, 1080p, and 4K",
-        "zh": "Seedance 2.6 与 Seedance 2.6 Flash 上线，支持 720p、1080p 与 4K"
+        "en": "Seedance 2.6 (720p, 1080p, 4K) and Seedance 2.6 Flash (720p, 1080p)",
+        "zh": "Seedance 2.6（720p/1080p/4K）与 Seedance 2.6 Flash（720p/1080p）上线"
       },
       "summary": {
-        "en": "Seedance 2.6 (seedance-2-6) and Seedance 2.6 Flash (seedance-2-6-flash) are now available on POST /v1/video/generations and POST /v1/videos with 4-30s durations, synchronized audio, multimodal references, and video edit/extend modes. 480p is not supported on 2.6 models.",
-        "zh": "Seedance 2.6（seedance-2-6）与 Seedance 2.6 Flash（seedance-2-6-flash）现已上线 POST /v1/video/generations 与 POST /v1/videos，支持 4 至 30 秒时长、同步音频、多模态参考与视频编辑/延长，2.6 系列不再支持 480p。"
+        "en": "Seedance 2.6 (seedance-2-6: 720p, 1080p, 4K) and Seedance 2.6 Flash (seedance-2-6-flash: 720p, 1080p) are now available on POST /v1/video/generations and POST /v1/videos with 4-30s durations, synchronized audio, multimodal references, and video edit/extend modes. 480p is not supported on 2.6 models, and 4K is available on seedance-2-6 only.",
+        "zh": "Seedance 2.6（seedance-2-6：720p、1080p、4K）与 Seedance 2.6 Flash（seedance-2-6-flash：720p、1080p）现已上线 POST /v1/video/generations 与 POST /v1/videos，支持 4 至 30 秒时长、同步音频、多模态参考与视频编辑/延长。2.6 系列不再支持 480p，4K 仅支持 seedance-2-6。"
       },
       "models": [
         "seedance-2-6",

@@ -70,7 +70,7 @@ Base URL：`https://api.omnimux.ai`
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
 | `task_id` | string | 任务 id，用于轮询 |
-| `status` | string | 如 `pending` / `processing` / `completed` |
+| `status` | string | 如 `queued` / `pending` / `processing` / `completed` |
 
 轮询字段见 [查询视频任务](/zh/api-reference/tasks/video-task)。错误见右栏与 [错误码](/zh/faqs/connection-usage)。
 
@@ -127,7 +127,7 @@ curl --request POST \
 
 ```json 403
 {
-  "error": { "message": "Model not allowed", "type": "permission_error", "code": "forbidden" }
+  "error": { "message": "Forbidden", "type": "permission_error", "code": "forbidden" }
 }
 ```
 
