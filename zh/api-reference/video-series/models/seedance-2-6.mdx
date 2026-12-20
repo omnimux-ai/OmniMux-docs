@@ -8,7 +8,7 @@ api: "POST https://api.omnimux.ai/v1/video/generations"
 - 创建：`POST /v1/video/generations`（或 OpenAI 兼容视频分组上的 `POST /v1/videos`），`model` 固定为 `seedance-2-6`
 - 异步任务：用返回的 `task_id` 查询 [查询视频任务](/zh/api-reference/tasks/video-task)
 - 支持 `720p`、`1080p` 与 `4k` 分辨率（不支持 `480p`）、4 至 30 秒时长（`default` 分组支持 `-1` 自动时长）、同步音画及全模态参考（最多 30 张图片、10 段视频、10 段音频）
-- 分组说明：经济档 `seedance-2-6-720p-eco` / `seedance-2-6-1080p-eco` 不支持参考视频；全能档 `seedance-2-6-720p-plus` / `seedance-2-6-1080p-plus` 支持含参考视频的全模态生成；如需 `4k`、`video_edit`、`video_extend` 或 `-1` 自动时长，请选用 `default` 分组
+- 分组说明：经济档 `seedance-2-6-720p-eco` 不支持参考视频；全能档 `seedance-2-6-720p-plus` / `seedance-2-6-1080p-plus` 支持含参考视频的全模态生成；如需 `4k`、`video_edit`、`video_extend` 或 `-1` 自动时长，请选用 `default` 分组
 - 产物 URL 请及时落盘（上游链接可能有时效）
 
 ## 身份

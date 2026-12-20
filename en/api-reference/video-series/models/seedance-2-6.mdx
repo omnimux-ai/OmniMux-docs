@@ -8,7 +8,7 @@ api: "POST https://api.omnimux.ai/v1/video/generations"
 - Create: `POST /v1/video/generations` (or `POST /v1/videos` on OpenAI-compatible video groups) with `model` set to `seedance-2-6`
 - Async: poll [Video task](/en/api-reference/tasks/video-task) with the returned `task_id`
 - Supports `720p`, `1080p`, and `4k` output (`480p` is not supported), 4-30s durations (`-1` auto-duration on `default`), synchronized audio, and multimodal references (up to 30 images, 10 videos, 10 audios)
-- Groups: select `seedance-2-6-720p-eco` or `seedance-2-6-1080p-eco` for economy routes (no reference video), `seedance-2-6-720p-plus` or `seedance-2-6-1080p-plus` for full multimodal reference routes, or `default` for `4k`, `video_edit`, `video_extend`, and `-1` auto-duration
+- Groups: select `seedance-2-6-720p-eco` for economy routes (no reference video), `seedance-2-6-720p-plus` or `seedance-2-6-1080p-plus` for full multimodal reference routes, or `default` for `4k`, `video_edit`, `video_extend`, and `-1` auto-duration
 - Persist result URLs promptly (upstream links may expire)
 
 ## Identity
