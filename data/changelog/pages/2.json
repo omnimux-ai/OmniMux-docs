@@ -2,9 +2,47 @@
   "schema_version": 1,
   "page": 2,
   "page_size": 50,
-  "total": 105,
+  "total": 106,
   "total_pages": 3,
   "items": [
+    {
+      "id": "2026-10-15-video-plugin-compatibility",
+      "published_at": "2026-10-15",
+      "type": "platform",
+      "modality": [
+        "video",
+        "platform"
+      ],
+      "title": {
+        "en": "Video plugin duration and upload compatibility",
+        "zh": "视频插件时长与上传兼容"
+      },
+      "summary": {
+        "en": "Automatic duration remains opt-in per installed plugin and model contract; character-workbench media limits remain in force.",
+        "zh": "自动时长仍以已安装插件及模型说明允许为前提，角色工作台媒体限制继续有效。"
+      },
+      "models": [],
+      "tags": [
+        "compatibility"
+      ],
+      "links": [
+        {
+          "label": {
+            "en": "Documentation",
+            "zh": "文档"
+          },
+          "href": {
+            "en": "/en/faqs/features",
+            "zh": "/zh/faqs/features"
+          }
+        }
+      ],
+      "body": {
+        "en": "Automatic duration (`-1`) is accepted only by an installed plugin that declares the capability and a model contract that permits it. Reservation uses the supported maximum and completion settles reported usage. Positive durations retain their model-specific limits.\n\nPlugin multipart uploads use the body boundary generated for the forwarded request. This does not change the character workbench’s reference rules (2–30-second motion-transfer input, 4–30-second object-swap input and 4–30-whole-second output), media checks, or upload limits, and does not launch or enable a video model.",
+        "zh": "只有已安装插件声明能力且模型说明允许时，自动时长（`-1`）才会被接受。预扣使用支持的最长时长，完成后结算报告的实际用量；正数时长仍遵循模型各自限制。\n\n插件表单上传采用转发请求实际生成的内容边界。本次不改变角色工作台参考规则（动作迁移输入 2 至 30 秒、对象替换输入 4 至 30 秒、成片 4 至 30 整数秒）、媒体检查或上传上限，也不代表新视频模型启用或上架。"
+      },
+      "schema_version": 1
+    },
     {
       "id": "2026-10-15-plugin-request-compatibility",
       "published_at": "2026-10-15",
@@ -2258,55 +2296,6 @@
       "body": {
         "en": "## MiniMax M3\n\n**MiniMax M3** is now available on OmniMux Chat Completions.\n\n### New model\n\n- **Model ID:** `minimax-m3`\n- **API:** `https://api.omnimux.ai/v1`",
         "zh": "## MiniMax M3\n\n**MiniMax M3** 现已通过 Chat Completions 在 OmniMux 可调用。\n\n### 新模型\n\n- **模型 ID：** `minimax-m3`\n- **API：** `https://api.omnimux.ai/v1`"
-      },
-      "schema_version": 1
-    },
-    {
-      "id": "2026-05-20-omni-flash",
-      "published_at": "2026-05-20",
-      "type": "model_launch",
-      "modality": [
-        "video"
-      ],
-      "title": {
-        "en": "Omni Flash — duration video family",
-        "zh": "Omni Flash — 时长视频族"
-      },
-      "summary": {
-        "en": "Omni Flash and duration SKUs on OmniMux.",
-        "zh": "Omni Flash 及按时长 SKU 已在 OmniMux 可调用。"
-      },
-      "models": [
-        "gemini-omni-flash"
-      ],
-      "tags": [
-        "video"
-      ],
-      "links": [
-        {
-          "label": {
-            "en": "Omni Flash",
-            "zh": "Omni Flash"
-          },
-          "href": {
-            "en": "/en/api-reference/video-series/models/gemini-omni-flash",
-            "zh": "/zh/api-reference/video-series/models/gemini-omni-flash"
-          }
-        },
-        {
-          "label": {
-            "en": "Video task poll",
-            "zh": "视频任务查询"
-          },
-          "href": {
-            "en": "/en/api-reference/tasks/video-task",
-            "zh": "/zh/api-reference/tasks/video-task"
-          }
-        }
-      ],
-      "body": {
-        "en": "## Omni Flash\n\n**Omni Flash** (`gemini-omni-flash`) is available on OmniMux for fast video generation.\n\n### Model\n\n- **Model ID:** `gemini-omni-flash`\n- **API:** `POST /v1/video/generations` + poll `GET /v1/video/generations/{task_id}`",
-        "zh": "## Omni Flash\n\n**Omni Flash**（`gemini-omni-flash`）已在 OmniMux 可调用，用于快速视频生成。\n\n### 模型\n\n- **模型 ID：** `gemini-omni-flash`\n- **调用：** `POST /v1/video/generations` + 轮询 `GET /v1/video/generations/{task_id}`"
       },
       "schema_version": 1
     }

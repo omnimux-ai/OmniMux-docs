@@ -2,9 +2,61 @@
   "schema_version": 1,
   "page": 1,
   "page_size": 50,
-  "total": 105,
+  "total": 106,
   "total_pages": 3,
   "items": [
+    {
+      "id": "2026-12-20-seedance-2-6",
+      "published_at": "2026-12-20",
+      "type": "model_launch",
+      "modality": [
+        "video"
+      ],
+      "title": {
+        "en": "Seedance 2.6 and Seedance 2.6 Flash Available with 720p, 1080p, and 4K",
+        "zh": "Seedance 2.6 与 Seedance 2.6 Flash 上线，支持 720p、1080p 与 4K"
+      },
+      "summary": {
+        "en": "Seedance 2.6 (seedance-2-6) and Seedance 2.6 Flash (seedance-2-6-flash) are now available on POST /v1/video/generations and POST /v1/videos with 4-30s durations, synchronized audio, multimodal references, and video edit/extend modes. 480p is not supported on 2.6 models.",
+        "zh": "Seedance 2.6（seedance-2-6）与 Seedance 2.6 Flash（seedance-2-6-flash）现已上线 POST /v1/video/generations 与 POST /v1/videos，支持 4 至 30 秒时长、同步音频、多模态参考与视频编辑/延长，2.6 系列不再支持 480p。"
+      },
+      "models": [
+        "seedance-2-6",
+        "seedance-2-6-flash"
+      ],
+      "tags": [
+        "video",
+        "bytedance",
+        "seedance"
+      ],
+      "links": [
+        {
+          "label": {
+            "en": "Seedance 2.6 Reference",
+            "zh": "Seedance 2.6 文档"
+          },
+          "href": {
+            "en": "/en/api-reference/video-series/models/seedance-2-6",
+            "zh": "/zh/api-reference/video-series/models/seedance-2-6"
+          }
+        },
+        {
+          "label": {
+            "en": "Seedance 2.6 Flash Reference",
+            "zh": "Seedance 2.6 Flash 文档"
+          },
+          "href": {
+            "en": "/en/api-reference/video-series/models/seedance-2-6-flash",
+            "zh": "/zh/api-reference/video-series/models/seedance-2-6-flash"
+          }
+        }
+      ],
+      "body": {
+        "en": "## Seedance 2.6 and Seedance 2.6 Flash\n\n**Seedance 2.6 (`seedance-2-6`)** and **Seedance 2.6 Flash (`seedance-2-6-flash`)** are now available on OmniMux.\n\n### Seedance 2.6 (`seedance-2-6`)\n\n- **Resolutions:** `720p`, `1080p`, and `4k` (`480p` is not supported).\n- **Capabilities:** 4-30s durations (`-1` auto-duration on `default`), up to 30 images, 10 videos, and 10 audio clips, plus `video_edit` and `video_extend` on `default`.\n- **Groups:** `seedance-2-6-720p-eco` / `seedance-2-6-1080p-eco` (no reference video), `seedance-2-6-720p-plus` / `seedance-2-6-1080p-plus` (full multimodal reference), and `default`.\n\n### Seedance 2.6 Flash (`seedance-2-6-flash`)\n\n- **Resolutions:** `720p` and `1080p` (`480p` and `4k` are not supported).\n- **Capabilities:** 4-30s durations (`-1` auto-duration on `default`), up to 10 images, 5 videos, and 5 audio clips, plus `video_edit` and `video_extend` on `default`.\n- **Groups:** `auto` routes by `resolution` to `seedance-2-6-flash-720p` or `seedance-2-6-flash-1080p`.",
+        "zh": "## Seedance 2.6 与 Seedance 2.6 Flash\n\n**Seedance 2.6（`seedance-2-6`）** 与 **Seedance 2.6 Flash（`seedance-2-6-flash`）** 现已上线 OmniMux。\n\n### Seedance 2.6（`seedance-2-6`）\n\n- **分辨率：** `720p`、`1080p` 与 `4k`（不再支持 `480p`）。\n- **能力：** 4 至 30 秒时长（`default` 支持 `-1` 自动时长），最多 30 张参考图、10 段参考视频与 10 段参考音频，并在 `default` 分组支持 `video_edit` 与 `video_extend`。\n- **分组：** 经济档 `seedance-2-6-720p-eco` / `seedance-2-6-1080p-eco`（无参考视频）、全能档 `seedance-2-6-720p-plus` / `seedance-2-6-1080p-plus`（全模态参考）与 `default`。\n\n### Seedance 2.6 Flash（`seedance-2-6-flash`）\n\n- **分辨率：** `720p` 与 `1080p`（不支持 `480p` 与 `4k`）。\n- **能力：** 4 至 30 秒时长（`default` 支持 `-1` 自动时长），最多 10 张参考图、5 段参考视频与 5 段参考音频，并在 `default` 分组支持 `video_edit` 与 `video_extend`。\n- **分组：** `auto` 分组按 `resolution` 自动路由至 `seedance-2-6-flash-720p` 或 `seedance-2-6-flash-1080p`。"
+      },
+      "schema_version": 1
+    },
     {
       "id": "2026-12-16-public-asset-shuffle",
       "published_at": "2026-12-16",
@@ -2209,44 +2261,6 @@
       "body": {
         "en": "User-API usage export is separate from model generation APIs. It exports the authenticated user’s own visible logs as newline-delimited JSON, followed by a terminal success/count object. An HTTP 200 or partial records alone do not establish completion. Export availability is operator-controlled, each account has one concurrent export, and the configured time-range limit does not set retention or delete logs.\n\nGemini schemas that cannot fit its legacy typed schema can use original JSON Schema on compatible v1beta or Vertex AI routes; older routes may lose unsupported constraints. Thinking settings are matched to the exact model, not a universal effort budget. No catalog activation or pricing change is claimed.\n\nBrowser chat history and settings are isolated per account. Legacy shared records remain in the original browser without automatic loading, assignment or deletion; signing out clears the visible conversation and unsent draft. Server tasks, artifacts and billing records are not cleanup targets.",
         "zh": "用户接口的用量导出与模型生成接口分开，按逐行 JSON 导出已认证用户本人可见的日志，并以包含成功状态和数量的末行结束。仅收到 200 或部分记录不能认定完成。导出是否开放由管理员控制，每账户仅一个并发导出；时间跨度限制不设置保留期，也不删除日志。\n\n无法装入 Gemini 旧式结构定义的约束，可在兼容的 v1beta 或 Vertex AI 线路使用原始 JSON Schema；旧式线路可能丢失不支持的约束。思考设置按具体模型匹配，不代表统一计算预算。本次不宣称模型启用或价格变化。\n\n浏览器聊天记录及设置按账户隔离。旧共享记录保留在原浏览器，不自动加载、分配或删除；退出时清空可见聊天和未发送草稿。服务器任务、作品和账单不是清理对象。"
-      },
-      "schema_version": 1
-    },
-    {
-      "id": "2026-10-15-video-plugin-compatibility",
-      "published_at": "2026-10-15",
-      "type": "platform",
-      "modality": [
-        "video",
-        "platform"
-      ],
-      "title": {
-        "en": "Video plugin duration and upload compatibility",
-        "zh": "视频插件时长与上传兼容"
-      },
-      "summary": {
-        "en": "Automatic duration remains opt-in per installed plugin and model contract; character-workbench media limits remain in force.",
-        "zh": "自动时长仍以已安装插件及模型说明允许为前提，角色工作台媒体限制继续有效。"
-      },
-      "models": [],
-      "tags": [
-        "compatibility"
-      ],
-      "links": [
-        {
-          "label": {
-            "en": "Documentation",
-            "zh": "文档"
-          },
-          "href": {
-            "en": "/en/faqs/features",
-            "zh": "/zh/faqs/features"
-          }
-        }
-      ],
-      "body": {
-        "en": "Automatic duration (`-1`) is accepted only by an installed plugin that declares the capability and a model contract that permits it. Reservation uses the supported maximum and completion settles reported usage. Positive durations retain their model-specific limits.\n\nPlugin multipart uploads use the body boundary generated for the forwarded request. This does not change the character workbench’s reference rules (2–30-second motion-transfer input, 4–30-second object-swap input and 4–30-whole-second output), media checks, or upload limits, and does not launch or enable a video model.",
-        "zh": "只有已安装插件声明能力且模型说明允许时，自动时长（`-1`）才会被接受。预扣使用支持的最长时长，完成后结算报告的实际用量；正数时长仍遵循模型各自限制。\n\n插件表单上传采用转发请求实际生成的内容边界。本次不改变角色工作台参考规则（动作迁移输入 2 至 30 秒、对象替换输入 4 至 30 秒、成片 4 至 30 整数秒）、媒体检查或上传上限，也不代表新视频模型启用或上架。"
       },
       "schema_version": 1
     }

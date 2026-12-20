@@ -264,7 +264,9 @@
                       "en/api-reference/video-series/models/seedance-2-0-fast",
                       "en/api-reference/video-series/models/seedance-2-0-mini",
                       "en/api-reference/video-series/models/seedance-2-5",
-                      "en/api-reference/video-series/models/seedance-2-5-flash"
+                      "en/api-reference/video-series/models/seedance-2-5-flash",
+                      "en/api-reference/video-series/models/seedance-2-6",
+                      "en/api-reference/video-series/models/seedance-2-6-flash"
                     ],
                     "icon": "video"
                   },
@@ -822,7 +824,9 @@
                       "zh/api-reference/video-series/models/seedance-2-0-fast",
                       "zh/api-reference/video-series/models/seedance-2-0-mini",
                       "zh/api-reference/video-series/models/seedance-2-5",
-                      "zh/api-reference/video-series/models/seedance-2-5-flash"
+                      "zh/api-reference/video-series/models/seedance-2-5-flash",
+                      "zh/api-reference/video-series/models/seedance-2-6",
+                      "zh/api-reference/video-series/models/seedance-2-6-flash"
                     ],
                     "icon": "video"
                   },

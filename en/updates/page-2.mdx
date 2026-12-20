@@ -9,6 +9,20 @@ Stay up to date with OmniMux gateway model launches and platform changes. The fu
 
 Pages: [Page 1](/en/updates) · **Page 2** · [Page 3](/en/updates/page-3)
 
+<a id="2026-10-15-video-plugin-compatibility"></a>
+
+<Update label="October 15, 2026" tags={["Platform", "Video"]} rss={{ title: "Video plugin duration and upload compatibility" }}>
+
+  Automatic duration (`-1`) is accepted only by an installed plugin that declares the capability and a model contract that permits it. Reservation uses the supported maximum and completion settles reported usage. Positive durations retain their model-specific limits.
+
+  Plugin multipart uploads use the body boundary generated for the forwarded request. This does not change the character workbench’s reference rules (2–30-second motion-transfer input, 4–30-second object-swap input and 4–30-whole-second output), media checks, or upload limits, and does not launch or enable a video model.
+
+  ### Links
+
+  - [Documentation](/en/faqs/features)
+
+</Update>
+
 <a id="2026-10-15-plugin-request-compatibility"></a>
 
 <Update label="October 15, 2026" tags={["Platform", "Text"]} rss={{ title: "Plugin request compatibility and converted-stream billing" }}>
@@ -1227,26 +1241,6 @@ Pages: [Page 1](/en/updates) · **Page 2** · [Page 3](/en/updates/page-3)
   ### Links
 
   - [MiniMax complete](/en/api-reference/text-series/minimax/complete)
-
-</Update>
-
-<a id="2026-05-20-omni-flash"></a>
-
-<Update label="May 20, 2026" tags={["New models", "Video"]} rss={{ title: "Omni Flash — duration video family" }}>
-
-  ## Omni Flash
-
-  **Omni Flash** (`gemini-omni-flash`) is available on OmniMux for fast video generation.
-
-  ### Model
-
-  - **Model ID:** `gemini-omni-flash`
-  - **API:** `POST /v1/video/generations` + poll `GET /v1/video/generations/{task_id}`
-
-  ### Links
-
-  - [Omni Flash](/en/api-reference/video-series/models/gemini-omni-flash)
-  - [Video task poll](/en/api-reference/tasks/video-task)
 
 </Update>
 
