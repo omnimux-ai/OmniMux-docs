@@ -790,5 +790,13 @@
     "source": "https://omnimux.ai/api/pricing",
     "historical_commit": "22fe0093eba5e66726e771fb70a832f6d7f635d1",
     "reason": "The dated entry matches the recorded commit. The public pricing catalog listed 77 distinct models and omitted muse-video at the time of this check. Retain the historical entry without inferring a removal date."
+  },
+  {
+    "entry_id": "2026-09-18-gemini-3-8-flash",
+    "model": "gemini-3.8-flash",
+    "checked_at": "2026-12-21T10:59:31.785943Z",
+    "source": "https://omnimux.ai/api/pricing",
+    "historical_commit": "a23adf499f5924304d7246066f3dfe35c6ce91d4",
+    "reason": "The unchanged dated entry exists at the recorded commit. Public GET /api/pricing (request-id 202612211059325520831078268d9d6A6l1Tflo) returned 80 distinct models and omitted gemini-3.8-flash. Preserve the historical record without inferring a removal date or asserting current availability."
   }
 ]
