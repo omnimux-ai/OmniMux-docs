@@ -1,0 +1,15 @@
+User-agent: *
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
+Disallow: /cdn-cgi/
+Allow: /_next/image
+Disallow: /_next/
+Disallow: /mintlify-assets/
+Disallow: /icons/
+Disallow: /v1/
+Disallow: /v1beta/
+Disallow: /api/
+Disallow: /kling/
+Disallow: /jimeng/
+Disallow: /docs/
+
+Sitemap: https://docs.omnimux.ai/sitemap.xml

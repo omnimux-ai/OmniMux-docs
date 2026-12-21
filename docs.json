@@ -1194,6 +1194,35 @@
     },
     "links": [
       {
+        "header": "Product",
+        "items": [
+          {
+            "label": "Pricing",
+            "href": "https://omnimux.ai/pricing"
+          },
+          {
+            "label": "AI Tools",
+            "href": "https://omnimux.ai/tools"
+          },
+          {
+            "label": "Blog",
+            "href": "https://omnimux.ai/blog"
+          },
+          {
+            "label": "MCP",
+            "href": "https://omnimux.ai/mcp"
+          },
+          {
+            "label": "CLI",
+            "href": "https://omnimux.ai/cli"
+          },
+          {
+            "label": "AI Influencer Studio",
+            "href": "https://omnimux.ai/ai-influencer-studio"
+          }
+        ]
+      },
+      {
         "header": "For agents",
         "items": [
           {
@@ -2418,6 +2447,16 @@
     {
       "source": "/zh/api-reference/audio-series/models/seed-audio",
       "destination": "/zh/api-reference/audio-series/models/seed-tts-3",
+      "permanent": true
+    },
+    {
+      "source": "/en/api-reference/image-series/models/gemini-3.1-flash-lite-image",
+      "destination": "/en/api-reference/image-series/models/gemini-3.1-flash-image",
+      "permanent": true
+    },
+    {
+      "source": "/zh/api-reference/image-series/models/gemini-3.1-flash-lite-image",
+      "destination": "/zh/api-reference/image-series/models/gemini-3.1-flash-image",
       "permanent": true
     }
   ],
