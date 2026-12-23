@@ -1,0 +1,156 @@
+---
+title: "Muse Video 2.0 视频生成"
+sidebarTitle: "Muse Video 2.0 视频生成"
+description: "Muse Video 2.0 视频生成（model `muse-video-2-0`，固定 720p MP4，4 至 30 秒，默认含同步音轨）"
+api: "POST https://api.omnimux.ai/v1/videos"
+---
+
+- 创建：`POST /v1/videos`（或 `muse-video-2-0-plus` 分组上的 `POST /v1/video/generations`），`model` 固定为 `muse-video-2-0`
+- 异步任务：用返回的 `task_id` 查询 [查询视频任务](/zh/api-reference/tasks/video-task)
+- 输出规格：固定 `720p` MP4，默认含同步音轨（支持 `generate_audio: false` 的分组可输出静音 MP4）
+- 时长范围：全部公开分组统一支持 `4` 至 `30` 秒整数时长
+- 分组说明（按定价页每秒单价从低到高排序）：
+  - `muse-video-2-0-pool`：`POST /v1/videos`，画幅 `16:9` / `9:16` / `1:1`（`first_frame` 固定 `adaptive`），支持文生视频、首帧图生视频与多模态参考（最多 10 张图、5 段视频、5 段音频）
+  - `muse-video-2-0-eco`：`POST /v1/videos`，画幅 `1:1` / `16:9` / `9:16` / `4:3` / `3:4` / `2:3` / `3:2`（不含 `21:9`），支持文生视频与多模态参考（最多 20 张图、5 段视频、5 段音频，不支持首尾帧）
+  - `muse-video-2-0-plus`：`POST /v1/video/generations`，支持 `1:1` / `16:9` / `9:16` / `4:3` / `3:4` / `2:3` / `3:2` / `21:9` / `adaptive`、文生视频、首帧、首尾帧与多模态参考（附件总数最多 10 项，其中视频和音频各最多 5 段），并支持 `generate_audio: false`
+  - `muse-video-2-0-pro`：`POST /v1/videos`，画幅 `1:1` / `16:9` / `9:16` / `4:3` / `3:4` / `2:3` / `3:2`（不含 `21:9`），支持文生视频与多模态参考（最多 20 张图、5 段视频、5 段音频，不支持首尾帧）
+- 旧型号 `muse-video` 保持不变，确保既有调用向后兼容
+- 产物 URL 请及时落盘（上游链接可能有时效）
+
+## 身份
+
+| 字段 | 值 |
+| --- | --- |
+| 系列 | 视频系列 |
+| 品牌 | Muse |
+| model | `muse-video-2-0` |
+
+## 支持模式
+
+| 模式 (`operation`) | 说明 |
+| --- | --- |
+| `text_to_video` | 文生视频（全部分组支持） |
+| `first_frame` | 首帧图生视频（固定 `adaptive` 宽高比，仅 `pool` 与 `plus` 支持） |
+| `first_last_frame` | 首尾帧视频生成（固定 `adaptive` 宽高比，仅 `plus` 支持） |
+| `video_multi_ref` | 多模态参考生成（图片、视频或音频，至少提供 1 项参考素材） |
+
+> 一期暂不开放视频编辑（`video_edit`）与视频延长（`video_extend`）。
+
+## 接口
+
+| 方法 | 路径 |
+| --- | --- |
+| `POST` | `/v1/videos` |
+| `GET` | `/v1/videos/{task_id}` |
+| `GET` | `/v1/videos/{task_id}/content` |
+| `POST` | `/v1/video/generations` |
+| `GET` | `/v1/video/generations/{task_id}` |
+
+Base URL：`https://api.omnimux.ai`
+
+## 鉴权
+
+| 名称 | 位置 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- | --- |
+| `Authorization` | header | string | 是 | `Bearer sk-...`（API Key） |
+
+## 请求体
+
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `model` | string | 是 | 固定为 `muse-video-2-0`（或 `muse-video-2-0@<分组>`） |
+| `prompt` | string | 是 | 场景、镜头运动与音频描述文本 |
+| `seconds` / `duration` | integer | 否 | 视频时长（`4` 至 `30` 秒整数；OpenAI 兼容分组省略时默认 `5` 秒） |
+| `resolution` | string | 否 | 固定 `720p` |
+| `aspect_ratio` / `size` | string | 否 | 收窄画幅的 OpenAI 分组（`pool`、`eco`、`pro`）需显式传入；`21:9` 与文生/参考 `adaptive` 仅 `plus` 支持 |
+| `generate_audio` | boolean | 否 | 默认 `true`；在支持音频开关的分组（`plus`）传 `false` 可输出静音 MP4 |
+| `output_format` | string | 否 | 仅支持 `mp4` |
+| `first_frame` / `last_frame` | string | 否 | 首尾帧图片 URL（与参考数组互斥；兼容 `first_frame_image` / `last_frame_image` 别名） |
+| `image_with_roles` | array | 否 | 带角色标注的图片数组（`first_frame`、`last_frame`、`reference`） |
+| `reference_image_urls` / `images` | array | 否 | 最多 20 张参考图 URL（`pool` 最多 10 张；`plus` 附件总数最多 10 项；JPEG/PNG/WebP，单张上限 40 MiB） |
+| `reference_video_urls` / `videos` | array | 否 | 最多 5 段参考视频 URL（MP4/MOV/WebM/3GPP，单段上限 40 MiB 且不超过 120 秒） |
+| `reference_audio_urls` / `audios` | array | 否 | 最多 5 段参考音频 URL（MP3/WAV/M4A/OGG/FLAC/AAC/Opus，单段上限 40 MiB） |
+
+## 响应
+
+### 200（创建）
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `task_id` | string | 任务 id，用于轮询 |
+| `status` | string | 如 `queued` / `pending` / `processing` / `completed` |
+
+轮询字段见 [查询视频任务](/zh/api-reference/tasks/video-task)。错误见右栏与 [错误码](/zh/faqs/connection-usage)。
+
+<Panel>
+
+<RequestExample>
+
+```bash cURL
+curl --request POST \
+  --url https://api.omnimux.ai/v1/videos \
+  --header 'Authorization: Bearer <token>' \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "model": "muse-video-2-0@muse-video-2-0-eco",
+  "prompt": "Calm turquoise lake at sunrise, slow dolly forward, soft ambient water sound.",
+  "seconds": 4,
+  "resolution": "720p",
+  "aspect_ratio": "16:9"
+}'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "task_id": "task_01HXYZABCDEF",
+  "status": "queued"
+}
+```
+
+```json 400
+{
+  "error": { "message": "Invalid request", "type": "invalid_request_error", "code": "bad_request" }
+}
+```
+
+```json 401
+{
+  "error": { "message": "Invalid token", "type": "authentication_error", "code": "unauthorized" }
+}
+```
+
+```json 402
+{
+  "error": {
+    "message": "Insufficient quota. Please top up your account.",
+    "type": "insufficient_quota",
+    "code": "insufficient_quota"
+  }
+}
+```
+
+```json 403
+{
+  "error": { "message": "Forbidden", "type": "permission_error", "code": "forbidden" }
+}
+```
+
+```json 429
+{
+  "error": { "message": "Rate limit exceeded", "type": "rate_limit_error", "code": "rate_limit_exceeded" }
+}
+```
+
+```json 500
+{
+  "error": { "message": "Internal server error", "type": "server_error", "code": "internal_error" }
+}
+```
+
+</ResponseExample>
+
+</Panel>

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "2026-12-23-muse-video-2-0",
+  "published_at": "2026-12-23",
+  "rank": 2,
+  "type": "model_launch",
+  "modality": [
+    "video"
+  ],
+  "title": {
+    "en": "Muse Video 2.0 (720p, 4-30s, multi-group routing)",
+    "zh": "Muse Video 2.0（720p，4 至 30 秒，多分组）上线"
+  },
+  "summary": {
+    "en": "Muse Video 2.0 (muse-video-2-0) is now available on POST /v1/videos and POST /v1/video/generations with fixed 720p MP4 output, 4-30s integer duration, synchronized audio by default, and four tiered groups ordered from lowest to highest unit price. Legacy muse-video remains unchanged.",
+    "zh": "Muse Video 2.0（muse-video-2-0）现已上线 POST /v1/videos 与 POST /v1/video/generations，固定 720p MP4 输出、支持 4 至 30 秒整数时长与默认同步音轨，并提供从低到高排序的四档分组。旧型号 muse-video 保持不变。"
+  },
+  "models": [
+    "muse-video-2-0"
+  ],
+  "tags": [
+    "video",
+    "meta",
+    "muse"
+  ],
+  "links": [
+    {
+      "label": {
+        "en": "Muse Video 2.0 Reference",
+        "zh": "Muse Video 2.0 文档"
+      },
+      "href": {
+        "en": "/en/api-reference/video-series/models/muse-video-2-0",
+        "zh": "/zh/api-reference/video-series/models/muse-video-2-0"
+      }
+    }
+  ],
+  "body": {
+    "en": "## Muse Video 2.0 (`muse-video-2-0`)\n\n**Muse Video 2.0 (`muse-video-2-0`)** is now available on OmniMux.\n\n- **Output:** Fixed `720p` MP4, `4` to `30` integer seconds, synchronized audio by default.\n- **Capabilities:** Text-to-video, first-frame, first-and-last-frame, and multimodal reference generation depending on the selected group.\n- **Groups (lowest to highest unit price):** `muse-video-2-0-pool`, `muse-video-2-0-eco`, `muse-video-2-0-plus` (`POST /v1/video/generations`, supports `generate_audio: false`, `21:9`, and `first_last_frame`), and `muse-video-2-0-pro`.\n- **Compatibility:** Legacy `muse-video` stays unchanged.\n- **Phase 1 exclusions:** `video_edit` and `video_extend` are not exposed.",
+    "zh": "## Muse Video 2.0（`muse-video-2-0`）\n\n**Muse Video 2.0（`muse-video-2-0`）** 现已上线 OmniMux。\n\n- **输出规格：** 固定 `720p` MP4，`4` 至 `30` 秒整数时长，默认含同步音轨。\n- **能力：** 依据所选分组支持文生视频、首帧、首尾帧与多模态参考生成。\n- **分组（按单价由低到高）：** `muse-video-2-0-pool`、`muse-video-2-0-eco`、`muse-video-2-0-plus`（`POST /v1/video/generations`，支持 `generate_audio: false`、`21:9` 与首尾帧）及 `muse-video-2-0-pro`。\n- **兼容性：** 旧型号 `muse-video` 保持不变。\n- **一期暂不开放：** 视频编辑（`video_edit`）与视频延长（`video_extend`）。"
+  }
+}

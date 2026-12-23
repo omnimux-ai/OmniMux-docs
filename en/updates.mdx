@@ -9,6 +9,26 @@ Stay up to date with OmniMux gateway model launches and platform changes. The fu
 
 Pages: **Page 1** · [Page 2](/en/updates/page-2) · [Page 3](/en/updates/page-3)
 
+<a id="2026-12-23-muse-video-2-0"></a>
+
+<Update label="December 23, 2026" tags={["New models", "Video"]} rss={{ title: "Muse Video 2.0 (720p, 4-30s, multi-group routing)" }}>
+
+  ## Muse Video 2.0 (`muse-video-2-0`)
+
+  **Muse Video 2.0 (`muse-video-2-0`)** is now available on OmniMux.
+
+  - **Output:** Fixed `720p` MP4, `4` to `30` integer seconds, synchronized audio by default.
+  - **Capabilities:** Text-to-video, first-frame, first-and-last-frame, and multimodal reference generation depending on the selected group.
+  - **Groups (lowest to highest unit price):** `muse-video-2-0-pool`, `muse-video-2-0-eco`, `muse-video-2-0-plus` (`POST /v1/video/generations`, supports `generate_audio: false`, `21:9`, and `first_last_frame`), and `muse-video-2-0-pro`.
+  - **Compatibility:** Legacy `muse-video` stays unchanged.
+  - **Phase 1 exclusions:** `video_edit` and `video_extend` are not exposed.
+
+  ### Links
+
+  - [Muse Video 2.0 Reference](/en/api-reference/video-series/models/muse-video-2-0)
+
+</Update>
+
 <a id="2026-12-23-influencer-screenshot-analysis-and-onboarding"></a>
 
 <Update label="December 23, 2026" tags={["Improvements", "Image"]} rss={{ title: "Creator Screenshot Persona Analysis, Decaying Priors & Single-View Onboarding Grant" }}>
@@ -1092,22 +1112,6 @@ Pages: **Page 1** · [Page 2](/en/updates/page-2) · [Page 3](/en/updates/page-3
   ### Links
 
   - [File upload contract](/en/api-reference/file-series/upload-stream)
-
-</Update>
-
-<a id="2026-10-16-site-release-announcements"></a>
-
-<Update label="October 16, 2026" tags={["Platform"]} rss={{ title: "System updates use site release announcements" }}>
-
-  ## Site release announcements
-
-  The administrator update checker reads the latest successfully deployed OmniMux site announcement. A successful deployment and its health checks publish the version and publication time automatically. The announcement is independent of the running application; it is neither an upstream upgrade inventory nor an automatic upgrade. Release details open the existing API Updates page in the current language.
-
-  Announcement failures remain errors. Previous results are marked as cached, and results from the retired source are not reused for the new source. Different site build identifiers with the same upstream version do not establish a newer or older release. This change does not activate models or alter pricing or sign-in.
-
-  ### Links
-
-  - [Documentation](/en/faqs/features)
 
 </Update>
 

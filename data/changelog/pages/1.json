@@ -2,9 +2,50 @@
   "schema_version": 1,
   "page": 1,
   "page_size": 50,
-  "total": 109,
+  "total": 110,
   "total_pages": 3,
   "items": [
+    {
+      "id": "2026-12-23-muse-video-2-0",
+      "published_at": "2026-12-23",
+      "type": "model_launch",
+      "modality": [
+        "video"
+      ],
+      "title": {
+        "en": "Muse Video 2.0 (720p, 4-30s, multi-group routing)",
+        "zh": "Muse Video 2.0（720p，4 至 30 秒，多分组）上线"
+      },
+      "summary": {
+        "en": "Muse Video 2.0 (muse-video-2-0) is now available on POST /v1/videos and POST /v1/video/generations with fixed 720p MP4 output, 4-30s integer duration, synchronized audio by default, and four tiered groups ordered from lowest to highest unit price. Legacy muse-video remains unchanged.",
+        "zh": "Muse Video 2.0（muse-video-2-0）现已上线 POST /v1/videos 与 POST /v1/video/generations，固定 720p MP4 输出、支持 4 至 30 秒整数时长与默认同步音轨，并提供从低到高排序的四档分组。旧型号 muse-video 保持不变。"
+      },
+      "models": [
+        "muse-video-2-0"
+      ],
+      "tags": [
+        "video",
+        "meta",
+        "muse"
+      ],
+      "links": [
+        {
+          "label": {
+            "en": "Muse Video 2.0 Reference",
+            "zh": "Muse Video 2.0 文档"
+          },
+          "href": {
+            "en": "/en/api-reference/video-series/models/muse-video-2-0",
+            "zh": "/zh/api-reference/video-series/models/muse-video-2-0"
+          }
+        }
+      ],
+      "body": {
+        "en": "## Muse Video 2.0 (`muse-video-2-0`)\n\n**Muse Video 2.0 (`muse-video-2-0`)** is now available on OmniMux.\n\n- **Output:** Fixed `720p` MP4, `4` to `30` integer seconds, synchronized audio by default.\n- **Capabilities:** Text-to-video, first-frame, first-and-last-frame, and multimodal reference generation depending on the selected group.\n- **Groups (lowest to highest unit price):** `muse-video-2-0-pool`, `muse-video-2-0-eco`, `muse-video-2-0-plus` (`POST /v1/video/generations`, supports `generate_audio: false`, `21:9`, and `first_last_frame`), and `muse-video-2-0-pro`.\n- **Compatibility:** Legacy `muse-video` stays unchanged.\n- **Phase 1 exclusions:** `video_edit` and `video_extend` are not exposed.",
+        "zh": "## Muse Video 2.0（`muse-video-2-0`）\n\n**Muse Video 2.0（`muse-video-2-0`）** 现已上线 OmniMux。\n\n- **输出规格：** 固定 `720p` MP4，`4` 至 `30` 秒整数时长，默认含同步音轨。\n- **能力：** 依据所选分组支持文生视频、首帧、首尾帧与多模态参考生成。\n- **分组（按单价由低到高）：** `muse-video-2-0-pool`、`muse-video-2-0-eco`、`muse-video-2-0-plus`（`POST /v1/video/generations`，支持 `generate_audio: false`、`21:9` 与首尾帧）及 `muse-video-2-0-pro`。\n- **兼容性：** 旧型号 `muse-video` 保持不变。\n- **一期暂不开放：** 视频编辑（`video_edit`）与视频延长（`video_extend`）。"
+      },
+      "schema_version": 1
+    },
     {
       "id": "2026-12-23-influencer-screenshot-analysis-and-onboarding",
       "published_at": "2026-12-23",
@@ -2243,41 +2284,6 @@
       "body": {
         "en": "Released on October 18, 2026.\n\n- The influencer page inspects reference videos in the browser before adding or uploading them. Duration and framing follow the source; unsupported specifications use the existing top-of-page message and prevent adding or uploading the file.\n- Upload presign and multipart fallback accept `purpose=influencer_reference_video` with complete raw `video_metadata`. Multipart sends that metadata as a JSON string. Client declarations are not server-verified media facts.\n- This purpose keeps ownership, expiry, exact stored size, matching Content-Type and the 200 MiB hard limit. Direct confirmation uses R2 HEAD without media-content inspection, including above 100 MiB. The policy is bound when the ticket is issued; confirmation cannot change it. Ordinary upload checks and public generation API behavior remain unchanged.",
         "zh": "已于 2026 年 10 月 18 日生效。\n\n- 创作页面在添加或上传前由浏览器检查参考视频，时长和画幅自动跟随原片；无法跟随的规格使用既有页面顶部消息气泡提示，不添加也不上传文件。\n- 上传凭证申请及表单回退接收 `purpose=influencer_reference_video` 和完整原始 `video_metadata`；表单将其编码为 JSON 字符串。客户端声明不表示服务器已核验媒体事实。\n- 此用途保留归属、过期、准确存储大小、Content-Type 一致性与 200 MiB 硬上限。直传确认仅使用 R2 HEAD，不检查媒体内容，超过 100 MiB 也一样；策略在发放凭证时绑定，确认时不能切换。普通上传检查及公开视频生成接口行为保持原样。"
-      },
-      "schema_version": 1
-    },
-    {
-      "id": "2026-10-16-site-release-announcements",
-      "published_at": "2026-10-16",
-      "type": "platform",
-      "modality": [
-        "platform"
-      ],
-      "title": {
-        "en": "System updates use site release announcements",
-        "zh": "系统更新改用本站上线公告"
-      },
-      "summary": {
-        "en": "The administrator update checker uses announcements of successfully deployed site releases and distinguishes cached results and incomparable builds.",
-        "zh": "管理员更新检查读取本站成功上线公告，区分缓存结果及无法比较先后的构建。"
-      },
-      "models": [],
-      "tags": [],
-      "links": [
-        {
-          "label": {
-            "en": "Documentation",
-            "zh": "文档"
-          },
-          "href": {
-            "en": "/en/faqs/features",
-            "zh": "/zh/faqs/features"
-          }
-        }
-      ],
-      "body": {
-        "en": "## Site release announcements\n\nThe administrator update checker reads the latest successfully deployed OmniMux site announcement. A successful deployment and its health checks publish the version and publication time automatically. The announcement is independent of the running application; it is neither an upstream upgrade inventory nor an automatic upgrade. Release details open the existing API Updates page in the current language.\n\nAnnouncement failures remain errors. Previous results are marked as cached, and results from the retired source are not reused for the new source. Different site build identifiers with the same upstream version do not establish a newer or older release. This change does not activate models or alter pricing or sign-in.",
-        "zh": "## 本站上线版本公告\n\n管理员更新检查改读 OmniMux 本站最近成功上线的公告。部署及健康检查成功后，系统自动发布版本和发布时间。公告独立于当前运行的应用，不是上游可升级清单，也不会自动升级；查看详情会打开当前语言现有的 API 更新页。\n\n公告读取失败仍会报错，上次结果明确标为缓存，旧来源结果不再用于新来源。上游版本相同但本站构建标识不同，不能据此声称较新或较旧。本次不启用模型、不改变价格或登录方式。"
       },
       "schema_version": 1
     }
