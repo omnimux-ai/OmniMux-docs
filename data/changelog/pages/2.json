@@ -2,9 +2,47 @@
   "schema_version": 1,
   "page": 2,
   "page_size": 50,
-  "total": 106,
+  "total": 107,
   "total_pages": 3,
   "items": [
+    {
+      "id": "2026-10-15-usage-export-and-schema-compatibility",
+      "published_at": "2026-10-15",
+      "type": "platform",
+      "modality": [
+        "text",
+        "platform"
+      ],
+      "title": {
+        "en": "Own-account usage export and schema compatibility",
+        "zh": "本人用量导出与结构定义兼容"
+      },
+      "summary": {
+        "en": "Usage-log export preserves account visibility and requires a terminal success record; model-specific format conversion preserves supported constraints.",
+        "zh": "用量日志导出保留账户可见范围，并须以末行成功结果确认完成；格式转换按模型能力保留受支持约束。"
+      },
+      "models": [],
+      "tags": [
+        "compatibility"
+      ],
+      "links": [
+        {
+          "label": {
+            "en": "Documentation",
+            "zh": "文档"
+          },
+          "href": {
+            "en": "/en/api-reference/account/usage-log-export",
+            "zh": "/zh/api-reference/account/usage-log-export"
+          }
+        }
+      ],
+      "body": {
+        "en": "User-API usage export is separate from model generation APIs. It exports the authenticated user’s own visible logs as newline-delimited JSON, followed by a terminal success/count object. An HTTP 200 or partial records alone do not establish completion. Export availability is operator-controlled, each account has one concurrent export, and the configured time-range limit does not set retention or delete logs.\n\nGemini schemas that cannot fit its legacy typed schema can use original JSON Schema on compatible v1beta or Vertex AI routes; older routes may lose unsupported constraints. Thinking settings are matched to the exact model, not a universal effort budget. No catalog activation or pricing change is claimed.\n\nBrowser chat history and settings are isolated per account. Legacy shared records remain in the original browser without automatic loading, assignment or deletion; signing out clears the visible conversation and unsent draft. Server tasks, artifacts and billing records are not cleanup targets.",
+        "zh": "用户接口的用量导出与模型生成接口分开，按逐行 JSON 导出已认证用户本人可见的日志，并以包含成功状态和数量的末行结束。仅收到 200 或部分记录不能认定完成。导出是否开放由管理员控制，每账户仅一个并发导出；时间跨度限制不设置保留期，也不删除日志。\n\n无法装入 Gemini 旧式结构定义的约束，可在兼容的 v1beta 或 Vertex AI 线路使用原始 JSON Schema；旧式线路可能丢失不支持的约束。思考设置按具体模型匹配，不代表统一计算预算。本次不宣称模型启用或价格变化。\n\n浏览器聊天记录及设置按账户隔离。旧共享记录保留在原浏览器，不自动加载、分配或删除；退出时清空可见聊天和未发送草稿。服务器任务、作品和账单不是清理对象。"
+      },
+      "schema_version": 1
+    },
     {
       "id": "2026-10-15-video-plugin-compatibility",
       "published_at": "2026-10-15",
@@ -2257,45 +2295,6 @@
       "body": {
         "en": "## Midjourney\n\n**Midjourney** is available on OmniMux as model ID `midjourney`.\n\n### New model\n\n- **Model ID:** `midjourney`\n- **Modality:** image generation via the gateway catalog\n\nConfirm request shape and billing on console pricing before production use.",
         "zh": "## Midjourney\n\n**Midjourney** 已在 OmniMux 可调用，模型 ID 为 `midjourney`。\n\n### 新模型\n\n- **模型 ID：** `midjourney`\n- **模态：** 网关目录中的图像生成\n\n上线生产前请在控制台定价确认请求形态与计费。"
-      },
-      "schema_version": 1
-    },
-    {
-      "id": "2026-06-01-minimax-m3",
-      "published_at": "2026-06-01",
-      "type": "model_launch",
-      "modality": [
-        "text"
-      ],
-      "title": {
-        "en": "MiniMax M3",
-        "zh": "MiniMax M3"
-      },
-      "summary": {
-        "en": "MiniMax M3 language model on OmniMux.",
-        "zh": "MiniMax M3 语言模型已在 OmniMux 可调用。"
-      },
-      "models": [
-        "minimax-m3"
-      ],
-      "tags": [
-        "text"
-      ],
-      "links": [
-        {
-          "label": {
-            "en": "MiniMax complete",
-            "zh": "MiniMax 完整参数"
-          },
-          "href": {
-            "en": "/en/api-reference/text-series/minimax/complete",
-            "zh": "/zh/api-reference/text-series/minimax/complete"
-          }
-        }
-      ],
-      "body": {
-        "en": "## MiniMax M3\n\n**MiniMax M3** is now available on OmniMux Chat Completions.\n\n### New model\n\n- **Model ID:** `minimax-m3`\n- **API:** `https://api.omnimux.ai/v1`",
-        "zh": "## MiniMax M3\n\n**MiniMax M3** 现已通过 Chat Completions 在 OmniMux 可调用。\n\n### 新模型\n\n- **模型 ID：** `minimax-m3`\n- **API：** `https://api.omnimux.ai/v1`"
       },
       "schema_version": 1
     }

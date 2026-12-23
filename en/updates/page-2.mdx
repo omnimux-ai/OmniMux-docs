@@ -9,6 +9,22 @@ Stay up to date with OmniMux gateway model launches and platform changes. The fu
 
 Pages: [Page 1](/en/updates) · **Page 2** · [Page 3](/en/updates/page-3)
 
+<a id="2026-10-15-usage-export-and-schema-compatibility"></a>
+
+<Update label="October 15, 2026" tags={["Platform", "Text"]} rss={{ title: "Own-account usage export and schema compatibility" }}>
+
+  User-API usage export is separate from model generation APIs. It exports the authenticated user’s own visible logs as newline-delimited JSON, followed by a terminal success/count object. An HTTP 200 or partial records alone do not establish completion. Export availability is operator-controlled, each account has one concurrent export, and the configured time-range limit does not set retention or delete logs.
+
+  Gemini schemas that cannot fit its legacy typed schema can use original JSON Schema on compatible v1beta or Vertex AI routes; older routes may lose unsupported constraints. Thinking settings are matched to the exact model, not a universal effort budget. No catalog activation or pricing change is claimed.
+
+  Browser chat history and settings are isolated per account. Legacy shared records remain in the original browser without automatic loading, assignment or deletion; signing out clears the visible conversation and unsent draft. Server tasks, artifacts and billing records are not cleanup targets.
+
+  ### Links
+
+  - [Documentation](/en/api-reference/account/usage-log-export)
+
+</Update>
+
 <a id="2026-10-15-video-plugin-compatibility"></a>
 
 <Update label="October 15, 2026" tags={["Platform", "Video"]} rss={{ title: "Video plugin duration and upload compatibility" }}>
@@ -1222,25 +1238,6 @@ Pages: [Page 1](/en/updates) · **Page 2** · [Page 3](/en/updates/page-3)
   ### Links
 
   - [Pricing](/en/api-reference/account/pricing)
-
-</Update>
-
-<a id="2026-06-01-minimax-m3"></a>
-
-<Update label="June 1, 2026" tags={["New models", "Text"]} rss={{ title: "MiniMax M3" }}>
-
-  ## MiniMax M3
-
-  **MiniMax M3** is now available on OmniMux Chat Completions.
-
-  ### New model
-
-  - **Model ID:** `minimax-m3`
-  - **API:** `https://api.omnimux.ai/v1`
-
-  ### Links
-
-  - [MiniMax complete](/en/api-reference/text-series/minimax/complete)
 
 </Update>
 
