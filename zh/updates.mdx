@@ -9,25 +9,6 @@ rss: true
 
 分页：**第 1 页** · [第 2 页](/zh/updates/page-2) · [第 3 页](/zh/updates/page-3)
 
-<a id="2026-12-23-kling-4-5"></a>
-
-<Update label="2026 年 12 月 23 日" tags={["新模型", "视频"]} rss={{ title: "Kling 4.5（480p/1080p，最长 45 秒）上线" }}>
-
-  ## Kling 4.5（`kling-4-5`）
-
-  **Kling 4.5（`kling-4-5`）** 现已上线 OmniMux。
-
-  - **分辨率：** `480p` 与 `1080p`（默认 `1080p`）。
-  - **能力：** 支持文生视频、首帧图生视频与首尾帧模式，始终包含同步音轨（最多 2 张帧图片，不支持仅尾帧、参考图列表、参考视频或参考音频）。
-  - **分组：** `default`（`POST /v1/video/generations`，3 至 45 秒）、`kling-4-5-480p-eco`（`POST /v1/videos`，固定 `480p`，10 至 45 秒）与 `kling-4-5-1080p-eco`（`POST /v1/videos`，固定 `1080p`，10 至 45 秒）。
-  - **一期暂不开放：** 样片转正片（`draft` / `draft_task_id`）与 `prompt_mode=precision`。
-
-  ### 链接
-
-  - [Kling 4.5 文档](/zh/api-reference/video-series/models/kling-4-5)
-
-</Update>
-
 <a id="2026-12-23-typesafe-jev-1-16"></a>
 
 <Update label="2026 年 12 月 22 日" tags={["新模型", "文本"]} rss={{ title: "TypeSafe Jev 升级至 jev-1.16.0（LTSafe）" }}>
@@ -1104,6 +1085,26 @@ rss: true
 
   - [创作流程](/zh/api-reference/account/influencer/options)
   - [视频调用与成品限制](/zh/api-reference/account/influencer/create-video)
+
+</Update>
+
+<a id="2026-10-16-gpt-image-standard-scope"></a>
+
+<Update label="2026 年 10 月 16 日" tags={["不兼容变更", "图像"]} rss={{ title: "GPT Image 标准规格与自动选路保护" }}>
+
+  标准服务路线按单张报价，仅接受 JSON 请求，质量为 `medium`，输出为 PNG。支持七种画幅及对应精确像素：1:1（1024x1024）、2:3（1024x1536）、3:2（1536x1024）、3:4（1024x1360）、4:3（1360x1024）、9:16（1088x1920）、16:9（1920x1088）。3:4 / 4:3 的旧 1365 像素边调整为 1360；旧显式尺寸明确拒绝，不静默换规格。
+
+  文生图可不带参考；编辑最多使用一张公开 HTTPS 的 JPEG、PNG 或 WebP 图片，单张最多 5 MiB、解码后最多 4000 万像素、任一边最多 23170 像素。角色板和多视角板继续保留，多视角为同一张图中的多个视图。
+
+  完整提示词须同时满足 **8192 个 Unicode 码点、16384 个 UTF-8 字节，以及本服务使用 `o200k_base` 计算的 5000 个词元**上限。这会拒绝部分包含大量四字节字符或词元较多的原 4000 字符工作台长描述；不截断、不压缩、不替换输入。本服务的词元计数用于请求准入，不代表供应商最终计费量，也不保证单次采购成本上限。独立 Flare / Sunburst 型号的官方 32000 字符事实与既有合同不因本标准路线收窄而改变。
+
+  多张输出、多参考、更高质量、其他输出格式及未审核扩展会明确拒绝。已识别标准路线的公开请求在创建供应商任务和预留资金前拒绝；工作台排队任务可能随后明确无费失败。实际普通及会员价格以提交前报价为准，同档位的合格换线不追加客户费用。
+
+  只有能够确定首选未创建供应商任务，并符合内置重试规则和总预算时才会尝试已审核备用；不承诺始终有两条健康线路。已接单、超时、断连或缺回执的原任务继续核对，不会自动重复生成，旧失败任务也不会自动重发。
+
+  ### 链接
+
+  - [GPT Image 调用文档](/zh/api-reference/image-series/gpt-image/generate)
 
 </Update>
 
