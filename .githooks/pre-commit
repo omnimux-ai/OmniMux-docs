@@ -7,6 +7,10 @@ if command -v python3 >/dev/null 2>&1 && [ -f "${TOP}/scripts/check-public-bound
   python3 "${TOP}/scripts/check-public-boundary.py" --staged
 fi
 
+if command -v python3 >/dev/null 2>&1 && [ -f "${TOP}/scripts/check-mdx.py" ]; then
+  python3 "${TOP}/scripts/check-mdx.py" --staged
+fi
+
 if command -v gitleaks >/dev/null 2>&1; then
   gitleaks protect --staged --source "${TOP}" --redact --no-banner
 fi
