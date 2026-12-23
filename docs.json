@@ -235,6 +235,7 @@
                   {
                     "group": "Kling",
                     "pages": [
+                      "en/api-reference/video-series/models/kling-4-5",
                       "en/api-reference/video-series/models/kling-v3",
                       "en/api-reference/video-series/models/kling-v2-6",
                       "en/api-reference/video-series/models/kling-avatar",
@@ -795,6 +796,7 @@
                   {
                     "group": "Kling",
                     "pages": [
+                      "zh/api-reference/video-series/models/kling-4-5",
                       "zh/api-reference/video-series/models/kling-v3",
                       "zh/api-reference/video-series/models/kling-v2-6",
                       "zh/api-reference/video-series/models/kling-avatar",
