@@ -2,9 +2,44 @@
   "schema_version": 1,
   "page": 2,
   "page_size": 50,
-  "total": 109,
+  "total": 110,
   "total_pages": 3,
   "items": [
+    {
+      "id": "2026-10-16-site-release-announcements",
+      "published_at": "2026-10-16",
+      "type": "platform",
+      "modality": [
+        "platform"
+      ],
+      "title": {
+        "en": "System updates use site release announcements",
+        "zh": "系统更新改用本站上线公告"
+      },
+      "summary": {
+        "en": "The administrator update checker uses announcements of successfully deployed site releases and distinguishes cached results and incomparable builds.",
+        "zh": "管理员更新检查读取本站成功上线公告，区分缓存结果及无法比较先后的构建。"
+      },
+      "models": [],
+      "tags": [],
+      "links": [
+        {
+          "label": {
+            "en": "Documentation",
+            "zh": "文档"
+          },
+          "href": {
+            "en": "/en/faqs/features",
+            "zh": "/zh/faqs/features"
+          }
+        }
+      ],
+      "body": {
+        "en": "## Site release announcements\n\nThe administrator update checker reads the latest successfully deployed OmniMux site announcement. A successful deployment and its health checks publish the version and publication time automatically. The announcement is independent of the running application; it is neither an upstream upgrade inventory nor an automatic upgrade. Release details open the existing API Updates page in the current language.\n\nAnnouncement failures remain errors. Previous results are marked as cached, and results from the retired source are not reused for the new source. Different site build identifiers with the same upstream version do not establish a newer or older release. This change does not activate models or alter pricing or sign-in.",
+        "zh": "## 本站上线版本公告\n\n管理员更新检查改读 OmniMux 本站最近成功上线的公告。部署及健康检查成功后，系统自动发布版本和发布时间。公告独立于当前运行的应用，不是上游可升级清单，也不会自动升级；查看详情会打开当前语言现有的 API 更新页。\n\n公告读取失败仍会报错，上次结果明确标为缓存，旧来源结果不再用于新来源。上游版本相同但本站构建标识不同，不能据此声称较新或较旧。本次不启用模型、不改变价格或登录方式。"
+      },
+      "schema_version": 1
+    },
     {
       "id": "2026-10-16-character-video-cli",
       "published_at": "2026-10-16",
@@ -2256,46 +2291,6 @@
       "body": {
         "en": "## Seedance 2.0\n\nThe **Seedance 2.0** family is available on OmniMux for async video generation.\n\n### New models\n\n| Model ID | Role |\n| --- | --- |\n| `seedance-2-0` | Standard |\n| `seedance-2-0-mini` | Lightweight / cost-oriented |\n| `seedance-2-0-fast` | Speed-oriented |\n\n### API\n\n- **Create:** `POST /v1/video/generations`\n- **Poll:** `GET /v1/video/generations/{task_id}`",
         "zh": "## Seedance 2.0\n\n**Seedance 2.0** 系列已在 OmniMux 可调用（异步视频）。\n\n### 新模型\n\n| 模型 ID | 角色 |\n| --- | --- |\n| `seedance-2-0` | 标准档 |\n| `seedance-2-0-mini` | 轻量 / 成本向 |\n| `seedance-2-0-fast` | 速度向 |\n\n### 调用\n\n- **创建：** `POST /v1/video/generations`\n- **查询：** `GET /v1/video/generations/{task_id}`"
-      },
-      "schema_version": 1
-    },
-    {
-      "id": "2026-06-17-glm-5-2",
-      "published_at": "2026-06-17",
-      "type": "model_launch",
-      "modality": [
-        "text"
-      ],
-      "title": {
-        "en": "GLM-5.2",
-        "zh": "GLM-5.2"
-      },
-      "summary": {
-        "en": "GLM-5.2 language model on OmniMux.",
-        "zh": "GLM-5.2 语言模型已在 OmniMux 可调用。"
-      },
-      "models": [
-        "glm-5.2",
-        "glm-5.1"
-      ],
-      "tags": [
-        "text"
-      ],
-      "links": [
-        {
-          "label": {
-            "en": "GLM complete",
-            "zh": "GLM 完整参数"
-          },
-          "href": {
-            "en": "/en/api-reference/text-series/glm/complete",
-            "zh": "/zh/api-reference/text-series/glm/complete"
-          }
-        }
-      ],
-      "body": {
-        "en": "## GLM-5.2\n\n**GLM-5.2** is now available on OmniMux (with related GLM IDs on pricing).\n\n### New models\n\n- **Model IDs:** `glm-5.2`, `glm-5.1`\n- **API:** Chat Completions at `https://api.omnimux.ai/v1`",
-        "zh": "## GLM-5.2\n\n**GLM-5.2** 现已在 OmniMux 可调用（定价上另有同族 GLM ID）。\n\n### 新模型\n\n- **模型 ID：** `glm-5.2`、`glm-5.1`\n- **API：** Chat Completions：`https://api.omnimux.ai/v1`"
       },
       "schema_version": 1
     }

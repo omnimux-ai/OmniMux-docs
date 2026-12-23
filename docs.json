@@ -245,6 +245,13 @@
                     "icon": "video"
                   },
                   {
+                    "group": "Muse",
+                    "pages": [
+                      "en/api-reference/video-series/models/muse-video-2-0"
+                    ],
+                    "icon": "video"
+                  },
+                  {
                     "group": "PixVerse",
                     "pages": [
                       "en/api-reference/video-series/models/pixverse-v6"
@@ -805,6 +812,13 @@
                       "zh/api-reference/video-series/models/kling-avatar",
                       "zh/api-reference/video-series/models/kling-o3",
                       "zh/api-reference/video-series/models/kling-v3-motion-control"
+                    ],
+                    "icon": "video"
+                  },
+                  {
+                    "group": "Muse",
+                    "pages": [
+                      "zh/api-reference/video-series/models/muse-video-2-0"
                     ],
                     "icon": "video"
                   },

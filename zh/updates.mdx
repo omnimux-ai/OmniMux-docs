@@ -9,6 +9,26 @@ rss: true
 
 分页：**第 1 页** · [第 2 页](/zh/updates/page-2) · [第 3 页](/zh/updates/page-3)
 
+<a id="2026-12-23-muse-video-2-0"></a>
+
+<Update label="2026 年 12 月 23 日" tags={["新模型", "视频"]} rss={{ title: "Muse Video 2.0（720p，4 至 30 秒，多分组）上线" }}>
+
+  ## Muse Video 2.0（`muse-video-2-0`）
+
+  **Muse Video 2.0（`muse-video-2-0`）** 现已上线 OmniMux。
+
+  - **输出规格：** 固定 `720p` MP4，`4` 至 `30` 秒整数时长，默认含同步音轨。
+  - **能力：** 依据所选分组支持文生视频、首帧、首尾帧与多模态参考生成。
+  - **分组（按单价由低到高）：** `muse-video-2-0-pool`、`muse-video-2-0-eco`、`muse-video-2-0-plus`（`POST /v1/video/generations`，支持 `generate_audio: false`、`21:9` 与首尾帧）及 `muse-video-2-0-pro`。
+  - **兼容性：** 旧型号 `muse-video` 保持不变。
+  - **一期暂不开放：** 视频编辑（`video_edit`）与视频延长（`video_extend`）。
+
+  ### 链接
+
+  - [Muse Video 2.0 文档](/zh/api-reference/video-series/models/muse-video-2-0)
+
+</Update>
+
 <a id="2026-12-23-influencer-screenshot-analysis-and-onboarding"></a>
 
 <Update label="2026 年 12 月 23 日" tags={["能力更新", "图像"]} rss={{ title: "新增直播截图人设分析、衰减推荐先验与单视图 1K 首次免费建档" }}>
@@ -1092,22 +1112,6 @@ rss: true
   ### 链接
 
   - [文件上传契约](/zh/api-reference/file-series/upload-stream)
-
-</Update>
-
-<a id="2026-10-16-site-release-announcements"></a>
-
-<Update label="2026 年 10 月 16 日" tags={["平台"]} rss={{ title: "系统更新改用本站上线公告" }}>
-
-  ## 本站上线版本公告
-
-  管理员更新检查改读 OmniMux 本站最近成功上线的公告。部署及健康检查成功后，系统自动发布版本和发布时间。公告独立于当前运行的应用，不是上游可升级清单，也不会自动升级；查看详情会打开当前语言现有的 API 更新页。
-
-  公告读取失败仍会报错，上次结果明确标为缓存，旧来源结果不再用于新来源。上游版本相同但本站构建标识不同，不能据此声称较新或较旧。本次不启用模型、不改变价格或登录方式。
-
-  ### 链接
-
-  - [文档](/zh/faqs/features)
 
 </Update>
 

@@ -1,0 +1,146 @@
+---
+title: "Muse Video 2.0 Video Generation"
+sidebarTitle: "Muse Video 2.0 Video Generation"
+description: "Muse Video 2.0 video generation (model `muse-video-2-0`, 720p MP4, 4 to 30 seconds with synchronized audio)"
+api: "POST https://api.omnimux.ai/v1/videos"
+---
+
+- Create: `POST /v1/videos` (or `POST /v1/video/generations` on the `muse-video-2-0-plus` group) with `model` set to `muse-video-2-0`
+- Async: poll [Video task](/en/api-reference/tasks/video-task) with the returned `task_id`
+- Output: fixed `720p` MP4 with synchronized audio by default (groups supporting `generate_audio: false` can emit silent MP4)
+- Duration: `4` to `30` integer seconds across all public groups
+- Groups (ordered lowest to highest unit price on the pricing page):
+  - `muse-video-2-0-pool`: `POST /v1/videos`, aspect ratios `16:9` / `9:16` / `1:1` (or `adaptive` on `first_frame`), supports `text_to_video`, `first_frame`, and `video_multi_ref` (up to 10 images, 5 videos, 5 audios)
+  - `muse-video-2-0-eco`: `POST /v1/videos`, aspect ratios `1:1` / `16:9` / `9:16` / `4:3` / `3:4` / `2:3` / `3:2` (no `21:9`), supports `text_to_video` and `video_multi_ref` (up to 20 images, 5 videos, 5 audios; no frame inputs)
+  - `muse-video-2-0-plus`: `POST /v1/video/generations`, supports `1:1` / `16:9` / `9:16` / `4:3` / `3:4` / `2:3` / `3:2` / `21:9` / `adaptive`, `text_to_video`, `first_frame`, `first_last_frame`, `video_multi_ref` (at most 10 total media attachments, up to 5 videos and 5 audios), and `generate_audio: false`
+  - `muse-video-2-0-pro`: `POST /v1/videos`, aspect ratios `1:1` / `16:9` / `9:16` / `4:3` / `3:4` / `2:3` / `3:2` (no `21:9`), supports `text_to_video` and `video_multi_ref` (up to 20 images, 5 videos, 5 audios; no frame inputs)
+- Legacy `muse-video` remains unchanged for backward compatibility
+- Persist result URLs promptly (upstream links may expire)
+
+## Identity
+
+| Field | Value |
+| --- | --- |
+| Series | Video series |
+| Brand | Muse |
+| model | `muse-video-2-0` |
+
+## Supported Modes
+
+| Mode (`operation`) | Description |
+| --- | --- |
+| `text_to_video` | Text-to-video (all groups) |
+| `first_frame` | First-frame image-to-video (`adaptive` aspect ratio; supported on `pool` and `plus`) |
+| `first_last_frame` | First and last frame interpolation (`adaptive` aspect ratio; supported on `plus`) |
+| `video_multi_ref` | Multimodal reference generation (images, videos, and/or audio; at least 1 reference item required) |
+
+> Phase 1 does not expose `video_edit` or `video_extend`.
+
+## Endpoint
+
+| Method | Path |
+| --- | --- |
+| `POST` | `/v1/videos` |
+| `GET` | `/v1/videos/{task_id}` |
+| `GET` | `/v1/videos/{task_id}/content` |
+| `POST` | `/v1/video/generations` |
+| `GET` | `/v1/video/generations/{task_id}` |
+
+Base URL: `https://api.omnimux.ai`
+
+## Authorizations
+
+| Name | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `Authorization` | header | string | yes | `Bearer sk-...` (API key) |
+
+## Body
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | `muse-video-2-0` (or `muse-video-2-0@<group>`) |
+| `prompt` | string | yes | Text prompt describing the scene, motion, and audio |
+| `seconds` / `duration` | integer | no | Output duration from `4` to `30` seconds (default `5` on OpenAI-compatible routes when omitted) |
+| `resolution` | string | no | Fixed `720p` |
+| `aspect_ratio` / `size` | string | no | Explicit ratio required on narrowed OpenAI groups (`pool`, `eco`, `pro`); `21:9` and `adaptive` on T2V/reference are supported on `plus` |
+| `generate_audio` | boolean | no | Default `true`; setting `false` outputs silent MP4 on groups that support audio toggle (`plus`) |
+| `output_format` | string | no | Only `mp4` is accepted |
+| `first_frame` / `last_frame` | string | no | Frame image URLs (mutually exclusive with reference arrays; aliases `first_frame_image` / `last_frame_image` accepted) |
+| `image_with_roles` | array | no | Role-tagged frame or reference image entries (`first_frame`, `last_frame`, `reference`) |
+| `reference_image_urls` / `images` | array | no | Up to 20 reference image URLs (max 10 on `pool`; max 10 total attachments on `plus`; JPEG/PNG/WebP, max 40 MiB each) |
+| `reference_video_urls` / `videos` | array | no | Up to 5 reference video URLs (MP4/MOV/WebM/3GPP, max 40 MiB and 120s each) |
+| `reference_audio_urls` / `audios` | array | no | Up to 5 reference audio URLs (MP3/WAV/M4A/OGG/FLAC/AAC/Opus, max 40 MiB each) |
+
+## Response
+
+### 200 (create)
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `task_id` | string | Task id for polling |
+| `status` | string | e.g. `queued` / `pending` / `processing` / `completed` |
+
+See [Video task](/en/api-reference/tasks/video-task). Errors: right rail and [Error codes](/en/faqs/connection-usage).
+
+<Panel>
+
+<RequestExample>
+
+```bash cURL
+curl --request POST \
+  --url https://api.omnimux.ai/v1/videos \
+  --header 'Authorization: Bearer <token>' \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "model": "muse-video-2-0@muse-video-2-0-eco",
+  "prompt": "Calm turquoise lake at sunrise, slow dolly forward, soft ambient water sound.",
+  "seconds": 4,
+  "resolution": "720p",
+  "aspect_ratio": "16:9"
+}'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "task_id": "task_01HXYZABCDEF",
+  "status": "queued"
+}
+```
+
+```json 400
+{ "error": { "message": "Invalid request", "type": "invalid_request_error", "code": "bad_request" } }
+```
+
+```json 401
+{ "error": { "message": "Invalid token", "type": "authentication_error", "code": "unauthorized" } }
+```
+
+```json 402
+{
+  "error": {
+    "message": "Insufficient quota. Please top up your account.",
+    "type": "insufficient_quota",
+    "code": "insufficient_quota"
+  }
+}
+```
+
+```json 403
+{ "error": { "message": "Forbidden", "type": "permission_error", "code": "forbidden" } }
+```
+
+```json 429
+{ "error": { "message": "Rate limit exceeded", "type": "rate_limit_error", "code": "rate_limit_exceeded" } }
+```
+
+```json 500
+{ "error": { "message": "Internal server error", "type": "server_error", "code": "internal_error" } }
+```
+
+</ResponseExample>
+
+</Panel>
