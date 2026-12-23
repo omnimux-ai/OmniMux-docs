@@ -36,6 +36,7 @@ jobs:
 
       - name: Run docs checks
         run: |
+          python3 scripts/check-mdx.py
           python3 scripts/check-publishing.py
           python3 scripts/check-changelog.py
           python3 scripts/check-i18n.py
