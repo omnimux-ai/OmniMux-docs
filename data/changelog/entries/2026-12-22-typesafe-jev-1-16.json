@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "2026-12-22-typesafe-jev-1-16",
+  "published_at": "2026-12-22",
+  "rank": 0,
+  "type": "model_launch",
+  "modality": [
+    "text"
+  ],
+  "title": {
+    "en": "TypeSafe Jev Upgraded to jev-1.16.0 (LTSafe)",
+    "zh": "TypeSafe Jev 升级至 jev-1.16.0（LTSafe）"
+  },
+  "summary": {
+    "en": "TypeSafe Jev is now upgraded to jev-1.16.0 (LTSafe 24-month support) on POST /v1/systemone and POST /typesafe/v1/systemone. The jev alias now routes to jev-1.16.0, retiring jev-1.14.0, jev-1.13.0, jev-latest, and jev-preview. Standard billing stays at $0.042 per 1M input tokens with free output tokens.",
+    "zh": "TypeSafe Jev 现已在 POST /v1/systemone 与 POST /typesafe/v1/systemone 升级至 jev-1.16.0（LTSafe 24 个月长期支持）。兼容别名 jev 现映射至 jev-1.16.0，并下线 jev-1.14.0、jev-1.13.0、jev-latest 与 jev-preview；标准计费仍为输入 $0.042 / 百万 token，输出免费。"
+  },
+  "models": [
+    "jev",
+    "jev-1.16.0"
+  ],
+  "tags": [
+    "text",
+    "typesafe",
+    "jev"
+  ],
+  "links": [
+    {
+      "label": {
+        "en": "TypeSafe System One API Reference",
+        "zh": "TypeSafe System One 接口文档"
+      },
+      "href": {
+        "en": "/en/api-reference/text-series/typesafe/systemone",
+        "zh": "/zh/api-reference/text-series/typesafe/systemone"
+      }
+    }
+  ],
+  "body": {
+    "en": "## TypeSafe Jev 1.16.0 (LTSafe)\n\nOmniMux has upgraded TypeSafe System One to **Jev 1.16.0** (`jev-1.16.0`), TypeSafe's first LTSafe release with a guaranteed 24-month lifespan.\n\n### What changed\n\n- **Active model IDs:** `jev` (alias mapped to `jev-1.16.0`) and `jev-1.16.0`\n- **Retired IDs:** `jev-1.14.0`, `jev-1.13.0`, `jev-latest`, and `jev-preview` are removed from the active catalog\n- **API:** `POST /v1/systemone` and `POST /typesafe/v1/systemone`\n- **Highlights:** Stronger numerical verification, instruction hierarchy resistance, long-context structured tracking, and visual bounding-box fidelity. Retains JSON member-order preservation in `state`, JSON/multipart image uploads, optional 256Ki context via `TypeSafe-Danger-Zone-Long-Context: true`, and standard billing (`$0.042` per 1M input tokens, output tokens free).",
+    "zh": "## TypeSafe Jev 1.16.0（LTSafe）\n\nOmniMux 已将 TypeSafe System One 升级至 **Jev 1.16.0**（`jev-1.16.0`），这是 TypeSafe 首个提供 24 个月生命周期保障的 LTSafe 版本。\n\n### 主要变更\n\n- **在售模型标识：** `jev`（别名，映射至 `jev-1.16.0`）与 `jev-1.16.0`\n- **下线标识：** 从在售目录移除 `jev-1.14.0`、`jev-1.13.0`、`jev-latest` 与 `jev-preview`\n- **接口路径：** `POST /v1/systemone` 与 `POST /typesafe/v1/systemone`\n- **核心改进：** 强化数值核验、指令层级与抗注入能力、长上下文结构化追踪及视觉定位框精度。继续保持 `state` JSON 键序保留、JSON/multipart 图片上传、`TypeSafe-Danger-Zone-Long-Context: true` 256Ki 长上下文，以及标准计费（输入 `$0.042` / 百万 token，输出免费）。"
+  }
+}
