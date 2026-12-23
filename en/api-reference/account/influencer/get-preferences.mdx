@@ -1,0 +1,67 @@
+---
+title: "Get Creator Preferences"
+sidebarTitle: "Get Creator Preferences"
+description: "Read the authenticated account's creator role, track, explicit style tags, inferred priors, detected framing, and onboarding status."
+openapi: "openapi/ops/influencer/en/creation.json GET /api/influencer/v1/profile/preferences"
+---
+
+Use this read-only endpoint to retrieve the current account's creator recommendation preferences and onboarding progress.
+
+- Base URL: `https://omnimux.ai`; use a scoped personal access token, not an `sk-` relay key.
+- Required permission: `influencer_creation:read`.
+- Optional `creator_track`, `inferred_style_tags`, and `detected_framing` fields are omitted when unset or empty.
+- Feed items returned by `GET /api/influencer/v1/explore/feed` expose their matching `framing` field (`closeup`, `half_body`, or `full_body`).
+
+To update these fields, call [Update Creator Preferences](/en/api-reference/account/influencer/update-preferences).
+
+<Panel>
+
+<RequestExample>
+
+```bash cURL
+curl --request GET \
+  --url 'https://omnimux.ai/api/influencer/v1/profile/preferences' \
+  --header 'Authorization: Bearer <user-access-token>'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "success": true,
+  "data": {
+    "creator_role": "live_streamer",
+    "creator_track": "chat_beauty_streamer",
+    "style_tags": [],
+    "inferred_style_tags": [
+      "everyday_natural"
+    ],
+    "detected_framing": "half_body",
+    "body_preset_id": null,
+    "onboarding_status": "completed",
+    "updated_at": "2026-12-23T06:38:34Z"
+  }
+}
+```
+
+```json 401
+{
+  "success": false,
+  "code": "AUTH_UNAUTHORIZED",
+  "message": "A valid live account credential is required."
+}
+```
+
+```json 403
+{
+  "success": false,
+  "code": "forbidden",
+  "message": "Access token lacks influencer_creation:read scope."
+}
+```
+
+</ResponseExample>
+
+</Panel>

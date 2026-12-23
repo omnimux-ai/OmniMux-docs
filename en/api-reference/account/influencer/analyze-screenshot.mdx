@@ -1,0 +1,100 @@
+---
+title: "Analyze Profile Screenshot"
+sidebarTitle: "Analyze Profile Screenshot"
+description: "Classify a creator live-stream screenshot into subject usability, primary framing, and up to 2 aesthetic style priors via TypeSafe System One."
+openapi: "openapi/ops/influencer/en/creation.json POST /api/influencer/v1/profile/analyze-screenshot"
+---
+
+Use this endpoint during creator onboarding to analyze an uploaded live-stream screenshot in parallel with portrait generation. It returns structured persona priors that can be stored separately through [Update Creator Preferences](/en/api-reference/account/influencer/update-preferences).
+
+- Base URL: `https://omnimux.ai`; authenticate with a scoped personal access token, not an `sk-` relay key.
+- Required permission: `influencer_creation:write`.
+- Model routing: calls TypeSafe System One with the default alias `jev` (mapped on the gateway route to `jev-1.16.0`).
+- Image handling: fetches under public-only SSRF protection (max 5 MiB), downscales the longest edge to at most 768px, and encodes JPEG before calling the analyzer.
+
+<Note>
+Managed host URLs (for example `files.omnimux.ai`) must belong to the authenticated account as an active upload record. Unowned or expired managed URLs return HTTP 400 `invalid_reference_image`. When subject usability scores below 0.70, the endpoint returns `usable_female_subject: false`, `framing: null`, and an empty `aesthetic_styles` array.
+</Note>
+
+| Field | Values / constraint | Description |
+| --- | --- | --- |
+| `creator_track` | `talent_streamer`, `chat_beauty_streamer`, `group_streamer`, `commerce_streamer`, `short_video_creator`, `mcn_operator` | Optional fine-grained track passed as context; maps to `creator_role` when `creator_role` is omitted |
+| `creator_role` | `live_streamer`, `beauty_blogger`, `fashion_commerce`, `mcn_operator` | Optional creator role |
+| `surface` | `web`, `app` | Optional client surface identifier |
+| `framing` (response) | `closeup`, `half_body`, `full_body`, or `null` | Primary detected framing for non-decaying recommendation fit scoring |
+| `aesthetic_styles` (response) | At most 2 items from `pure_desire`, `old_money_gala`, `kpop_idol`, `cool_guofeng`, `hk_retro`, `quiet_luxury`, `sweet_spicy_y2k`, `island_sunset`, `french_chic`, `everyday_natural` | Inferred persona priors; treat as optional priors separate from explicit `style_tags` |
+
+<Panel>
+
+<RequestExample>
+
+```bash cURL
+curl --request POST \
+  --url 'https://omnimux.ai/api/influencer/v1/profile/analyze-screenshot' \
+  --header 'Authorization: Bearer <user-access-token>' \
+  --header 'Content-Type: application/json' \
+  --data '{"image_url":"https://files.omnimux.ai/REPLACE_WITH_OWNED_UPLOAD.webp","creator_track":"chat_beauty_streamer","creator_role":"live_streamer","surface":"app"}'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "success": true,
+  "data": {
+    "usable_female_subject": true,
+    "framing": "half_body",
+    "aesthetic_styles": [
+      "everyday_natural"
+    ],
+    "source": "ai",
+    "model": "jev-1.16.0"
+  }
+}
+```
+
+```json 400
+{
+  "success": false,
+  "code": "invalid_reference_image",
+  "message": "managed image material has no active owned file record"
+}
+```
+
+```json 401
+{
+  "success": false,
+  "code": "AUTH_UNAUTHORIZED",
+  "message": "A valid live account credential is required."
+}
+```
+
+```json 403
+{
+  "success": false,
+  "code": "forbidden",
+  "message": "Access token lacks influencer_creation:write scope."
+}
+```
+
+```json 429
+{
+  "success": false,
+  "code": "rate_limited",
+  "message": "Too many requests, please retry later."
+}
+```
+
+```json 503
+{
+  "success": false,
+  "code": "screenshot_analysis_unavailable",
+  "message": "screenshot analysis is temporarily unavailable"
+}
+```
+
+</ResponseExample>
+
+</Panel>

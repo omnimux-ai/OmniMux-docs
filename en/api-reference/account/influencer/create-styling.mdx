@@ -15,6 +15,8 @@ A pinned reference can omit `url`. If supplied, it must match the URL returned b
 
 The website may pin catalog portraits in its session-only flow. In this API, put URLs for your subject portraits in `subject_images`. Sending `subject_pins` returns HTTP 400.
 
+App clients can redeem the account's one-time onboarding free portrait grant by setting `use_free_onboarding_single_view: true` together with `surface: "app"`, non-retouch single `portrait` mode, `model: "gpt-image-2.6"`, and `resolution: "1K"`. Pass `X-Starmiro-Device-Id` to enforce the shared per-device grant cap. Eligibility is advertised in `onboarding.free_single_view_1k_available` on `GET /api/influencer/v1/billing/me`, shares the single onboarding grant row mutually exclusively with `use_free_onboarding_multiview`, and resets to `eligible` if the task fails and refunds.
+
 <Note>
 HTTP 200 returns a queued task or the matching recovered task. Poll [Get Creation Task](/en/api-reference/account/influencer/get-task) for the result. When acceptance is uncertain, use the same request ID and the same inputs, or [recover the request](/en/api-reference/account/influencer/get-request). HTTP 403 can indicate either missing permission or insufficient quota. Read the error code.
 </Note>

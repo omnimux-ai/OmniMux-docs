@@ -9,6 +9,27 @@ Stay up to date with OmniMux gateway model launches and platform changes. The fu
 
 Pages: **Page 1** · [Page 2](/en/updates/page-2) · [Page 3](/en/updates/page-3)
 
+<a id="2026-12-23-influencer-screenshot-analysis-and-onboarding"></a>
+
+<Update label="December 23, 2026" tags={["Improvements", "Image"]} rss={{ title: "Creator Screenshot Persona Analysis, Decaying Priors & Single-View Onboarding Grant" }}>
+
+  Creator onboarding APIs now support screenshot-based persona analysis, decaying recommendation priors, and one-time single-view 1K free portrait creation.
+
+  ### New and Updated Endpoints
+
+  - **`POST /api/influencer/v1/profile/analyze-screenshot`:** Accepts an owned uploaded screenshot or public HTTPS image (max 5 MiB), downscales to at most 768px, and calls TypeSafe System One via `jev` (resolved to `jev-1.16.0`) to return `usable_female_subject`, `framing`, and up to 2 `aesthetic_styles`. Fails closed below 0.70 confidence.
+  - **`GET` / `PUT /api/influencer/v1/profile/preferences`:** Adds `creator_track`, `inferred_style_tags` (strictly separated from explicit `style_tags` and decayed smoothly by `1 / (1 + 0.65 * max(0, n))`), and non-decaying `detected_framing`. Omitting inferred fields preserves stored values; switching to an incompatible `creator_role` or clearing it to `null` without `creator_track` clears stale `creator_track`.
+  - **`GET /api/influencer/v1/explore/feed`:** Exposes `framing` (`closeup`, `half_body`, or `full_body`) on feed items.
+  - **`GET /api/influencer/v1/billing/me` & `POST /api/influencer/v1/styling`:** Adds `onboarding.free_single_view_1k_available` and `use_free_onboarding_single_view` (`surface: "app"`, non-retouch `portrait`, `gpt-image-2.6`, `1K`), sharing the one-time onboarding grant and `X-Starmiro-Device-Id` cap mutually exclusively with `use_free_onboarding_multiview`.
+
+  ### Links
+
+  - [Analyze Profile Screenshot](/en/api-reference/account/influencer/analyze-screenshot)
+  - [Update Creator Preferences](/en/api-reference/account/influencer/update-preferences)
+  - [Create Styling Image](/en/api-reference/account/influencer/create-styling)
+
+</Update>
+
 <a id="2026-12-23-kling-4-5"></a>
 
 <Update label="December 23, 2026" tags={["New models", "Video"]} rss={{ title: "Kling 4.5 (480p and 1080p, up to 45s)" }}>
@@ -1085,25 +1106,6 @@ Pages: **Page 1** · [Page 2](/en/updates/page-2) · [Page 3](/en/updates/page-3
   ### Links
 
   - [Documentation](/en/faqs/features)
-
-</Update>
-
-<a id="2026-10-16-character-video-cli"></a>
-
-<Update label="October 16, 2026" tags={["Improvements", "Image", "Video", "Platform"]} rss={{ title: "OmniMux CLI 0.5.0: character and reference-video creation" }}>
-
-  Version **0.5.0** adds account-scoped character creation and reuse, optional multiview sheets, reference-video generation, bounded waits, original-request recovery and verified downloads. New device approvals explicitly include creative permissions and account credits/subscription usage; existing credentials are not expanded automatically.
-
-  Character and multiview outputs share owned workbench history. A multiview sheet contains several views in one image and has a separate generation charge. Actual image dimensions are determined by the downloaded file. Consumers do not choose models or supplier groups.
-
-  Video defaults are motion mode and 480p. The server inspects reference clips of 4–30 seconds; callers do not provide a duration override. Finished duration may differ, and a four-second reference/request has produced about 3.71 seconds. Reference audio is supplied to generation, but output loudness may change; lossless or bit-for-bit audio preservation is not promised. Inspect the completed file rather than treating task success or request metadata as media acceptance.
-
-  Creation requires a compatible enabled service. Reuse the original request ID after uncertain submission instead of opening a new billable request. Waiting timeout does not cancel cloud work; downloads refuse overwrite by default.
-
-  ### Links
-
-  - [Creation workflow](/en/api-reference/account/influencer/options)
-  - [Video contract and output limitations](/en/api-reference/account/influencer/create-video)
 
 </Update>
 

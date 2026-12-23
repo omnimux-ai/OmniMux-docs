@@ -15,6 +15,8 @@ App 传 `surface: "app"`，并从 App 目录选择 `cn` 素材。省略 `surface
 
 网站的会话流程支持固定引用公共人像。本接口通过 `subject_images` 传入主体人像地址，传入 `subject_pins` 会返回 HTTP 400。
 
+App 客户端可在 `surface: "app"`、非修图单视图 `portrait` 模式、`model: "gpt-image-2.6"` 与 `resolution: "1K"` 条件下传入 `use_free_onboarding_single_view: true`，核销本账号唯一一次单视图 1K 首次免费建档权益，并建议携带 `X-Starmiro-Device-Id` 请求头用于设备级限额校验。权益可用性由 `GET /api/influencer/v1/billing/me` 的 `onboarding.free_single_view_1k_available` 返回，与 `use_free_onboarding_multiview` 互斥共享同一条新人建档权益，任务失败退款后自动恢复为 `eligible`。
+
 <Note>
 HTTP 200 返回已入队或恢复的任务。通过[查询创作任务](/zh/api-reference/account/influencer/get-task)读取结果。提交状态不明时，使用相同请求 ID 和入参重试，或[按请求 ID 恢复](/zh/api-reference/account/influencer/get-request)。HTTP 403 可能表示授权不足或生成额度不足，请查看错误码。
 </Note>

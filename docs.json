@@ -491,7 +491,10 @@
                       "en/api-reference/account/influencer/list-tasks",
                       "en/api-reference/account/influencer/get-task",
                       "en/api-reference/account/influencer/get-artifacts",
-                      "en/api-reference/account/influencer/get-request"
+                      "en/api-reference/account/influencer/get-request",
+                      "en/api-reference/account/influencer/analyze-screenshot",
+                      "en/api-reference/account/influencer/get-preferences",
+                      "en/api-reference/account/influencer/update-preferences"
                     ]
                   }
                 ],
@@ -1052,7 +1055,10 @@
                       "zh/api-reference/account/influencer/list-tasks",
                       "zh/api-reference/account/influencer/get-task",
                       "zh/api-reference/account/influencer/get-artifacts",
-                      "zh/api-reference/account/influencer/get-request"
+                      "zh/api-reference/account/influencer/get-request",
+                      "zh/api-reference/account/influencer/analyze-screenshot",
+                      "zh/api-reference/account/influencer/get-preferences",
+                      "zh/api-reference/account/influencer/update-preferences"
                     ]
                   }
                 ],

@@ -2,9 +2,60 @@
   "schema_version": 1,
   "page": 2,
   "page_size": 50,
-  "total": 108,
+  "total": 109,
   "total_pages": 3,
   "items": [
+    {
+      "id": "2026-10-16-character-video-cli",
+      "published_at": "2026-10-16",
+      "type": "capability",
+      "modality": [
+        "image",
+        "video",
+        "platform"
+      ],
+      "title": {
+        "en": "OmniMux CLI 0.5.0: character and reference-video creation",
+        "zh": "OmniMux 命令行0.5.0：角色创建与参考视频生成"
+      },
+      "summary": {
+        "en": "Create and reuse character sheets, optionally generate multiview sheets, submit reference-driven videos, recover original requests and download completed files through the account-scoped CLI.",
+        "zh": "通过账号命令行创建和复用角色、可选生成多角度设定图、结合参考视频生成成片，并按原请求恢复、等待和下载成品。"
+      },
+      "models": [],
+      "tags": [
+        "cli",
+        "characters",
+        "reference-video"
+      ],
+      "links": [
+        {
+          "label": {
+            "en": "Creation workflow",
+            "zh": "创作流程"
+          },
+          "href": {
+            "en": "/en/api-reference/account/influencer/options",
+            "zh": "/zh/api-reference/account/influencer/options"
+          }
+        },
+        {
+          "label": {
+            "en": "Video contract and output limitations",
+            "zh": "视频调用与成品限制"
+          },
+          "href": {
+            "en": "/en/api-reference/account/influencer/create-video",
+            "zh": "/zh/api-reference/account/influencer/create-video"
+          }
+        }
+      ],
+      "body": {
+        "en": "Version **0.5.0** adds account-scoped character creation and reuse, optional multiview sheets, reference-video generation, bounded waits, original-request recovery and verified downloads. New device approvals explicitly include creative permissions and account credits/subscription usage; existing credentials are not expanded automatically.\n\nCharacter and multiview outputs share owned workbench history. A multiview sheet contains several views in one image and has a separate generation charge. Actual image dimensions are determined by the downloaded file. Consumers do not choose models or supplier groups.\n\nVideo defaults are motion mode and 480p. The server inspects reference clips of 4–30 seconds; callers do not provide a duration override. Finished duration may differ, and a four-second reference/request has produced about 3.71 seconds. Reference audio is supplied to generation, but output loudness may change; lossless or bit-for-bit audio preservation is not promised. Inspect the completed file rather than treating task success or request metadata as media acceptance.\n\nCreation requires a compatible enabled service. Reuse the original request ID after uncertain submission instead of opening a new billable request. Waiting timeout does not cancel cloud work; downloads refuse overwrite by default.",
+        "zh": "**0.5.0** 增加账号角色创建与复用、可选多角度设定图、参考视频生成、有期限等待、原请求恢复及完整文件下载。新设备授权会明确说明创作权限及账号积分/订阅额度使用；旧凭据不会自动扩权。\n\n角色和多角度作品与网页本人历史互通。多角度是在同一张图片中的多个视图，会另行消耗生成额度；图片实际像素以下载文件为准。不要求用户选择模型或供应商分组。\n\n视频默认采用运动交换和480档，后台识别4–30秒参考视频，不接受用户手填时长。成片时长可能不同，已观察到4秒参考及请求返回约3.71秒成片。参考原声会传入生成，但成片音量可能变化，不承诺无损或逐个音频采样完全相同。请检查下载成片，不将任务成功或请求参数当作成品验收。\n\n创建需要服务支持并启用相应能力。提交结果不明时按原请求编号查回，不另开收费新单；等待超时不取消云端任务，下载默认拒绝覆盖已有文件。"
+      },
+      "schema_version": 1
+    },
     {
       "id": "2026-10-16-gpt-image-standard-scope",
       "published_at": "2026-10-16",
@@ -2245,56 +2296,6 @@
       "body": {
         "en": "## GLM-5.2\n\n**GLM-5.2** is now available on OmniMux (with related GLM IDs on pricing).\n\n### New models\n\n- **Model IDs:** `glm-5.2`, `glm-5.1`\n- **API:** Chat Completions at `https://api.omnimux.ai/v1`",
         "zh": "## GLM-5.2\n\n**GLM-5.2** 现已在 OmniMux 可调用（定价上另有同族 GLM ID）。\n\n### 新模型\n\n- **模型 ID：** `glm-5.2`、`glm-5.1`\n- **API：** Chat Completions：`https://api.omnimux.ai/v1`"
-      },
-      "schema_version": 1
-    },
-    {
-      "id": "2026-06-16-kling",
-      "published_at": "2026-06-16",
-      "type": "model_launch",
-      "modality": [
-        "video"
-      ],
-      "title": {
-        "en": "Kling V3 and Kling V2.6",
-        "zh": "Kling V3 与 Kling V2.6"
-      },
-      "summary": {
-        "en": "Kling video models on OmniMux.",
-        "zh": "Kling 视频模型已在 OmniMux 可调用。"
-      },
-      "models": [
-        "kling-v3",
-        "kling-v2-6"
-      ],
-      "tags": [
-        "video"
-      ],
-      "links": [
-        {
-          "label": {
-            "en": "Video task poll",
-            "zh": "视频任务查询"
-          },
-          "href": {
-            "en": "/en/api-reference/tasks/video-task",
-            "zh": "/zh/api-reference/tasks/video-task"
-          }
-        },
-        {
-          "label": {
-            "en": "Pricing",
-            "zh": "定价"
-          },
-          "href": {
-            "en": "/en/api-reference/account/pricing",
-            "zh": "/zh/api-reference/account/pricing"
-          }
-        }
-      ],
-      "body": {
-        "en": "## Kling\n\n**Kling** video models are available on OmniMux.\n\n### New models\n\n- **Model IDs:** `kling-v3`, `kling-v2-6`\n- **API:** async `POST` / `GET` `/v1/video/generations`\n\nPin IDs from live pricing; request parameters follow the video task contract.",
-        "zh": "## Kling\n\n**Kling** 视频模型已在 OmniMux 可调用。\n\n### 新模型\n\n- **模型 ID：** `kling-v3`、`kling-v2-6`\n- **API：** 异步 `POST` / `GET` `/v1/video/generations`\n\n精确 ID 以线上定价为准；请求形态遵循视频任务约定。"
       },
       "schema_version": 1
     }

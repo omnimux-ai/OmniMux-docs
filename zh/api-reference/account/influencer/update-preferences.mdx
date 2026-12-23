@@ -1,0 +1,89 @@
+---
+title: "更新创作者偏好"
+sidebarTitle: "更新创作者偏好"
+description: "保存创作者角色、细分赛道、显式风格标签、截图推断先验与主景别。"
+openapi: "openapi/ops/influencer/zh/creation.json PUT /api/influencer/v1/profile/preferences"
+---
+
+使用此接口持久化建档选择以及由[分析直播截图人设](/zh/api-reference/account/influencer/analyze-screenshot)返回的可选先验结果。
+
+- 服务地址：`https://omnimux.ai`，使用限定权限个人访问令牌，不使用 `sk-` 网关密钥。
+- 所需权限：`influencer_creation:write`。
+
+### 字段分离与衰减规则
+
+- **`creator_track` 与 `creator_role`：** 省略 `creator_role` 时，网关自动从 `creator_track` 映射。省略 `creator_track` 且切换为不兼容的 `creator_role` 或传入 `creator_role: null` 时，旧的 `creator_track` 会同步清理。
+- **`style_tags` 与 `inferred_style_tags`：** 推断先验与用户显式选择的 `style_tags` 严格分离存储，不会触发一次性的显式建档加权。
+- **平滑衰减：** 显式与推断风格先验均按 `1 / (1 + 0.65 * max(0, n))` 随 30 天真实交互次数（`n`）衰减。
+- **`detected_framing`：** 与 `GET /api/influencer/v1/explore/feed` 返回的模板 `framing` 做非衰减景别匹配。
+- **省略字段保留：** 旧版客户端省略 `inferred_style_tags` 或 `detected_framing` 时保留原值；显式传 `[]` 或 `""` / `null` 时清空。
+
+<Panel>
+
+<RequestExample>
+
+```bash cURL
+curl --request PUT \
+  --url 'https://omnimux.ai/api/influencer/v1/profile/preferences' \
+  --header 'Authorization: Bearer <user-access-token>' \
+  --header 'Content-Type: application/json' \
+  --data '{"creator_track":"chat_beauty_streamer","style_tags":[],"inferred_style_tags":["everyday_natural"],"detected_framing":"half_body","onboarding_status":"completed"}'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "success": true,
+  "data": {
+    "creator_role": "live_streamer",
+    "creator_track": "chat_beauty_streamer",
+    "style_tags": [],
+    "inferred_style_tags": [
+      "everyday_natural"
+    ],
+    "detected_framing": "half_body",
+    "body_preset_id": null,
+    "onboarding_status": "completed",
+    "updated_at": "2026-12-23T06:38:34Z"
+  }
+}
+```
+
+```json 400
+{
+  "success": false,
+  "code": "invalid_request",
+  "message": "valid JSON body is required"
+}
+```
+
+```json 401
+{
+  "success": false,
+  "code": "AUTH_UNAUTHORIZED",
+  "message": "A valid live account credential is required."
+}
+```
+
+```json 403
+{
+  "success": false,
+  "code": "forbidden",
+  "message": "Access token lacks influencer_creation:write scope."
+}
+```
+
+```json 500
+{
+  "success": false,
+  "code": "preferences_save_failed",
+  "message": "failed to save preferences"
+}
+```
+
+</ResponseExample>
+
+</Panel>
