@@ -798,5 +798,37 @@
     "source": "https://omnimux.ai/api/pricing",
     "historical_commit": "a23adf499f5924304d7246066f3dfe35c6ce91d4",
     "reason": "The unchanged dated entry exists at the recorded commit. Public GET /api/pricing (request-id 202612211059325520831078268d9d6A6l1Tflo) returned 80 distinct models and omitted gemini-3.8-flash. Preserve the historical record without inferring a removal date or asserting current availability."
+  },
+  {
+    "entry_id": "2026-11-28-typesafe-jev",
+    "model": "jev-1.14.0",
+    "checked_at": "2026-12-23T03:46:43.452Z",
+    "source": "https://omnimux.ai/api/pricing",
+    "historical_commit": "2e10ad5600eb46bf4ccc19daf78c6d4a7e253c65",
+    "reason": "Unchanged historical launch record at commit 2e10ad5600eb46bf4ccc19daf78c6d4a7e253c65. Public GET 200 (77 models, request-id 202612230346428262267108268d9d68Az5dtjM) omits jev-1.14.0 after consolidating the catalog to jev (mapped to jev-1.16.0) and jev-1.16.0. Preserve historical fact only without asserting current availability."
+  },
+  {
+    "entry_id": "2026-11-28-typesafe-jev",
+    "model": "jev-1.13.0",
+    "checked_at": "2026-12-23T03:46:43.452Z",
+    "source": "https://omnimux.ai/api/pricing",
+    "historical_commit": "2e10ad5600eb46bf4ccc19daf78c6d4a7e253c65",
+    "reason": "Unchanged historical launch record at commit 2e10ad5600eb46bf4ccc19daf78c6d4a7e253c65. Public GET 200 (77 models, request-id 202612230346428262267108268d9d68Az5dtjM) omits jev-1.13.0 after consolidating the catalog to jev (mapped to jev-1.16.0) and jev-1.16.0. Preserve historical fact only without asserting current availability."
+  },
+  {
+    "entry_id": "2026-11-28-typesafe-jev",
+    "model": "jev-latest",
+    "checked_at": "2026-12-23T03:46:43.452Z",
+    "source": "https://omnimux.ai/api/pricing",
+    "historical_commit": "2e10ad5600eb46bf4ccc19daf78c6d4a7e253c65",
+    "reason": "Unchanged historical launch record at commit 2e10ad5600eb46bf4ccc19daf78c6d4a7e253c65. Public GET 200 (77 models, request-id 202612230346428262267108268d9d68Az5dtjM) omits jev-latest after consolidating the catalog to jev (mapped to jev-1.16.0) and jev-1.16.0. Preserve historical fact only without asserting current availability."
+  },
+  {
+    "entry_id": "2026-11-28-typesafe-jev",
+    "model": "jev-preview",
+    "checked_at": "2026-12-23T03:46:43.452Z",
+    "source": "https://omnimux.ai/api/pricing",
+    "historical_commit": "2e10ad5600eb46bf4ccc19daf78c6d4a7e253c65",
+    "reason": "Unchanged historical launch record at commit 2e10ad5600eb46bf4ccc19daf78c6d4a7e253c65. Public GET 200 (77 models, request-id 202612230346428262267108268d9d68Az5dtjM) omits jev-preview after consolidating the catalog to jev (mapped to jev-1.16.0) and jev-1.16.0. Preserve historical fact only without asserting current availability."
   }
 ]
