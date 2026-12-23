@@ -1,0 +1,148 @@
+---
+title: "Kling 4.5 视频生成"
+sidebarTitle: "Kling 4.5 视频生成"
+description: "Kling 4.5 视频生成（model `kling-4-5`，支持 480p 与 1080p，最长 45 秒并自带同步音轨）"
+api: "POST https://api.omnimux.ai/v1/video/generations"
+---
+
+- 创建：`POST /v1/video/generations`（或 OpenAI 兼容视频分组上的 `POST /v1/videos`），`model` 固定为 `kling-4-5`
+- 异步任务：用返回的 `task_id` 查询 [查询视频任务](/zh/api-reference/tasks/video-task)
+- 支持 `480p` 与 `1080p` 分辨率（默认 `1080p`），始终包含同步音轨（不可关闭）；支持文生视频、首帧图生视频与首尾帧生视频（最多 2 张图片，不支持仅尾帧、参考图列表、参考视频或参考音频）
+- 分组说明：
+  - `default`：支持 3 至 45 秒整数时长（`POST /v1/video/generations`），覆盖 `480p` 与 `1080p`
+  - `kling-4-5-480p-eco`：支持 10 至 45 秒整数时长（`POST /v1/videos`），固定 `480p` 经济档
+  - `kling-4-5-1080p-eco`：支持 10 至 45 秒整数时长（`POST /v1/videos`），固定 `1080p` 经济档
+- 产物 URL 请及时落盘（上游链接可能有时效）
+
+## 身份
+
+| 字段 | 值 |
+| --- | --- |
+| 系列 | 视频系列 |
+| 品牌 | Kling |
+| model | `kling-4-5` |
+
+## 支持模式
+
+| 模式 (`operation`) | 说明 |
+| --- | --- |
+| `text_to_video` | 文生视频 |
+| `first_frame` | 首帧图生视频（固定 `adaptive` 宽高比） |
+| `first_last_frame` | 首尾帧视频生成（固定 `adaptive` 宽高比） |
+
+> 一期暂不开放样片转正片（`draft` / `draft_task_id`）与 `prompt_mode=precision`。
+
+## 接口
+
+| 方法 | 路径 |
+| --- | --- |
+| `POST` | `/v1/video/generations` |
+| `GET` | `/v1/video/generations/{task_id}` |
+| `POST` | `/v1/videos` |
+| `GET` | `/v1/videos/{task_id}` |
+| `GET` | `/v1/videos/{task_id}/content` |
+
+Base URL：`https://api.omnimux.ai`
+
+## 鉴权
+
+| 名称 | 位置 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- | --- |
+| `Authorization` | header | string | 是 | `Bearer sk-...`（API Key） |
+
+## 请求体
+
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `model` | string | 是 | 固定为 `kling-4-5` |
+| `prompt` | string | 是 | `text_to_video` 必填；按字符比例限长：`ascii/52000 + non_ascii/22000 <= 1` |
+| `duration` / `seconds` | integer | 否 | 视频时长（秒）：`default` 支持 3 至 45，`kling-4-5-480p-eco` 与 `kling-4-5-1080p-eco` 支持 10 至 45（不支持 `-1` 自动时长） |
+| `resolution` | string | 否 | 分辨率：`480p` 或 `1080p`（`default` 默认 `1080p`，经济档按分组固定） |
+| `aspect_ratio` / `size` | string | 否 | 画面比例：`21:9`、`16:9`、`4:3`、`1:1`、`3:4`、`9:16`（`default` 文生支持 `adaptive`；首帧/首尾帧请省略或传 `adaptive`） |
+| `generate_audio` | boolean | 否 | 固定为 `true`（不可设为 `false`） |
+| `image_with_roles` | array | 否 | 最多 2 张帧图片（`first_frame` 必填，`last_frame` 可选，`.jpg`/`.jpeg`/`.png`，单张不超过 30 MB） |
+| `first_frame` / `last_frame` | string | 否 | 帧图片 URL（`POST /v1/videos`，兼容 `first_frame_image` / `last_frame_image`） |
+| `image_urls` | array | 否 | 可选的 1 至 2 张有序帧图片 URL（`[first]` 或 `[first, last]`） |
+
+## 响应
+
+### 200（创建）
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `task_id` | string | 任务 id，用于轮询 |
+| `status` | string | 如 `queued` / `pending` / `processing` / `completed` |
+
+轮询字段见 [查询视频任务](/zh/api-reference/tasks/video-task)。错误见右栏与 [错误码](/zh/faqs/connection-usage)。
+
+<Panel>
+
+<RequestExample>
+
+```bash cURL
+curl --request POST \
+  --url https://api.omnimux.ai/v1/videos \
+  --header 'Authorization: Bearer <token>' \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "model": "kling-4-5@kling-4-5-1080p-eco",
+  "prompt": "A calm morning breeze gently moves green leaves beside a quiet mountain lake, subtle realistic motion, ambient nature sound.",
+  "seconds": 10,
+  "aspect_ratio": "16:9"
+}'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "task_id": "task_01HXYZABCDEF",
+  "status": "queued"
+}
+```
+
+```json 400
+{
+  "error": { "message": "Invalid request", "type": "invalid_request_error", "code": "bad_request" }
+}
+```
+
+```json 401
+{
+  "error": { "message": "Invalid token", "type": "authentication_error", "code": "unauthorized" }
+}
+```
+
+```json 402
+{
+  "error": {
+    "message": "Insufficient quota. Please top up your account.",
+    "type": "insufficient_quota",
+    "code": "insufficient_quota"
+  }
+}
+```
+
+```json 403
+{
+  "error": { "message": "Forbidden", "type": "permission_error", "code": "forbidden" }
+}
+```
+
+```json 429
+{
+  "error": { "message": "Rate limit exceeded", "type": "rate_limit_error", "code": "rate_limit_exceeded" }
+}
+```
+
+```json 500
+{
+  "error": { "message": "Internal server error", "type": "server_error", "code": "internal_error" }
+}
+```
+
+</ResponseExample>
+
+</Panel>
