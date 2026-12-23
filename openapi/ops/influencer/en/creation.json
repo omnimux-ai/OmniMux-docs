@@ -2127,6 +2127,15 @@
               "type": "string"
             },
             "description": "Optional compatibility header. Ignored for authentication and ownership; the server derives the account from the credential."
+          },
+          {
+            "name": "X-Starmiro-Device-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional client device identifier, hashed server-side solely to enforce the shared per-device onboarding free-grant limit."
           }
         ],
         "requestBody": {
@@ -2835,6 +2844,384 @@
             "source": "curl --request POST \\\n  --url 'https://omnimux.ai/api/influencer/v1/upscales' \\\n  --header 'Authorization: Bearer <user-access-token>' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\"request_id\":\"creator-upscale-0001\",\"media_type\":\"image\",\"model\":\"nano-banana-3\",\"source_task_id\":\"task_example_character\",\"resolution\":\"4K\",\"output_format\":\"png\"}'"
           }
         ]
+      }
+    },
+    "/api/influencer/v1/profile/analyze-screenshot": {
+      "post": {
+        "operationId": "InfluencerAnalyzeProfileScreenshot",
+        "summary": "Analyze Profile Screenshot",
+        "description": "Requires explicit influencer_creation:write. Scales an owned uploaded screenshot or public HTTPS image to at most 768px on the longest edge and calls TypeSafe System One (default alias jev, routed to jev-1.16.0) to return subject usability, framing, and up to 2 inferred aesthetic styles.",
+        "x-required-scopes": [
+          "influencer_creation:write"
+        ],
+        "parameters": [
+          {
+            "name": "New-Api-User",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional compatibility header. Ignored for authentication and ownership; the server derives the account from the credential."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfileScreenshotAnalyzeRequest"
+              },
+              "example": {
+                "image_url": "https://files.omnimux.ai/REPLACE_WITH_OWNED_UPLOAD.webp",
+                "creator_track": "chat_beauty_streamer",
+                "creator_role": "live_streamer",
+                "surface": "app"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Analysis completed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ProfileScreenshotAnalyzeResult"
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "usable_female_subject": true,
+                    "framing": "half_body",
+                    "aesthetic_styles": [
+                      "everyday_natural"
+                    ],
+                    "source": "ai",
+                    "model": "jev-1.16.0"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid JSON body, missing image_url, blocked private IP, or managed image not owned by caller.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "code": "invalid_reference_image",
+                  "message": "managed image material has no active owned file record"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid account credential.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "code": "AUTH_UNAUTHORIZED",
+                  "message": "A valid live account credential is required."
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing influencer_creation:write permission.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "code": "forbidden",
+                  "message": "Access token lacks influencer_creation:write scope."
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded on user-critical screenshot analysis route.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "code": "rate_limited",
+                  "message": "Too many requests, please retry later."
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Analyzer route unavailable, timed out, or upstream returned an error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "code": "screenshot_analysis_unavailable",
+                  "message": "screenshot analysis is temporarily unavailable"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/influencer/v1/profile/preferences": {
+      "get": {
+        "operationId": "InfluencerGetProfilePreferences",
+        "summary": "Get Creator Preferences",
+        "description": "Requires explicit influencer_creation:read. Returns the authenticated account's creator role, track, explicit style tags, inferred style priors, detected framing, and onboarding status.",
+        "x-required-scopes": [
+          "influencer_creation:read"
+        ],
+        "parameters": [
+          {
+            "name": "New-Api-User",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional compatibility header. Ignored for authentication and ownership; the server derives the account from the credential."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current preferences returned.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ProfilePreferences"
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "creator_role": "live_streamer",
+                    "creator_track": "chat_beauty_streamer",
+                    "style_tags": [],
+                    "inferred_style_tags": [
+                      "everyday_natural"
+                    ],
+                    "detected_framing": "half_body",
+                    "body_preset_id": null,
+                    "onboarding_status": "completed",
+                    "updated_at": "2026-12-23T06:38:34Z"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid account credential.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "code": "AUTH_UNAUTHORIZED",
+                  "message": "A valid live account credential is required."
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing influencer_creation:read permission.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "code": "forbidden",
+                  "message": "Access token lacks influencer_creation:read scope."
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "InfluencerPutProfilePreferences",
+        "summary": "Update Creator Preferences",
+        "description": "Requires explicit influencer_creation:write. Saves role, track, explicit style tags, and optional inferred priors. inferred_style_tags remains strictly separate from style_tags; omitting inferred fields preserves existing values; omitting creator_track while sending an incompatible creator_role or null clears stale creator_track.",
+        "x-required-scopes": [
+          "influencer_creation:write"
+        ],
+        "parameters": [
+          {
+            "name": "New-Api-User",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional compatibility header. Ignored for authentication and ownership; the server derives the account from the credential."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfilePreferencesUpdateRequest"
+              },
+              "example": {
+                "creator_track": "chat_beauty_streamer",
+                "style_tags": [],
+                "inferred_style_tags": [
+                  "everyday_natural"
+                ],
+                "detected_framing": "half_body",
+                "onboarding_status": "completed"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Preferences saved and normalized.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ProfilePreferences"
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "creator_role": "live_streamer",
+                    "creator_track": "chat_beauty_streamer",
+                    "style_tags": [],
+                    "inferred_style_tags": [
+                      "everyday_natural"
+                    ],
+                    "detected_framing": "half_body",
+                    "body_preset_id": null,
+                    "onboarding_status": "completed",
+                    "updated_at": "2026-12-23T06:38:34Z"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid JSON body.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "code": "invalid_request",
+                  "message": "valid JSON body is required"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid account credential.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "code": "AUTH_UNAUTHORIZED",
+                  "message": "A valid live account credential is required."
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing influencer_creation:write permission.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "code": "forbidden",
+                  "message": "Access token lacks influencer_creation:write scope."
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Failed to persist preferences.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "code": "preferences_save_failed",
+                  "message": "failed to save preferences"
+                }
+              }
+            }
+          }
+        }
       }
     }
   },
@@ -4554,6 +4941,11 @@
           "prompt": {
             "type": "string",
             "maxLength": 2000
+          },
+          "use_free_onboarding_single_view": {
+            "type": "boolean",
+            "default": false,
+            "description": "When true, reserves the account's one-time onboarding single-view 1K free grant. Requires surface=app, non-retouch single portrait mode, gpt-image-2.6, and 1K resolution. Mutually exclusive with use_free_onboarding_multiview on the shared onboarding grant and per-device cap; failed tasks refund back to eligible."
           }
         }
       },
@@ -4761,6 +5153,340 @@
           "media_type"
         ],
         "additionalProperties": false
+      },
+      "ProfileScreenshotAnalyzeRequest": {
+        "type": "object",
+        "required": [
+          "image_url"
+        ],
+        "properties": {
+          "image_url": {
+            "type": "string",
+            "minLength": 1,
+            "description": "HTTPS URL of the creator screenshot to analyze: either an active file uploaded by the authenticated account via /api/v1/files or a public HTTPS JPEG, PNG, or WebP image (max 5 MiB)."
+          },
+          "creator_track": {
+            "type": "string",
+            "enum": [
+              "talent_streamer",
+              "chat_beauty_streamer",
+              "group_streamer",
+              "commerce_streamer",
+              "short_video_creator",
+              "mcn_operator"
+            ],
+            "description": "Optional creator track (6 categories). Mapped to creator_role automatically when creator_role is omitted."
+          },
+          "creator_role": {
+            "type": "string",
+            "enum": [
+              "live_streamer",
+              "beauty_blogger",
+              "fashion_commerce",
+              "mcn_operator"
+            ],
+            "description": "Optional creator role (4 categories)."
+          },
+          "surface": {
+            "type": "string",
+            "enum": [
+              "web",
+              "app"
+            ],
+            "description": "Optional client surface identifier."
+          }
+        }
+      },
+      "ProfileScreenshotAnalyzeResult": {
+        "type": "object",
+        "required": [
+          "usable_female_subject",
+          "framing",
+          "aesthetic_styles",
+          "source"
+        ],
+        "properties": {
+          "usable_female_subject": {
+            "type": "boolean",
+            "description": "Whether the image contains a clear real female creator subject. Below threshold 0.70, returns false with framing=null and an empty aesthetic_styles array."
+          },
+          "framing": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "closeup",
+              "half_body",
+              "full_body",
+              null
+            ],
+            "description": "Detected primary framing; null when usable_female_subject is false."
+          },
+          "aesthetic_styles": {
+            "type": "array",
+            "maxItems": 2,
+            "items": {
+              "type": "string",
+              "enum": [
+                "pure_desire",
+                "old_money_gala",
+                "kpop_idol",
+                "cool_guofeng",
+                "hk_retro",
+                "quiet_luxury",
+                "sweet_spicy_y2k",
+                "island_sunset",
+                "french_chic",
+                "everyday_natural"
+              ]
+            },
+            "description": "Inferred aesthetic persona tags (at most 2 items); empty array when usable_female_subject is false."
+          },
+          "source": {
+            "type": "string",
+            "const": "ai",
+            "description": "Origin of the classification, always ai."
+          },
+          "model": {
+            "type": "string",
+            "example": "jev-1.16.0",
+            "description": "Resolved model identifier returned by the upstream System One route."
+          }
+        }
+      },
+      "ProfilePreferences": {
+        "type": "object",
+        "required": [
+          "creator_role",
+          "style_tags",
+          "body_preset_id",
+          "onboarding_status",
+          "updated_at"
+        ],
+        "properties": {
+          "creator_role": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "live_streamer",
+              "beauty_blogger",
+              "fashion_commerce",
+              "mcn_operator",
+              null
+            ],
+            "description": "Gateway creator role; null when unset."
+          },
+          "creator_track": {
+            "type": "string",
+            "enum": [
+              "talent_streamer",
+              "chat_beauty_streamer",
+              "group_streamer",
+              "commerce_streamer",
+              "short_video_creator",
+              "mcn_operator"
+            ],
+            "description": "Fine-grained creator track (omitted when unset)."
+          },
+          "style_tags": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "type": "string",
+              "enum": [
+                "pure_desire",
+                "old_money_gala",
+                "kpop_idol",
+                "cool_guofeng",
+                "hk_retro",
+                "quiet_luxury",
+                "sweet_spicy_y2k",
+                "island_sunset",
+                "french_chic",
+                "everyday_natural"
+              ]
+            },
+            "description": "Explicitly selected style tags (at most 3 items), kept strictly separate from inferred_style_tags."
+          },
+          "inferred_style_tags": {
+            "type": "array",
+            "maxItems": 2,
+            "items": {
+              "type": "string",
+              "enum": [
+                "pure_desire",
+                "old_money_gala",
+                "kpop_idol",
+                "cool_guofeng",
+                "hk_retro",
+                "quiet_luxury",
+                "sweet_spicy_y2k",
+                "island_sunset",
+                "french_chic",
+                "everyday_natural"
+              ]
+            },
+            "description": "Screenshot-inferred style priors (at most 2 items), smoothed with interaction-count decay (omitted when empty)."
+          },
+          "detected_framing": {
+            "type": "string",
+            "enum": [
+              "closeup",
+              "half_body",
+              "full_body"
+            ],
+            "description": "Detected framing used for non-decaying recommendation fit scoring (omitted when unset)."
+          },
+          "body_preset_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "female_158_petite",
+              "female_164_standard",
+              "female_164_curvy",
+              "female_168_balanced",
+              "female_175_tall",
+              null
+            ],
+            "description": "Body preset ID; null when unset."
+          },
+          "onboarding_status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "completed",
+              "skipped"
+            ],
+            "description": "Onboarding status."
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Last updated timestamp (RFC 3339 UTC)."
+          }
+        }
+      },
+      "ProfilePreferencesUpdateRequest": {
+        "type": "object",
+        "properties": {
+          "creator_role": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "live_streamer",
+              "beauty_blogger",
+              "fashion_commerce",
+              "mcn_operator",
+              null
+            ],
+            "description": "Creator role. When creator_track is omitted, switching to an incompatible role or setting null clears any stale creator_track."
+          },
+          "creator_track": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "talent_streamer",
+              "chat_beauty_streamer",
+              "group_streamer",
+              "commerce_streamer",
+              "short_video_creator",
+              "mcn_operator",
+              null
+            ],
+            "description": "Optional creator track; mapped to creator_role when creator_role is absent."
+          },
+          "style_tags": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "type": "string",
+              "enum": [
+                "pure_desire",
+                "old_money_gala",
+                "kpop_idol",
+                "cool_guofeng",
+                "hk_retro",
+                "quiet_luxury",
+                "sweet_spicy_y2k",
+                "island_sunset",
+                "french_chic",
+                "everyday_natural"
+              ]
+            },
+            "description": "Explicit style tags (at most 3 items). Completing onboarding with non-empty style_tags applies the one-time prior boost."
+          },
+          "inferred_style_tags": {
+            "type": "array",
+            "maxItems": 2,
+            "items": {
+              "type": "string",
+              "enum": [
+                "pure_desire",
+                "old_money_gala",
+                "kpop_idol",
+                "cool_guofeng",
+                "hk_retro",
+                "quiet_luxury",
+                "sweet_spicy_y2k",
+                "island_sunset",
+                "french_chic",
+                "everyday_natural"
+              ]
+            },
+            "description": "Optional screenshot-inferred style priors (at most 2 items). Omitting preserves existing values; passing [] clears them."
+          },
+          "detected_framing": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "closeup",
+              "half_body",
+              "full_body",
+              null
+            ],
+            "description": "Optional detected framing. Omitting preserves existing value; passing an empty string or null clears it."
+          },
+          "body_preset_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "female_158_petite",
+              "female_164_standard",
+              "female_164_curvy",
+              "female_168_balanced",
+              "female_175_tall",
+              null
+            ],
+            "description": "Optional body preset ID."
+          },
+          "onboarding_status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "completed",
+              "skipped"
+            ],
+            "description": "Onboarding status."
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Optional client timestamp; server writes authoritative UTC time."
+          }
+        }
       }
     },
     "responses": {

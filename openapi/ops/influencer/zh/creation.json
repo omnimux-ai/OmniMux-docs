@@ -2127,6 +2127,15 @@
               "type": "string"
             },
             "description": "可选兼容请求头，不参与身份验证或资源归属；后台从凭据确定账号。"
+          },
+          {
+            "name": "X-Starmiro-Device-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "可选设备标识，服务端哈希后仅用于跨账号新人免费建档权益设备限额校验。"
           }
         ],
         "requestBody": {
@@ -2835,6 +2844,384 @@
             "source": "curl --request POST \\\n  --url 'https://omnimux.ai/api/influencer/v1/upscales' \\\n  --header 'Authorization: Bearer <user-access-token>' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\"request_id\":\"creator-upscale-0001\",\"media_type\":\"image\",\"model\":\"nano-banana-3\",\"source_task_id\":\"task_example_character\",\"resolution\":\"4K\",\"output_format\":\"png\"}'"
           }
         ]
+      }
+    },
+    "/api/influencer/v1/profile/analyze-screenshot": {
+      "post": {
+        "operationId": "InfluencerAnalyzeProfileScreenshot",
+        "summary": "分析直播截图人设",
+        "description": "需要显式权限 influencer_creation:write。对本人已上传文件或公开 HTTPS 图片进行缩放（最长边不超过 768px）后调用 TypeSafe System One（默认别名 jev，线上路由至 jev-1.16.0），返回主体可用性、景别与最多 2 个推断风格标签。",
+        "x-required-scopes": [
+          "influencer_creation:write"
+        ],
+        "parameters": [
+          {
+            "name": "New-Api-User",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "可选兼容请求头，不参与身份验证或资源归属；后台从凭据确定账号。"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfileScreenshotAnalyzeRequest"
+              },
+              "example": {
+                "image_url": "https://files.omnimux.ai/REPLACE_WITH_OWNED_UPLOAD.webp",
+                "creator_track": "chat_beauty_streamer",
+                "creator_role": "live_streamer",
+                "surface": "app"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "分析完成。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ProfileScreenshotAnalyzeResult"
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "usable_female_subject": true,
+                    "framing": "half_body",
+                    "aesthetic_styles": [
+                      "everyday_natural"
+                    ],
+                    "source": "ai",
+                    "model": "jev-1.16.0"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求体非法、缺少 image_url、私有地址被拒或托管图片不属于当前账号。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "code": "invalid_reference_image",
+                  "message": "managed image material has no active owned file record"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "缺少有效账号凭据。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "code": "AUTH_UNAUTHORIZED",
+                  "message": "A valid live account credential is required."
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "缺少 influencer_creation:write 权限。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "code": "forbidden",
+                  "message": "Access token lacks influencer_creation:write scope."
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "触发用户级关键接口限流。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "code": "rate_limited",
+                  "message": "Too many requests, please retry later."
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "分析模型路由暂不可用或上游超时/返回错误。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "code": "screenshot_analysis_unavailable",
+                  "message": "screenshot analysis is temporarily unavailable"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/influencer/v1/profile/preferences": {
+      "get": {
+        "operationId": "InfluencerGetProfilePreferences",
+        "summary": "查询创作者偏好",
+        "description": "需要显式权限 influencer_creation:read。读取当前账号的创作者角色、细分赛道、显式风格标签、推断风格先验、景别与建档状态。",
+        "x-required-scopes": [
+          "influencer_creation:read"
+        ],
+        "parameters": [
+          {
+            "name": "New-Api-User",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "可选兼容请求头，不参与身份验证或资源归属；后台从凭据确定账号。"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "返回当前偏好。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ProfilePreferences"
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "creator_role": "live_streamer",
+                    "creator_track": "chat_beauty_streamer",
+                    "style_tags": [],
+                    "inferred_style_tags": [
+                      "everyday_natural"
+                    ],
+                    "detected_framing": "half_body",
+                    "body_preset_id": null,
+                    "onboarding_status": "completed",
+                    "updated_at": "2026-12-23T06:38:34Z"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "缺少有效账号凭据。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "code": "AUTH_UNAUTHORIZED",
+                  "message": "A valid live account credential is required."
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "缺少 influencer_creation:read 权限。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "code": "forbidden",
+                  "message": "Access token lacks influencer_creation:read scope."
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "InfluencerPutProfilePreferences",
+        "summary": "更新创作者偏好",
+        "description": "需要显式权限 influencer_creation:write。保存角色、赛道、显式风格标签与可选推断先验。inferred_style_tags 与 style_tags 严格分离；省略推断字段保留旧值；省略 creator_track 且传入不兼容 creator_role 或 null 时同步清理旧 creator_track。",
+        "x-required-scopes": [
+          "influencer_creation:write"
+        ],
+        "parameters": [
+          {
+            "name": "New-Api-User",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "可选兼容请求头，不参与身份验证或资源归属；后台从凭据确定账号。"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfilePreferencesUpdateRequest"
+              },
+              "example": {
+                "creator_track": "chat_beauty_streamer",
+                "style_tags": [],
+                "inferred_style_tags": [
+                  "everyday_natural"
+                ],
+                "detected_framing": "half_body",
+                "onboarding_status": "completed"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "保存成功并返回归一化后的偏好对象。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ProfilePreferences"
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "creator_role": "live_streamer",
+                    "creator_track": "chat_beauty_streamer",
+                    "style_tags": [],
+                    "inferred_style_tags": [
+                      "everyday_natural"
+                    ],
+                    "detected_framing": "half_body",
+                    "body_preset_id": null,
+                    "onboarding_status": "completed",
+                    "updated_at": "2026-12-23T06:38:34Z"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求体 JSON 无效。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "code": "invalid_request",
+                  "message": "valid JSON body is required"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "缺少有效账号凭据。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "code": "AUTH_UNAUTHORIZED",
+                  "message": "A valid live account credential is required."
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "缺少 influencer_creation:write 权限。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "code": "forbidden",
+                  "message": "Access token lacks influencer_creation:write scope."
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "偏好落库失败。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "code": "preferences_save_failed",
+                  "message": "failed to save preferences"
+                }
+              }
+            }
+          }
+        }
       }
     }
   },
@@ -4554,6 +4941,11 @@
           "prompt": {
             "type": "string",
             "maxLength": 2000
+          },
+          "use_free_onboarding_single_view": {
+            "type": "boolean",
+            "default": false,
+            "description": "为 true 时尝试核销本账号唯一一次单视图 1K 新人免费建档权益。仅支持 surface 为 app、非修图单视图 portrait 模式、gpt-image-2.6 模型与 1K 分辨率；与 use_free_onboarding_multiview 互斥共享同一条首次建档权益及设备限额，任务失败后自动退回 eligible。"
           }
         }
       },
@@ -4761,6 +5153,340 @@
           "media_type"
         ],
         "additionalProperties": false
+      },
+      "ProfileScreenshotAnalyzeRequest": {
+        "type": "object",
+        "required": [
+          "image_url"
+        ],
+        "properties": {
+          "image_url": {
+            "type": "string",
+            "minLength": 1,
+            "description": "待分析的直播截图 HTTPS 地址，支持本人通过 /api/v1/files 上传的文件或公开可访问的 JPEG/PNG/WebP 图片（上限 5 MiB）。"
+          },
+          "creator_track": {
+            "type": "string",
+            "enum": [
+              "talent_streamer",
+              "chat_beauty_streamer",
+              "group_streamer",
+              "commerce_streamer",
+              "short_video_creator",
+              "mcn_operator"
+            ],
+            "description": "可选女性主播细分赛道（6 类），未传 creator_role 时将自动映射。"
+          },
+          "creator_role": {
+            "type": "string",
+            "enum": [
+              "live_streamer",
+              "beauty_blogger",
+              "fashion_commerce",
+              "mcn_operator"
+            ],
+            "description": "可选网关创作者角色（4 类）。"
+          },
+          "surface": {
+            "type": "string",
+            "enum": [
+              "web",
+              "app"
+            ],
+            "description": "可选客户端来源标识。"
+          }
+        }
+      },
+      "ProfileScreenshotAnalyzeResult": {
+        "type": "object",
+        "required": [
+          "usable_female_subject",
+          "framing",
+          "aesthetic_styles",
+          "source"
+        ],
+        "properties": {
+          "usable_female_subject": {
+            "type": "boolean",
+            "description": "画面中是否存在清晰可辨认的真人女性主体；判定阈值低于 0.70 时返回 false，并清空 framing 与 aesthetic_styles。"
+          },
+          "framing": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "closeup",
+              "half_body",
+              "full_body",
+              null
+            ],
+            "description": "识别出的主景别；不可用时为 null。"
+          },
+          "aesthetic_styles": {
+            "type": "array",
+            "maxItems": 2,
+            "items": {
+              "type": "string",
+              "enum": [
+                "pure_desire",
+                "old_money_gala",
+                "kpop_idol",
+                "cool_guofeng",
+                "hk_retro",
+                "quiet_luxury",
+                "sweet_spicy_y2k",
+                "island_sunset",
+                "french_chic",
+                "everyday_natural"
+              ]
+            },
+            "description": "推断出的人设风格标签（最多 2 项）；不可用时返回空数组。"
+          },
+          "source": {
+            "type": "string",
+            "const": "ai",
+            "description": "结果来源，固定为 ai。"
+          },
+          "model": {
+            "type": "string",
+            "example": "jev-1.16.0",
+            "description": "实际响应的决策模型标识。"
+          }
+        }
+      },
+      "ProfilePreferences": {
+        "type": "object",
+        "required": [
+          "creator_role",
+          "style_tags",
+          "body_preset_id",
+          "onboarding_status",
+          "updated_at"
+        ],
+        "properties": {
+          "creator_role": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "live_streamer",
+              "beauty_blogger",
+              "fashion_commerce",
+              "mcn_operator",
+              null
+            ],
+            "description": "网关创作者角色；未设置时为 null。"
+          },
+          "creator_track": {
+            "type": "string",
+            "enum": [
+              "talent_streamer",
+              "chat_beauty_streamer",
+              "group_streamer",
+              "commerce_streamer",
+              "short_video_creator",
+              "mcn_operator"
+            ],
+            "description": "细分创作者赛道（未设置时省略）。"
+          },
+          "style_tags": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "type": "string",
+              "enum": [
+                "pure_desire",
+                "old_money_gala",
+                "kpop_idol",
+                "cool_guofeng",
+                "hk_retro",
+                "quiet_luxury",
+                "sweet_spicy_y2k",
+                "island_sunset",
+                "french_chic",
+                "everyday_natural"
+              ]
+            },
+            "description": "用户显式选择的风格标签（最多 3 项），与 inferred_style_tags 严格分离。"
+          },
+          "inferred_style_tags": {
+            "type": "array",
+            "maxItems": 2,
+            "items": {
+              "type": "string",
+              "enum": [
+                "pure_desire",
+                "old_money_gala",
+                "kpop_idol",
+                "cool_guofeng",
+                "hk_retro",
+                "quiet_luxury",
+                "sweet_spicy_y2k",
+                "island_sunset",
+                "french_chic",
+                "everyday_natural"
+              ]
+            },
+            "description": "由截图分析写入的推断风格先验（最多 2 项），随真实交互平滑衰减（空值时省略）。"
+          },
+          "detected_framing": {
+            "type": "string",
+            "enum": [
+              "closeup",
+              "half_body",
+              "full_body"
+            ],
+            "description": "识别出的常用景别（参与推荐非衰减匹配；空值时省略）。"
+          },
+          "body_preset_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "female_158_petite",
+              "female_164_standard",
+              "female_164_curvy",
+              "female_168_balanced",
+              "female_175_tall",
+              null
+            ],
+            "description": "体型预设 ID；未设置时为 null。"
+          },
+          "onboarding_status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "completed",
+              "skipped"
+            ],
+            "description": "建档引导状态。"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "最近更新时间（RFC 3339 UTC）。"
+          }
+        }
+      },
+      "ProfilePreferencesUpdateRequest": {
+        "type": "object",
+        "properties": {
+          "creator_role": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "live_streamer",
+              "beauty_blogger",
+              "fashion_commerce",
+              "mcn_operator",
+              null
+            ],
+            "description": "创作者角色；省略 creator_track 且传入不兼容角色或 null 时，会同步清空旧 creator_track。"
+          },
+          "creator_track": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "talent_streamer",
+              "chat_beauty_streamer",
+              "group_streamer",
+              "commerce_streamer",
+              "short_video_creator",
+              "mcn_operator",
+              null
+            ],
+            "description": "可选细分赛道；未传 creator_role 时自动映射。"
+          },
+          "style_tags": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "type": "string",
+              "enum": [
+                "pure_desire",
+                "old_money_gala",
+                "kpop_idol",
+                "cool_guofeng",
+                "hk_retro",
+                "quiet_luxury",
+                "sweet_spicy_y2k",
+                "island_sunset",
+                "french_chic",
+                "everyday_natural"
+              ]
+            },
+            "description": "显式选择的风格标签（最多 3 项）；首次以 completed 状态提交非空数组时写入一次引导先验加权。"
+          },
+          "inferred_style_tags": {
+            "type": "array",
+            "maxItems": 2,
+            "items": {
+              "type": "string",
+              "enum": [
+                "pure_desire",
+                "old_money_gala",
+                "kpop_idol",
+                "cool_guofeng",
+                "hk_retro",
+                "quiet_luxury",
+                "sweet_spicy_y2k",
+                "island_sunset",
+                "french_chic",
+                "everyday_natural"
+              ]
+            },
+            "description": "可选推断风格先验（最多 2 项）。省略此字段时保留原值；显式传空数组则清空。"
+          },
+          "detected_framing": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "closeup",
+              "half_body",
+              "full_body",
+              null
+            ],
+            "description": "可选识别景别。省略此字段时保留原值；显式传空字符串或 null 则清空。"
+          },
+          "body_preset_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "female_158_petite",
+              "female_164_standard",
+              "female_164_curvy",
+              "female_168_balanced",
+              "female_175_tall",
+              null
+            ],
+            "description": "可选体型预设 ID。"
+          },
+          "onboarding_status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "completed",
+              "skipped"
+            ],
+            "description": "建档引导状态。"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "可选客户端更新时间，服务端以实际落库时间为准。"
+          }
+        }
       }
     },
     "responses": {

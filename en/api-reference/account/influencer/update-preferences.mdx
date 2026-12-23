@@ -1,0 +1,89 @@
+---
+title: "Update Creator Preferences"
+sidebarTitle: "Update Creator Preferences"
+description: "Save creator role, fine-grained track, explicit style tags, screenshot-inferred priors, and detected framing."
+openapi: "openapi/ops/influencer/en/creation.json PUT /api/influencer/v1/profile/preferences"
+---
+
+Use this endpoint to persist creator onboarding choices and optional screenshot-analysis priors returned by [Analyze Profile Screenshot](/en/api-reference/account/influencer/analyze-screenshot).
+
+- Base URL: `https://omnimux.ai`; use a scoped personal access token, not an `sk-` relay key.
+- Required permission: `influencer_creation:write`.
+
+### Separation and decay rules
+
+- **`creator_track` and `creator_role`:** When `creator_role` is omitted, the gateway derives it automatically from `creator_track`. When `creator_track` is omitted and a client switches to an incompatible `creator_role` or sends `creator_role: null`, any stale `creator_track` is cleared automatically.
+- **`style_tags` vs `inferred_style_tags`:** Inferred priors are stored strictly separately from explicit `style_tags` and never trigger the one-time explicit onboarding weight boost.
+- **Smooth decay:** Both explicit and inferred onboarding style priors decay by `1 / (1 + 0.65 * max(0, n))` as real 30-day interactions (`n`) accumulate.
+- **`detected_framing`:** Participates in non-decaying framing fit scoring against template `framing` values returned on `GET /api/influencer/v1/explore/feed`.
+- **Omitted-field preservation:** Legacy clients that omit `inferred_style_tags` or `detected_framing` preserve existing stored values. Pass `[]` for `inferred_style_tags` or `""` / `null` for `detected_framing` to clear them explicitly.
+
+<Panel>
+
+<RequestExample>
+
+```bash cURL
+curl --request PUT \
+  --url 'https://omnimux.ai/api/influencer/v1/profile/preferences' \
+  --header 'Authorization: Bearer <user-access-token>' \
+  --header 'Content-Type: application/json' \
+  --data '{"creator_track":"chat_beauty_streamer","style_tags":[],"inferred_style_tags":["everyday_natural"],"detected_framing":"half_body","onboarding_status":"completed"}'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "success": true,
+  "data": {
+    "creator_role": "live_streamer",
+    "creator_track": "chat_beauty_streamer",
+    "style_tags": [],
+    "inferred_style_tags": [
+      "everyday_natural"
+    ],
+    "detected_framing": "half_body",
+    "body_preset_id": null,
+    "onboarding_status": "completed",
+    "updated_at": "2026-12-23T06:38:34Z"
+  }
+}
+```
+
+```json 400
+{
+  "success": false,
+  "code": "invalid_request",
+  "message": "valid JSON body is required"
+}
+```
+
+```json 401
+{
+  "success": false,
+  "code": "AUTH_UNAUTHORIZED",
+  "message": "A valid live account credential is required."
+}
+```
+
+```json 403
+{
+  "success": false,
+  "code": "forbidden",
+  "message": "Access token lacks influencer_creation:write scope."
+}
+```
+
+```json 500
+{
+  "success": false,
+  "code": "preferences_save_failed",
+  "message": "failed to save preferences"
+}
+```
+
+</ResponseExample>
+
+</Panel>

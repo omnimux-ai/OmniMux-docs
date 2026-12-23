@@ -2,9 +2,71 @@
   "schema_version": 1,
   "page": 1,
   "page_size": 50,
-  "total": 108,
+  "total": 109,
   "total_pages": 3,
   "items": [
+    {
+      "id": "2026-12-23-influencer-screenshot-analysis-and-onboarding",
+      "published_at": "2026-12-23",
+      "type": "capability",
+      "modality": [
+        "image"
+      ],
+      "title": {
+        "en": "Creator Screenshot Persona Analysis, Decaying Priors & Single-View Onboarding Grant",
+        "zh": "新增直播截图人设分析、衰减推荐先验与单视图 1K 首次免费建档"
+      },
+      "summary": {
+        "en": "Added POST /api/influencer/v1/profile/analyze-screenshot (routed via jev to jev-1.16.0), creator preference endpoints with separated decaying priors and framing fit, framing exposure on explore/feed, and onboarding.free_single_view_1k_available with use_free_onboarding_single_view on POST /api/influencer/v1/styling.",
+        "zh": "新增 POST /api/influencer/v1/profile/analyze-screenshot（默认经 jev 别名路由至 jev-1.16.0）、分离式衰减先验与景别匹配的创作者偏好接口、explore/feed 景别字段透出，以及 billing/me 的 free_single_view_1k_available 与 POST /api/influencer/v1/styling 的 use_free_onboarding_single_view 权益支持。"
+      },
+      "models": [
+        "jev",
+        "jev-1.16.0"
+      ],
+      "tags": [
+        "influencer",
+        "jev",
+        "onboarding"
+      ],
+      "links": [
+        {
+          "label": {
+            "en": "Analyze Profile Screenshot",
+            "zh": "分析直播截图人设"
+          },
+          "href": {
+            "en": "/en/api-reference/account/influencer/analyze-screenshot",
+            "zh": "/zh/api-reference/account/influencer/analyze-screenshot"
+          }
+        },
+        {
+          "label": {
+            "en": "Update Creator Preferences",
+            "zh": "更新创作者偏好"
+          },
+          "href": {
+            "en": "/en/api-reference/account/influencer/update-preferences",
+            "zh": "/zh/api-reference/account/influencer/update-preferences"
+          }
+        },
+        {
+          "label": {
+            "en": "Create Styling Image",
+            "zh": "创建造型图片"
+          },
+          "href": {
+            "en": "/en/api-reference/account/influencer/create-styling",
+            "zh": "/zh/api-reference/account/influencer/create-styling"
+          }
+        }
+      ],
+      "body": {
+        "en": "Creator onboarding APIs now support screenshot-based persona analysis, decaying recommendation priors, and one-time single-view 1K free portrait creation.\n\n### New and Updated Endpoints\n\n- **`POST /api/influencer/v1/profile/analyze-screenshot`:** Accepts an owned uploaded screenshot or public HTTPS image (max 5 MiB), downscales to at most 768px, and calls TypeSafe System One via `jev` (resolved to `jev-1.16.0`) to return `usable_female_subject`, `framing`, and up to 2 `aesthetic_styles`. Fails closed below 0.70 confidence.\n- **`GET` / `PUT /api/influencer/v1/profile/preferences`:** Adds `creator_track`, `inferred_style_tags` (strictly separated from explicit `style_tags` and decayed smoothly by `1 / (1 + 0.65 * max(0, n))`), and non-decaying `detected_framing`. Omitting inferred fields preserves stored values; switching to an incompatible `creator_role` or clearing it to `null` without `creator_track` clears stale `creator_track`.\n- **`GET /api/influencer/v1/explore/feed`:** Exposes `framing` (`closeup`, `half_body`, or `full_body`) on feed items.\n- **`GET /api/influencer/v1/billing/me` & `POST /api/influencer/v1/styling`:** Adds `onboarding.free_single_view_1k_available` and `use_free_onboarding_single_view` (`surface: \"app\"`, non-retouch `portrait`, `gpt-image-2.6`, `1K`), sharing the one-time onboarding grant and `X-Starmiro-Device-Id` cap mutually exclusively with `use_free_onboarding_multiview`.",
+        "zh": "创作者建档接口现已支持直播截图人设分析、平滑衰减推荐先验以及单视图 1K 首次免费建档。\n\n### 新增与更新接口\n\n- **`POST /api/influencer/v1/profile/analyze-screenshot`：** 接收本人已上传文件或公开 HTTPS 图片（上限 5 MiB），等比缩至不超过 768px 后默认经 `jev` 别名调用 TypeSafe System One（线上解析至 `jev-1.16.0`），返回 `usable_female_subject`、`framing` 与最多 2 项 `aesthetic_styles`；低于 0.70 阈值时 fail-closed 返回空风格与 `framing: null`。\n- **`GET` / `PUT /api/influencer/v1/profile/preferences`：** 新增 `creator_track`、`inferred_style_tags`（与显式 `style_tags` 严格分离并按 `1 / (1 + 0.65 * max(0, n))` 平滑衰减）及非衰减 `detected_framing`。省略推断字段保留原值；省略 `creator_track` 且切换不兼容 `creator_role` 或置 `null` 时同步清理旧 `creator_track`。\n- **`GET /api/influencer/v1/explore/feed`：** 模板条目新增透出 `framing`（`closeup`、`half_body` 或 `full_body`）。\n- **`GET /api/influencer/v1/billing/me` 与 `POST /api/influencer/v1/styling`：** 新增 `onboarding.free_single_view_1k_available` 与 `use_free_onboarding_single_view`（限 `surface: \"app\"`、非修图单视图 `portrait`、`gpt-image-2.6`、`1K`），与 `use_free_onboarding_multiview` 互斥共享同一条首次建档权益与 `X-Starmiro-Device-Id` 设备限额。"
+      },
+      "schema_version": 1
+    },
     {
       "id": "2026-12-23-kling-4-5",
       "published_at": "2026-12-23",
@@ -2216,57 +2278,6 @@
       "body": {
         "en": "## Site release announcements\n\nThe administrator update checker reads the latest successfully deployed OmniMux site announcement. A successful deployment and its health checks publish the version and publication time automatically. The announcement is independent of the running application; it is neither an upstream upgrade inventory nor an automatic upgrade. Release details open the existing API Updates page in the current language.\n\nAnnouncement failures remain errors. Previous results are marked as cached, and results from the retired source are not reused for the new source. Different site build identifiers with the same upstream version do not establish a newer or older release. This change does not activate models or alter pricing or sign-in.",
         "zh": "## 本站上线版本公告\n\n管理员更新检查改读 OmniMux 本站最近成功上线的公告。部署及健康检查成功后，系统自动发布版本和发布时间。公告独立于当前运行的应用，不是上游可升级清单，也不会自动升级；查看详情会打开当前语言现有的 API 更新页。\n\n公告读取失败仍会报错，上次结果明确标为缓存，旧来源结果不再用于新来源。上游版本相同但本站构建标识不同，不能据此声称较新或较旧。本次不启用模型、不改变价格或登录方式。"
-      },
-      "schema_version": 1
-    },
-    {
-      "id": "2026-10-16-character-video-cli",
-      "published_at": "2026-10-16",
-      "type": "capability",
-      "modality": [
-        "image",
-        "video",
-        "platform"
-      ],
-      "title": {
-        "en": "OmniMux CLI 0.5.0: character and reference-video creation",
-        "zh": "OmniMux 命令行0.5.0：角色创建与参考视频生成"
-      },
-      "summary": {
-        "en": "Create and reuse character sheets, optionally generate multiview sheets, submit reference-driven videos, recover original requests and download completed files through the account-scoped CLI.",
-        "zh": "通过账号命令行创建和复用角色、可选生成多角度设定图、结合参考视频生成成片，并按原请求恢复、等待和下载成品。"
-      },
-      "models": [],
-      "tags": [
-        "cli",
-        "characters",
-        "reference-video"
-      ],
-      "links": [
-        {
-          "label": {
-            "en": "Creation workflow",
-            "zh": "创作流程"
-          },
-          "href": {
-            "en": "/en/api-reference/account/influencer/options",
-            "zh": "/zh/api-reference/account/influencer/options"
-          }
-        },
-        {
-          "label": {
-            "en": "Video contract and output limitations",
-            "zh": "视频调用与成品限制"
-          },
-          "href": {
-            "en": "/en/api-reference/account/influencer/create-video",
-            "zh": "/zh/api-reference/account/influencer/create-video"
-          }
-        }
-      ],
-      "body": {
-        "en": "Version **0.5.0** adds account-scoped character creation and reuse, optional multiview sheets, reference-video generation, bounded waits, original-request recovery and verified downloads. New device approvals explicitly include creative permissions and account credits/subscription usage; existing credentials are not expanded automatically.\n\nCharacter and multiview outputs share owned workbench history. A multiview sheet contains several views in one image and has a separate generation charge. Actual image dimensions are determined by the downloaded file. Consumers do not choose models or supplier groups.\n\nVideo defaults are motion mode and 480p. The server inspects reference clips of 4–30 seconds; callers do not provide a duration override. Finished duration may differ, and a four-second reference/request has produced about 3.71 seconds. Reference audio is supplied to generation, but output loudness may change; lossless or bit-for-bit audio preservation is not promised. Inspect the completed file rather than treating task success or request metadata as media acceptance.\n\nCreation requires a compatible enabled service. Reuse the original request ID after uncertain submission instead of opening a new billable request. Waiting timeout does not cancel cloud work; downloads refuse overwrite by default.",
-        "zh": "**0.5.0** 增加账号角色创建与复用、可选多角度设定图、参考视频生成、有期限等待、原请求恢复及完整文件下载。新设备授权会明确说明创作权限及账号积分/订阅额度使用；旧凭据不会自动扩权。\n\n角色和多角度作品与网页本人历史互通。多角度是在同一张图片中的多个视图，会另行消耗生成额度；图片实际像素以下载文件为准。不要求用户选择模型或供应商分组。\n\n视频默认采用运动交换和480档，后台识别4–30秒参考视频，不接受用户手填时长。成片时长可能不同，已观察到4秒参考及请求返回约3.71秒成片。参考原声会传入生成，但成片音量可能变化，不承诺无损或逐个音频采样完全相同。请检查下载成片，不将任务成功或请求参数当作成品验收。\n\n创建需要服务支持并启用相应能力。提交结果不明时按原请求编号查回，不另开收费新单；等待超时不取消云端任务，下载默认拒绝覆盖已有文件。"
       },
       "schema_version": 1
     }

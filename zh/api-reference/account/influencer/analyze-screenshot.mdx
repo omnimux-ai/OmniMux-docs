@@ -1,0 +1,100 @@
+---
+title: "分析直播截图人设"
+sidebarTitle: "分析直播截图人设"
+description: "调用 TypeSafe System One 对创作者上传的直播截图进行主体可用性、主景别及最多 2 项人设风格先验分析。"
+openapi: "openapi/ops/influencer/zh/creation.json POST /api/influencer/v1/profile/analyze-screenshot"
+---
+
+在创作者新手建档期间，可将此接口与形象图生成并行调用，返回结构化人设与景别先验；如需持久化写入推荐画像，请通过[更新创作者偏好](/zh/api-reference/account/influencer/update-preferences)将结果单独保存。
+
+- 服务地址：`https://omnimux.ai`，使用限定权限个人访问令牌，不使用 `sk-` 网关密钥。
+- 所需权限：`influencer_creation:write`。
+- 模型路由：默认以别名 `jev` 调用 TypeSafe System One（线上路由映射至 `jev-1.16.0`）。
+- 图片处理：复用公网 SSRF 防护（上限 5 MiB），将最长边等比缩放至不超过 768px 并编码为 JPEG 后送入分析器。
+
+<Note>
+托管文件域名（如 `files.omnimux.ai`）的图片必须属于当前账号且处于有效期内；非本人或已过期的托管图片会返回 HTTP 400 `invalid_reference_image`。当主体可用性置信度低于 0.70 时，接口 fail-closed 返回 `usable_female_subject: false`、`framing: null` 与空数组 `aesthetic_styles: []`。
+</Note>
+
+| 字段 | 取值与约束 | 说明 |
+| --- | --- | --- |
+| `creator_track` | `talent_streamer`、`chat_beauty_streamer`、`group_streamer`、`commerce_streamer`、`short_video_creator`、`mcn_operator` | 可选 6 类细分赛道上下文；省略 `creator_role` 时自动映射 |
+| `creator_role` | `live_streamer`、`beauty_blogger`、`fashion_commerce`、`mcn_operator` | 可选 4 类网关创作者角色 |
+| `surface` | `web`、`app` | 可选客户端来源标识 |
+| `framing`（响应） | `closeup`、`half_body`、`full_body` 或 `null` | 识别出的主景别，用于推荐侧非衰减景别匹配 |
+| `aesthetic_styles`（响应） | 最多 2 项，取值于 `pure_desire`、`old_money_gala`、`kpop_idol`、`cool_guofeng`、`hk_retro`、`quiet_luxury`、`sweet_spicy_y2k`、`island_sunset`、`french_chic`、`everyday_natural` | 推断出的人设先验，与显式 `style_tags` 严格分离 |
+
+<Panel>
+
+<RequestExample>
+
+```bash cURL
+curl --request POST \
+  --url 'https://omnimux.ai/api/influencer/v1/profile/analyze-screenshot' \
+  --header 'Authorization: Bearer <user-access-token>' \
+  --header 'Content-Type: application/json' \
+  --data '{"image_url":"https://files.omnimux.ai/REPLACE_WITH_OWNED_UPLOAD.webp","creator_track":"chat_beauty_streamer","creator_role":"live_streamer","surface":"app"}'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "success": true,
+  "data": {
+    "usable_female_subject": true,
+    "framing": "half_body",
+    "aesthetic_styles": [
+      "everyday_natural"
+    ],
+    "source": "ai",
+    "model": "jev-1.16.0"
+  }
+}
+```
+
+```json 400
+{
+  "success": false,
+  "code": "invalid_reference_image",
+  "message": "managed image material has no active owned file record"
+}
+```
+
+```json 401
+{
+  "success": false,
+  "code": "AUTH_UNAUTHORIZED",
+  "message": "A valid live account credential is required."
+}
+```
+
+```json 403
+{
+  "success": false,
+  "code": "forbidden",
+  "message": "Access token lacks influencer_creation:write scope."
+}
+```
+
+```json 429
+{
+  "success": false,
+  "code": "rate_limited",
+  "message": "Too many requests, please retry later."
+}
+```
+
+```json 503
+{
+  "success": false,
+  "code": "screenshot_analysis_unavailable",
+  "message": "screenshot analysis is temporarily unavailable"
+}
+```
+
+</ResponseExample>
+
+</Panel>
