@@ -9,6 +9,22 @@ Stay up to date with OmniMux gateway model launches and platform changes. The fu
 
 Pages: [Page 1](/en/updates) · **Page 2** · [Page 3](/en/updates/page-3)
 
+<a id="2026-10-18-browser-checked-reference-upload"></a>
+
+<Update label="October 18, 2026" tags={["Platform", "Video"]} rss={{ title: "Browser-checked reference-video uploads" }}>
+
+  Released on October 18, 2026.
+
+  - The influencer page inspects reference videos in the browser before adding or uploading them. Duration and framing follow the source; unsupported specifications use the existing top-of-page message and prevent adding or uploading the file.
+  - Upload presign and multipart fallback accept `purpose=influencer_reference_video` with complete raw `video_metadata`. Multipart sends that metadata as a JSON string. Client declarations are not server-verified media facts.
+  - This purpose keeps ownership, expiry, exact stored size, matching Content-Type and the 200 MiB hard limit. Direct confirmation uses R2 HEAD without media-content inspection, including above 100 MiB. The policy is bound when the ticket is issued; confirmation cannot change it. Ordinary upload checks and public generation API behavior remain unchanged.
+
+  ### Links
+
+  - [File upload contract](/en/api-reference/file-series/upload-stream)
+
+</Update>
+
 <a id="2026-10-16-site-release-announcements"></a>
 
 <Update label="October 16, 2026" tags={["Platform"]} rss={{ title: "System updates use site release announcements" }}>
@@ -1203,34 +1219,6 @@ Pages: [Page 1](/en/updates) · **Page 2** · [Page 3](/en/updates/page-3)
 
   - [Nano Banana 2](/en/api-reference/image-series/models/nano-banana-2)
   - [Nano Banana Pro](/en/api-reference/image-series/models/nano-banana-pro)
-
-</Update>
-
-<a id="2026-06-25-seedance-2-0"></a>
-
-<Update label="June 25, 2026" tags={["New models", "Video"]} rss={{ title: "Seedance 2.0 family — Standard, Mini, Fast" }}>
-
-  ## Seedance 2.0
-
-  The **Seedance 2.0** family is available on OmniMux for async video generation.
-
-  ### New models
-
-  | Model ID | Role |
-  | --- | --- |
-  | `seedance-2-0` | Standard |
-  | `seedance-2-0-mini` | Lightweight / cost-oriented |
-  | `seedance-2-0-fast` | Speed-oriented |
-
-  ### API
-
-  - **Create:** `POST /v1/video/generations`
-  - **Poll:** `GET /v1/video/generations/{task_id}`
-
-  ### Links
-
-  - [Video task poll](/en/api-reference/tasks/video-task)
-  - [Pricing](/en/api-reference/account/pricing)
 
 </Update>
 
