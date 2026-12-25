@@ -1,7 +1,7 @@
 ---
-title: "Configure OpenCode with Custom API Providers (opencode.json)"
+title: "OpenCode Custom Provider (opencode.json) & Gemini"
 sidebarTitle: "OpenCode"
-description: "Connect OpenCode CLI to OmniMux via ~/.config/opencode/opencode.json using Anthropic, OpenAI, and Google AI SDK providers for Claude, GPT, and Gemini."
+description: "Add a custom provider to OpenCode CLI via global ~/.config/opencode/opencode.json to run Claude, GPT, and Gemini models with one OmniMux API key."
 ---
 
 ## Overview
@@ -291,10 +291,11 @@ Run these steps in sequence:
 
 ### 3. Where should the config file be placed?
 
-The `opencode.json` config file should be placed at:
+Global config file (`opencode.json`) locations:
 
-* Windows: `C:\Users\{username}\.config\opencode\opencode.json`
 * macOS / Linux: `~/.config/opencode/opencode.json`
+* Windows: `%USERPROFILE%\.config\opencode\opencode.json` (e.g., `C:\Users\{username}\.config\opencode\opencode.json`)
+* Project-level override: `<project-root>/opencode.json`
 
 ### 4. What models does OpenCode support?
 
@@ -370,4 +371,4 @@ Yes, fully supported.
 
 Run OpenCode in a dedicated project folder. Avoid running it in sensitive directories (such as system folders or directories containing credentials). OpenCode operates starting from the current working directory.
 
-OpenCode uses JSON format config files. Ensure your config file syntax is correct. You can use online JSON validators to check the format.
+OpenCode uses JSON format config files. Ensure your config file syntax is correct. You can use online JSON validators to check the format. Check live model rates on [OmniMux Pricing](https://omnimux.ai/pricing).

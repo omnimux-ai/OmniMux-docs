@@ -1,7 +1,7 @@
 ---
-title: "Configure OpenAI Codex CLI Custom Provider (config.toml)"
+title: "Codex CLI config.toml Custom Provider & Base URL"
 sidebarTitle: "Codex CLI"
-description: "Connect OpenAI Codex CLI to OmniMux via ~/.codex/config.toml with wire_api = responses, custom base_url https://api.omnimux.ai/v1, and OPENAI_API_KEY."
+description: "Configure OpenAI Codex CLI custom provider in ~/.codex/config.toml (macOS, Linux, Windows) with wire_api = responses and https://api.omnimux.ai/v1."
 ---
 
 ## Overview
@@ -69,6 +69,8 @@ codex --version
 Codex CLI supports a custom Provider via config file, no source code modification needed.
 
 ### 1. Open Config Directory
+
+The `config.toml` file lives at `~/.codex/config.toml` on macOS/Linux and `%USERPROFILE%\.codex\config.toml` on Windows.
 
 Press `Win + R`, paste the following, then press Enter to open the Codex config directory:
 
@@ -346,4 +348,4 @@ All methods require user action—Codex CLI will not automatically read or uploa
 
 Run Codex CLI in a dedicated project folder. Avoid running it in sensitive directories (such as system folders or directories containing credentials). Codex CLI operates starting from the current working directory.
 
-The `wire_api` in config must be set to `"responses"`. `"chat"` is deprecated.
+The `wire_api` in config must be set to `"responses"`. `"chat"` is deprecated. Check live model rates on [OmniMux Pricing](https://omnimux.ai/pricing).

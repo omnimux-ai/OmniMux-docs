@@ -1,7 +1,7 @@
 ---
-title: "豆包语音识别（Doubao ASR）API"
+title: "豆包语音识别 API（Doubao ASR / BigASR / SeedASR）"
 sidebarTitle: "豆包语音识别"
-description: "通过 OmniMux 调用火山引擎豆包语音识别 API（doubao-asr-bigmodel、seedasr-auc、bigasr-auc），支持 URL 音频转写、说话人分离与 SRT/VTT/verbose_json 输出。"
+description: "通过 POST /v1/audio/transcriptions 调用豆包语音识别 API（doubao-asr-bigmodel、seedasr-auc、bigasr-auc），支持 URL 转写、说话人分离及 SRT/VTT/verbose_json。"
 api: "POST https://api.omnimux.ai/v1/audio/transcriptions"
 ---
 
@@ -70,6 +70,8 @@ Base URL：`https://api.omnimux.ai`
 - `verbose_json`：兼容 Whisper 详细 JSON，含 `duration`、`text` 与分句数组 `segments`（`start`、`end`、`text`、`speaker`、`emotion`、`speech_rate`、`volume`）
 - `srt` / `vtt`：标准带时间轴的字幕文本
 - `doubao_json`：1:1 透传火山引擎原始识别结果
+
+实时语音识别费率见 [OmniMux 定价目录](https://omnimux.ai/pricing)。
 
 <Panel>
 

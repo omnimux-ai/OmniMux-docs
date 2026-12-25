@@ -1,7 +1,7 @@
 ---
-title: "Jina Reader Web Extractor"
+title: "Jina Reader API (jina-reader-v1): URL to Markdown"
 sidebarTitle: "Jina Reader Web Extractor"
-description: "Jina Reader URL to LLM-friendly Markdown/JSON · model `jina-reader-v1`"
+description: "Convert any public URL to LLM-ready Markdown or JSON via POST /v1/reader (model jina-reader-v1) with CSS selectors, link summaries, and token-based billing."
 api: "POST https://api.omnimux.ai/v1/reader"
 ---
 
@@ -70,6 +70,8 @@ Returns clean text markdown content of the webpage directly.
 | `data.usage.tokens` | integer | Total output tokens generated |
 
 Errors: [Error codes](/en/faqs/connection-usage).
+
+Check live output-token rates on [OmniMux Pricing](https://omnimux.ai/pricing).
 
 <Panel>
 

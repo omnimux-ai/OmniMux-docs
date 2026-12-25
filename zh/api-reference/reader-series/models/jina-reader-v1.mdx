@@ -1,7 +1,7 @@
 ---
-title: "Jina Reader 网页提取"
+title: "Jina Reader API（jina-reader-v1 网页转 Markdown）"
 sidebarTitle: "Jina Reader 网页提取"
-description: "Jina Reader 网页转 LLM 友好 Markdown/JSON 文本 · 模型 `jina-reader-v1`"
+description: "通过 POST /v1/reader 调用 Jina Reader API（jina-reader-v1），将任意公开网页转为 LLM 友好 Markdown 或 JSON，支持 CSS 选择器过滤与按输出 token 计费。"
 api: "POST https://api.omnimux.ai/v1/reader"
 ---
 
@@ -70,6 +70,8 @@ Base URL：`https://api.omnimux.ai`
 | `data.usage.tokens` | integer | 输出消耗的 Token 总量 |
 
 错误见右栏与 [错误码](/zh/faqs/connection-usage)。
+
+实时输出 Token 费率见 [OmniMux 定价目录](https://omnimux.ai/pricing)。
 
 <Panel>
 

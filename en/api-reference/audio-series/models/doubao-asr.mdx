@@ -1,7 +1,7 @@
 ---
-title: "Doubao ASR Speech-to-Text API"
+title: "Doubao ASR (BigASR & SeedASR) Speech-to-Text API"
 sidebarTitle: "Doubao ASR"
-description: "VolcEngine Doubao ASR API on OmniMux (doubao-asr-bigmodel, seedasr-auc, bigasr-auc): URL-first audio transcription, speaker diarization, and SRT/VTT/verbose_json output."
+description: "Call VolcEngine Doubao ASR API (doubao-asr-bigmodel, seedasr-auc, bigasr-auc) via POST /v1/audio/transcriptions with diarization, SRT, VTT, and verbose_json."
 api: "POST https://api.omnimux.ai/v1/audio/transcriptions"
 ---
 
@@ -70,6 +70,8 @@ Accepts `multipart/form-data`, form-urlencoded, or query/form fields in URL-firs
 - `verbose_json`: OpenAI Whisper-style JSON with `duration`, `text`, and `segments` (`start`, `end`, `text`, `speaker`, `emotion`, `speech_rate`, `volume`)
 - `srt` / `vtt`: time-aligned subtitle tracks
 - `doubao_json`: raw upstream result object
+
+Check live transcription rates on [OmniMux Pricing](https://omnimux.ai/pricing).
 
 <Panel>
 

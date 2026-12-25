@@ -1,7 +1,7 @@
 ---
-title: "Connect Pi Coding Agent to Custom Anthropic API (models.json)"
+title: "Pi Coding Agent: models.json & auth.json API Setup"
 sidebarTitle: "Pi Coding Agent"
-description: "Configure Pi Coding Agent CLI with OmniMux via ~/.pi/agent/models.json using the Anthropic Messages API to run Claude models in terminal workflows."
+description: "Configure Pi Coding Agent CLI with Anthropic API via ~/.pi/agent/models.json (and optional auth.json via /login) to run Claude models with your OmniMux API key."
 ---
 
 ## Overview
@@ -57,7 +57,12 @@ For more installation methods (PowerShell, pnpm, bun, etc.), see the [Pi website
 
 ## Step 1: Configure the OmniMux Provider
 
-Pi defines providers and models through a config file named `models.json`, located in the `.pi/agent/` folder inside your home directory (full path `~/.pi/agent/models.json`). Claude models frequently use `tool_use` / `tool_result` in Pi, so this guide uses OmniMux's **Anthropic Messages-compatible API** and configures it as a custom provider of type `anthropic-messages`.
+Pi separates provider definitions from stored login credentials:
+
+* **`~/.pi/agent/models.json`**: defines custom providers, `baseUrl`, `api: "anthropic-messages"`, `authHeader: true`, and model metadata.
+* **`~/.pi/agent/auth.json`**: optional credential store populated when you run `/login` in interactive mode instead of setting `apiKey` or `$OMNIMUX_API_KEY`.
+
+Claude models frequently use `tool_use` / `tool_result` in Pi, so this guide uses OmniMux's **Anthropic Messages-compatible API** and configures it as a custom provider of type `anthropic-messages`.
 
 `~` stands for your **home directory** (`/Users/your-username` on macOS, `/home/your-username` on Linux). `.pi` starts with a dot, making it a **hidden folder** that Finder / File Explorer won't show by default — so the easiest way to create the file below is via the command line. Just copy and paste.
 
@@ -279,7 +284,7 @@ The `cost` field in the `models.json` above is OmniMux's actual price (a flat 10
 | `claude-sonnet-5`           | \$2.70 | \$13.50 | \$0.27     | \$3.375     |
 | `claude-haiku-4-5-20251001` | \$0.90 | \$4.50  | \$0.09     | \$1.125     |
 
-Cache Read is the price when the cache is hit (about 0.1× of Input). Actual savings depend on the cache hit rate; the larger the context, the less stable the hits, so the benefit is discounted — don't treat it as an unconditional low price.
+Cache Read is the price when the cache is hit (about 0.1× of Input). Actual savings depend on the cache hit rate; the larger the context, the less stable the hits, so the benefit is discounted — don't treat it as an unconditional low price. Check live rates on [OmniMux Pricing](https://omnimux.ai/pricing).
 
 ## FAQ
 
