@@ -1,7 +1,7 @@
 ---
-title: "MAGI-2 视频生成"
+title: "MAGI-2 视频生成 API（1080p 原生音画同步）"
 sidebarTitle: "MAGI-2 视频生成"
-description: "Sand AI MAGI-2 多模态视频生成（model `magi-2`，1080p 25fps 原生音画同步）"
+description: "通过 POST /v1/video/generations 调用 Sand AI MAGI-2 视频生成 API（magi-2），支持 1080p 25fps 原生音画同步、4-30 秒时长与多模态参考输入。"
 api: "POST https://api.omnimux.ai/v1/video/generations"
 ---
 
@@ -66,6 +66,8 @@ Base URL：`https://api.omnimux.ai`
 | `status` | string | 如 `pending` / `processing` / `completed` |
 
 轮询字段见 [查询视频任务](/zh/api-reference/tasks/video-task)。错误见右栏与 [错误码](/zh/faqs/connection-usage)。
+
+相关指南：[MAGI-2 与 Muse Video 选型指南](https://omnimux.ai/blog/zh/magi-2-and-muse-video-guide) | [OmniMux 定价目录](https://omnimux.ai/pricing)。
 
 <Panel>
 

@@ -1,7 +1,7 @@
 ---
-title: "Configure CodeBuddy & WorkBuddy Custom API (models.json)"
+title: "CodeBuddy & WorkBuddy Custom API Key & models.json"
 sidebarTitle: "CodeBuddy / WorkBuddy"
-description: "Connect Tencent Cloud CodeBuddy and WorkBuddy to OmniMux via ~/.codebuddy/models.json or ~/.workbuddy/models.json to use Claude, GPT, Gemini, and Doubao models."
+description: "Set up CodeBuddy and WorkBuddy custom API key via ~/.codebuddy/models.json or ~/.workbuddy/models.json to run Claude, GPT, Gemini, and Doubao models."
 ---
 
 ## Overview
@@ -15,6 +15,13 @@ CodeBuddy and WorkBuddy are AI tools launched by Tencent Cloud that support cust
 By integrating them with **OmniMux API**, you can directly use various AI model capabilities provided by OmniMux.
 
 CodeBuddy and WorkBuddy use the same configuration method. This document applies to both.
+
+### Quick Config Reference
+
+| Tool | macOS / Linux Path | Windows Path | Endpoint URL | API Key Format |
+| --- | --- | --- | --- | --- |
+| CodeBuddy | `~/.codebuddy/models.json` | `C:\Users\<username>\.codebuddy\models.json` | `https://api.omnimux.ai/v1/chat/completions` | `sk-...` |
+| WorkBuddy | `~/.workbuddy/models.json` | `C:\Users\<username>\.workbuddy\models.json` | `https://api.omnimux.ai/v1/chat/completions` | `sk-...` |
 
 ## Prerequisites
 
@@ -169,9 +176,11 @@ Project-level configuration has higher priority than user-level configuration. I
 
 ### 3. What if the configuration doesn't work?
 
-1. Check if the JSON format is correct (use a JSON validator)
-2. Confirm the API Key is correct
-3. Try restarting the application
+1. **JSON syntax error**: Validate `models.json` with a JSON checker and remove trailing commas or `//` comments.
+2. **`401 Invalid API key`**: Verify your `apiKey` matches your active key (usually starting with `sk-`), has no leading/trailing spaces, and is enabled in [OmniMux Console](https://omnimux.ai/dashboard).
+3. **`model_not_found` or missing model in dropdown**: Confirm the `id` exists in `GET /v1/models` and matches an entry inside `availableModels` if you defined that filter.
+4. **404 or connection error**: Keep the full `url` path `https://api.omnimux.ai/v1/chat/completions` (do not truncate to the domain root).
+5. Restart CodeBuddy or WorkBuddy if changes are not picked up after the 1-second reload window.
 
 ### 4. Which models are supported?
 
@@ -184,5 +193,7 @@ The API Key is stored in the local configuration file and will not be uploaded t
 ## Related Links
 
 * [OmniMux Console](https://omnimux.ai/dashboard)
+* [OmniMux Model Pricing](https://omnimux.ai/pricing)
+* [OmniMux CLI](https://omnimux.ai/cli)
 * [CodeBuddy Official Documentation](https://www.codebuddy.cn/docs)
 * [OmniMux API Reference](/en/api-reference/text-series/claude/complete)

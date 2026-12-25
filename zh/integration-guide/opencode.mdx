@@ -1,7 +1,7 @@
 ---
-title: "OpenCode 接入自定义 API（opencode.json 多模型配置教程）"
+title: "OpenCode 添加自定义 Provider（opencode.json 与 Gemini）"
 sidebarTitle: "OpenCode"
-description: "通过 ~/.config/opencode/opencode.json 与 opencode auth login 将 OpenCode CLI 接入 OmniMux，统一使用 Claude、GPT 与 Gemini 系列模型。"
+description: "通过全局 ~/.config/opencode/opencode.json 为 OpenCode CLI 添加自定义 Provider，统一接入 Claude、GPT 与 Gemini 系列模型。"
 ---
 
 ## 概述
@@ -291,10 +291,11 @@ OpenCode 是一款开源的终端 AI 编程助手，提供现代化的 TUI 界�
 
 ### 3. 配置文件应该放在哪里？
 
-配置文件 `opencode.json` 应放在以下位置：
+全局配置文件 `opencode.json` 位置如下：
 
-* Windows: `C:\Users\{用户名}\.config\opencode\opencode.json`
-* macOS / Linux: `~/.config/opencode/opencode.json`
+* macOS / Linux：`~/.config/opencode/opencode.json`
+* Windows：`%USERPROFILE%\.config\opencode\opencode.json`（例如 `C:\Users\{用户名}\.config\opencode\opencode.json`）
+* 项目级覆盖：`<项目根目录>/opencode.json`
 
 ### 4. OpenCode 支持哪些模型？
 
@@ -370,4 +371,4 @@ OpenCode 需要用户主动授权才会读取文件内容，且会在执行敏�
 
 建议在专门的项目文件夹内启动 OpenCode，避免在敏感目录（如系统目录、包含密钥的目录）中运行。OpenCode 会以当前工作目录为起点进行文件操作。
 
-OpenCode 使用 JSON 格式的配置文件，请确保配置文件语法正确。可以使用在线 JSON 验证工具检查配置文件格式。
+OpenCode 使用 JSON 格式的配置文件，请确保配置文件语法正确。可以使用在线 JSON 验证工具检查配置文件格式。实时模型费率见 [OmniMux 定价目录](https://omnimux.ai/pricing)。

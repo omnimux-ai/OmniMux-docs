@@ -1,7 +1,7 @@
 ---
 title: "Doubao · 完整参数"
 sidebarTitle: "Doubao · 完整参数"
-description: "Doubao · Chat Completions 完整参数（同合同，model 枚举）"
+description: "通过 OpenAI 兼容接口 POST /v1/chat/completions 调用字节豆包大模型 API（seed-evolving），支持 1M 上下文、多模态输入与深度推理。"
 openapi: "openapi/ops/chat/doubao.json POST /v1/chat/completions"
 ---
 
@@ -42,3 +42,5 @@ omnimux tokens exec <TOKEN_ID> --yes -- curl -sS https://api.omnimux.ai/v1/chat/
     "max_tokens": 100
   }'
 ```
+
+实时 Token 费率见 [OmniMux 定价目录](https://omnimux.ai/pricing)。

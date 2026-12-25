@@ -1,7 +1,7 @@
 ---
-title: "Pi Coding Agent 接入自定义 Anthropic API（models.json 配置）"
+title: "Pi Coding Agent 配置 models.json 与 auth.json 自定义 API"
 sidebarTitle: "Pi Coding Agent"
-description: "通过 ~/.pi/agent/models.json 将 Pi Coding Agent CLI 接入 OmniMux Anthropic Messages 接口，在终端完整使用 Claude 系列模型与工具调用。"
+description: "通过 ~/.pi/agent/models.json 配置与可选 auth.json（交互模式 /login）将 Pi Coding Agent CLI 接入 OmniMux Anthropic API，调用 Claude 模型。"
 ---
 
 ## 概述
@@ -57,7 +57,12 @@ pi --version
 
 ## 第一步：配置 OmniMux 供应商
 
-Pi 通过一个名为 `models.json` 的配置文件来定义供应商与模型，它位于你电脑用户主目录下的 `.pi/agent/` 文件夹里（完整路径 `~/.pi/agent/models.json`）。Claude 模型在 Pi 中会频繁使用 `tool_use` / `tool_result`，因此本指南使用 OmniMux 的 **Anthropic Messages 兼容接口**，把它配置为 `anthropic-messages` 类型的自定义供应商。
+Pi 将供应商定义与登录凭据拆分为两个文件：
+
+* **`~/.pi/agent/models.json`**：定义自定义供应商、`baseUrl`、`api: "anthropic-messages"`、`authHeader: true` 与模型参数。
+* **`~/.pi/agent/auth.json`**：可选的凭据存储文件；在交互模式执行 `/login` 选择供应商后写入 Key，替代在 `models.json` 中填写 `apiKey` 或 `$OMNIMUX_API_KEY`。
+
+Claude 模型在 Pi 中会频繁使用 `tool_use` / `tool_result`，因此本指南使用 OmniMux 的 **Anthropic Messages 兼容接口**，把它配置为 `anthropic-messages` 类型的自定义供应商。
 
 `~` 代表你的**用户主目录**（macOS 上是 `/Users/你的用户名`，Linux 上是 `/home/你的用户名`）。`.pi` 以点开头，是**隐藏文件夹**，在访达（Finder）/文件资源管理器里默认看不到——所以下面用命令行来创建最省事，照抄即可。
 
@@ -279,7 +284,7 @@ pi
 | `claude-sonnet-5`           | \$2.70 | \$13.50 | \$0.27     | \$3.375     |
 | `claude-haiku-4-5-20251001` | \$0.90 | \$4.50  | \$0.09     | \$1.125     |
 
-Cache Read 为命中缓存时的价格（约为 Input 的 0.1×）。实际节省取决于缓存命中率，上下文越大命中越不稳定，收益会打折——不要把它当作无条件的低价。
+Cache Read 为命中缓存时的价格（约为 Input 的 0.1×）。实际节省取决于缓存命中率，上下文越大命中越不稳定，收益会打折——不要把它当作无条件的低价。实时费率见 [OmniMux 定价目录](https://omnimux.ai/pricing)。
 
 ## 常见问题
 

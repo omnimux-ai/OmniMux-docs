@@ -1,7 +1,7 @@
 ---
-title: "Codex CLI 接入自定义 API（config.toml 与 wire_api 配置）"
+title: "Codex CLI 配置 config.toml 自定义 Provider 与 Base URL"
 sidebarTitle: "Codex CLI"
-description: "通过 ~/.codex/config.toml 配置自定义 model_provider、wire_api = responses 与 OPENAI_API_KEY，将 OpenAI Codex CLI 接入 OmniMux 网关。"
+description: "在 macOS、Linux 与 Windows 下通过 ~/.codex/config.toml 配置 Codex CLI 自定义 Provider、wire_api = responses 与 OPENAI_API_KEY。"
 ---
 
 ## 概述
@@ -69,6 +69,8 @@ codex --version
 Codex CLI 支持通过配置文件设置自定义 Provider，无需修改源代码。
 
 ### 1. 打开配置目录
+
+`config.toml` 位于 macOS/Linux 的 `~/.codex/config.toml` 与 Windows 的 `%USERPROFILE%\.codex\config.toml`。
 
 键盘按下 `Win + R` 键，输入以下内容后回车，打开你的 Codex 配置目录：
 
@@ -348,4 +350,4 @@ model = "gpt-5.2"  # 将模型名称改为你想使用的模型
 
 建议在专门的项目文件夹内启动 Codex CLI，避免在敏感目录（如系统目录、包含密钥的目录）中运行。Codex CLI 会以当前工作目录为起点进行文件操作。
 
-配置文件中的 `wire_api` 必须设置为 `"responses"`，`"chat"` 已被弃用。
+配置文件中的 `wire_api` 必须设置为 `"responses"`，`"chat"` 已被弃用。实时费率见 [OmniMux 定价目录](https://omnimux.ai/pricing)。
