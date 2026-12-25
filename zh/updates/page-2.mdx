@@ -9,6 +9,22 @@ rss: true
 
 分页：[第 1 页](/zh/updates) · **第 2 页** · [第 3 页](/zh/updates/page-3)
 
+<a id="2026-10-18-browser-checked-reference-upload"></a>
+
+<Update label="2026 年 10 月 18 日" tags={["平台", "视频"]} rss={{ title: "参考视频改为浏览器检查后上传" }}>
+
+  已于 2026 年 10 月 18 日生效。
+
+  - 创作页面在添加或上传前由浏览器检查参考视频，时长和画幅自动跟随原片；无法跟随的规格使用既有页面顶部消息气泡提示，不添加也不上传文件。
+  - 上传凭证申请及表单回退接收 `purpose=influencer_reference_video` 和完整原始 `video_metadata`；表单将其编码为 JSON 字符串。客户端声明不表示服务器已核验媒体事实。
+  - 此用途保留归属、过期、准确存储大小、Content-Type 一致性与 200 MiB 硬上限。直传确认仅使用 R2 HEAD，不检查媒体内容，超过 100 MiB 也一样；策略在发放凭证时绑定，确认时不能切换。普通上传检查及公开视频生成接口行为保持原样。
+
+  ### 链接
+
+  - [文件上传契约](/zh/api-reference/file-series/upload-stream)
+
+</Update>
+
 <a id="2026-10-16-site-release-announcements"></a>
 
 <Update label="2026 年 10 月 16 日" tags={["平台"]} rss={{ title: "系统更新改用本站上线公告" }}>
@@ -1203,34 +1219,6 @@ rss: true
 
   - [Nano Banana 2](/zh/api-reference/image-series/models/nano-banana-2)
   - [Nano Banana Pro](/zh/api-reference/image-series/models/nano-banana-pro)
-
-</Update>
-
-<a id="2026-06-25-seedance-2-0"></a>
-
-<Update label="2026 年 6 月 25 日" tags={["新模型", "视频"]} rss={{ title: "Seedance 2.0 系列 — Standard / Mini / Fast" }}>
-
-  ## Seedance 2.0
-
-  **Seedance 2.0** 系列已在 OmniMux 可调用（异步视频）。
-
-  ### 新模型
-
-  | 模型 ID | 角色 |
-  | --- | --- |
-  | `seedance-2-0` | 标准档 |
-  | `seedance-2-0-mini` | 轻量 / 成本向 |
-  | `seedance-2-0-fast` | 速度向 |
-
-  ### 调用
-
-  - **创建：** `POST /v1/video/generations`
-  - **查询：** `GET /v1/video/generations/{task_id}`
-
-  ### 链接
-
-  - [视频任务查询](/zh/api-reference/tasks/video-task)
-  - [定价](/zh/api-reference/account/pricing)
 
 </Update>
 

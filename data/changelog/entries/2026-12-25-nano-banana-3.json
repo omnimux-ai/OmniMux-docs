@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "2026-12-25-nano-banana-3",
+  "published_at": "2026-12-25",
+  "rank": 0,
+  "type": "model_launch",
+  "modality": [
+    "image"
+  ],
+  "title": {
+    "en": "Nano Banana 3 (1K-8K, multi-reference editing, batch upscale)",
+    "zh": "Nano Banana 3（1K 至 8K、多参考图编辑与批量超分）上线"
+  },
+  "summary": {
+    "en": "Nano Banana 3 (nano-banana-3) is now available on POST /v1/images/generations and POST /v1/images/edits (JSON only) with 1K/2K/4K/8K output, transparent PNG backgrounds, up to 14 reference images, and batch upscaling at fixed per-image rates ($0.016 / $0.019 / $0.025 / $0.028).",
+    "zh": "Nano Banana 3（nano-banana-3）现已上线 POST /v1/images/generations 与 POST /v1/images/edits（仅支持 JSON），支持 1K/2K/4K/8K 输出、透明 PNG 背景、最多 14 张参考图编辑与批量超分，按张固定价 $0.016 / $0.019 / $0.025 / $0.028。"
+  },
+  "models": [
+    "nano-banana-3"
+  ],
+  "tags": [
+    "image",
+    "google",
+    "nano-banana"
+  ],
+  "links": [
+    {
+      "label": {
+        "en": "Nano Banana 3 Reference",
+        "zh": "Nano Banana 3 文档"
+      },
+      "href": {
+        "en": "/en/api-reference/image-series/models/nano-banana-3",
+        "zh": "/zh/api-reference/image-series/models/nano-banana-3"
+      }
+    }
+  ],
+  "body": {
+    "en": "## Nano Banana 3 (`nano-banana-3`)\n\n**Nano Banana 3 (`nano-banana-3`)** is now available on OmniMux.\n\n- **Endpoints:** `POST /v1/images/generations` (text-to-image, reference editing, batch upscale) and `POST /v1/images/edits` (reference editing), `application/json` only.\n- **Capabilities:** `1K` / `2K` / `4K` / `8K` output (`auto` plus 14 aspect ratios), `transparent` / `opaque` / `auto` background (`png` or `jpeg`), `thinking_level` (`minimal` / `medium` / `high`), 1 to 14 reference images (each ≤ 10 MiB), and 1 to 14 batch upscaling (`2K` / `4K` / `8K`).\n- **Pricing (default group):** `$0.016` (`1K`), `$0.019` (`2K`), `$0.025` (`4K`), `$0.028` (`8K`) per image.\n- **Rejected (HTTP 400):** `multipart/form-data`, `width` / `height`, mask editing, `layer_decomposition`, layered `svg`, web/image search, `ultra_high`, `nsfw_check`, and `n > 1`.",
+    "zh": "## Nano Banana 3（`nano-banana-3`）\n\n**Nano Banana 3（`nano-banana-3`）** 现已上线 OmniMux。\n\n- **接口：** `POST /v1/images/generations`（文生图、参考图编辑、批量超分）与 `POST /v1/images/edits`（参考图编辑），仅接受 `application/json`。\n- **能力：** 支持 `1K` / `2K` / `4K` / `8K` 输出（`auto` 与 14 种比例）、`transparent` / `opaque` / `auto` 背景（`png` 或 `jpeg`）、`thinking_level`（`minimal` / `medium` / `high`）、1 至 14 张参考图编辑（单张 ≤ 10 MiB）与 1 至 14 张批量超分（`2K` / `4K` / `8K`）。\n- **价格（默认分组）：** `1K` **$0.016** / `2K` **$0.019** / `4K` **$0.025** / `8K` **$0.028** 每张。\n- **不支持（HTTP 400）：** `multipart/form-data`、`width` / `height`、蒙版编辑、`layer_decomposition`、分层 `svg`、联网搜图、`ultra_high`、`nsfw_check` 与 `n > 1`。"
+  }
+}

@@ -9,6 +9,25 @@ rss: true
 
 分页：**第 1 页** · [第 2 页](/zh/updates/page-2) · [第 3 页](/zh/updates/page-3)
 
+<a id="2026-12-25-nano-banana-3"></a>
+
+<Update label="2026 年 12 月 25 日" tags={["新模型", "图像"]} rss={{ title: "Nano Banana 3（1K 至 8K、多参考图编辑与批量超分）上线" }}>
+
+  ## Nano Banana 3（`nano-banana-3`）
+
+  **Nano Banana 3（`nano-banana-3`）** 现已上线 OmniMux。
+
+  - **接口：** `POST /v1/images/generations`（文生图、参考图编辑、批量超分）与 `POST /v1/images/edits`（参考图编辑），仅接受 `application/json`。
+  - **能力：** 支持 `1K` / `2K` / `4K` / `8K` 输出（`auto` 与 14 种比例）、`transparent` / `opaque` / `auto` 背景（`png` 或 `jpeg`）、`thinking_level`（`minimal` / `medium` / `high`）、1 至 14 张参考图编辑（单张 ≤ 10 MiB）与 1 至 14 张批量超分（`2K` / `4K` / `8K`）。
+  - **价格（默认分组）：** `1K` **$0.016** / `2K` **$0.019** / `4K` **$0.025** / `8K` **$0.028** 每张。
+  - **不支持（HTTP 400）：** `multipart/form-data`、`width` / `height`、蒙版编辑、`layer_decomposition`、分层 `svg`、联网搜图、`ultra_high`、`nsfw_check` 与 `n > 1`。
+
+  ### 链接
+
+  - [Nano Banana 3 文档](/zh/api-reference/image-series/models/nano-banana-3)
+
+</Update>
+
 <a id="2026-12-23-muse-video-2-0"></a>
 
 <Update label="2026 年 12 月 23 日" tags={["新模型", "视频"]} rss={{ title: "Muse Video 2.0（720p，4 至 30 秒，多分组）上线" }}>
@@ -1096,22 +1115,6 @@ rss: true
 
   - [原生接口文档](/zh/api-reference/text-series/gemini/native-generate)
   - [流式接口文档](/zh/api-reference/text-series/gemini/native-stream)
-
-</Update>
-
-<a id="2026-10-18-browser-checked-reference-upload"></a>
-
-<Update label="2026 年 10 月 18 日" tags={["平台", "视频"]} rss={{ title: "参考视频改为浏览器检查后上传" }}>
-
-  已于 2026 年 10 月 18 日生效。
-
-  - 创作页面在添加或上传前由浏览器检查参考视频，时长和画幅自动跟随原片；无法跟随的规格使用既有页面顶部消息气泡提示，不添加也不上传文件。
-  - 上传凭证申请及表单回退接收 `purpose=influencer_reference_video` 和完整原始 `video_metadata`；表单将其编码为 JSON 字符串。客户端声明不表示服务器已核验媒体事实。
-  - 此用途保留归属、过期、准确存储大小、Content-Type 一致性与 200 MiB 硬上限。直传确认仅使用 R2 HEAD，不检查媒体内容，超过 100 MiB 也一样；策略在发放凭证时绑定，确认时不能切换。普通上传检查及公开视频生成接口行为保持原样。
-
-  ### 链接
-
-  - [文件上传契约](/zh/api-reference/file-series/upload-stream)
 
 </Update>
 

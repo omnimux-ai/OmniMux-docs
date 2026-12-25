@@ -1,0 +1,138 @@
+---
+title: "Nano Banana 3 Image Generation & Editing"
+sidebarTitle: "Nano Banana 3 Image Generation & Editing"
+description: "Nano Banana 3 text-to-image, multi-reference editing, and batch upscaling (model `nano-banana-3`)"
+api: "POST https://api.omnimux.ai/v1/images/generations"
+---
+
+- Call `POST /v1/images/generations` (text-to-image, reference editing, batch upscale) or `POST /v1/images/edits` (reference editing) with `model` set to `nano-banana-3`
+- Accepts `application/json` bodies only; `multipart/form-data` is rejected
+- Async: the create response returns a `task_id`; poll `GET /v1/images/tasks/{task_id}` and download the finished image from `GET /v1/images/{task_id}/content`
+
+## Identity
+
+| Field | Value |
+| --- | --- |
+| Series | Image series |
+| Brand | Nano Banana |
+| Vendor | Google |
+| model | `nano-banana-3` |
+
+## Endpoints
+
+| Scenario | Method | Path |
+| --- | --- | --- |
+| Text-to-image / reference editing / batch upscale | `POST` | `/v1/images/generations` |
+| Reference editing | `POST` | `/v1/images/edits` |
+| Poll task status | `GET` | `/v1/images/tasks/{task_id}` |
+| Download image artifact | `GET` | `/v1/images/{task_id}/content` |
+
+Base URL: `https://api.omnimux.ai`
+
+## Authorizations
+
+| Name | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `Authorization` | header | string | yes | `Bearer sk-...` (API key) |
+
+## Body
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Must be `nano-banana-3` |
+| `prompt` | string | yes for T2I/edit | Image description, up to 32,000 Unicode characters; omit for batch upscale |
+| `images` / `image_urls` | array | yes for edit/upscale | 1 to 14 reference images (`jpeg`, `png`, `webp`), each ≤ 10 MiB |
+| `task` / `generation_type` | string | no | Set to `"upscale"` for batch upscale (accepted on `POST /v1/images/generations` only) |
+| `resolution` | string | no | `1K`, `2K`, `4K`, or `8K` (default `1K`) for T2I/edit; `2K`, `4K`, or `8K` (default `2K`) for upscale |
+| `aspect_ratio` / `size` | string | no | `auto` or one of 14 preset ratios: `1:1`, `2:3`, `3:2`, `3:4`, `4:3`, `4:5`, `5:4`, `9:16`, `16:9`, `21:9`, `1:4`, `4:1`, `1:8`, `8:1` |
+| `background` | string | no | `auto` (default), `opaque`, or `transparent`; `transparent` requires `png` |
+| `output_format` / `mime_type` | string | no | `png` / `image/png` (default) or `jpeg` / `image/jpeg` |
+| `thinking_level` | string | no | `minimal`, `medium` (default), or `high` |
+| `media_resolution` | string | no | Reference input precision: `low`, `medium`, or `high` (defaults to `high` when references are supplied) |
+| `n` | integer | no | **Omit or set to 1**; batch multi-image generation is not supported |
+
+### Supported Capabilities and Rejections
+
+| Item | Details |
+| --- | --- |
+| Supported modes | Text-to-image (`text_to_image`), 1 to 14 reference editing (`image_to_image`), and 1 to 14 batch upscale (`image_upscale`) |
+| Rejected (HTTP 400) | `multipart/form-data`, `width` / `height`, mask editing (`mask`), `layer_decomposition`, layered `svg`, `google_search` / `web_search`, `media_resolution="ultra_high"`, `nsfw_check`, and `n > 1` |
+
+## Billing
+
+Fixed per-image USD tiers by `resolution` (default group ratio `1`):
+
+| Resolution | Price per image (USD) | Modes |
+| --- | --- | --- |
+| `1K` | **$0.016** | Text-to-image, reference editing |
+| `2K` | **$0.019** | Text-to-image, reference editing, batch upscale |
+| `4K` | **$0.025** | Text-to-image, reference editing, batch upscale |
+| `8K` | **$0.028** | Text-to-image, reference editing, batch upscale |
+
+- When `resolution` is omitted, T2I/edit bills as `1K` and batch upscale bills as `2K`.
+- Batch upscale pre-authorizes the input `image_count` and settles by actual delivered image count on completion.
+- Failed tasks are automatically refunded in full; validation rejections (HTTP 400) create no task and incur no charge.
+
+## Response
+
+### 200
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `task_id` / `id` | string | Async task id |
+| `status` | string | Task status (`queued`, `processing`, `completed`, `failed`) |
+| `data` | array | Image outputs once the async task completes |
+
+Errors: see right-rail examples.
+
+<Panel>
+
+<RequestExample>
+
+```bash cURL (text-to-image)
+curl --request POST \
+  --url https://api.omnimux.ai/v1/images/generations \
+  --header 'Authorization: Bearer <token>' \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "model": "nano-banana-3",
+  "prompt": "a minimalist red ceramic apple on a white studio table, soft daylight",
+  "resolution": "1K",
+  "aspect_ratio": "1:1",
+  "output_format": "png"
+}'
+```
+
+```bash cURL (reference editing)
+curl --request POST \
+  --url https://api.omnimux.ai/v1/images/edits \
+  --header 'Authorization: Bearer <token>' \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "model": "nano-banana-3",
+  "prompt": "replace the background with a warm wooden cafe table",
+  "image_urls": ["https://example.com/reference.png"],
+  "resolution": "2K",
+  "output_format": "png"
+}'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{ "task_id": "task_xxx", "status": "queued", "model": "nano-banana-3" }
+```
+
+```json 400
+{ "error": { "message": "nano-banana-3 requires n=1", "type": "invalid_request_error", "code": "invalid_request" } }
+```
+
+```json 402
+{ "error": { "message": "Insufficient quota. Please top up your account.", "type": "insufficient_quota", "code": "insufficient_quota" } }
+```
+
+</ResponseExample>
+
+</Panel>

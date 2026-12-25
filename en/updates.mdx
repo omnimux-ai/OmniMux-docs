@@ -9,6 +9,25 @@ Stay up to date with OmniMux gateway model launches and platform changes. The fu
 
 Pages: **Page 1** · [Page 2](/en/updates/page-2) · [Page 3](/en/updates/page-3)
 
+<a id="2026-12-25-nano-banana-3"></a>
+
+<Update label="December 25, 2026" tags={["New models", "Image"]} rss={{ title: "Nano Banana 3 (1K-8K, multi-reference editing, batch upscale)" }}>
+
+  ## Nano Banana 3 (`nano-banana-3`)
+
+  **Nano Banana 3 (`nano-banana-3`)** is now available on OmniMux.
+
+  - **Endpoints:** `POST /v1/images/generations` (text-to-image, reference editing, batch upscale) and `POST /v1/images/edits` (reference editing), `application/json` only.
+  - **Capabilities:** `1K` / `2K` / `4K` / `8K` output (`auto` plus 14 aspect ratios), `transparent` / `opaque` / `auto` background (`png` or `jpeg`), `thinking_level` (`minimal` / `medium` / `high`), 1 to 14 reference images (each ≤ 10 MiB), and 1 to 14 batch upscaling (`2K` / `4K` / `8K`).
+  - **Pricing (default group):** `$0.016` (`1K`), `$0.019` (`2K`), `$0.025` (`4K`), `$0.028` (`8K`) per image.
+  - **Rejected (HTTP 400):** `multipart/form-data`, `width` / `height`, mask editing, `layer_decomposition`, layered `svg`, web/image search, `ultra_high`, `nsfw_check`, and `n > 1`.
+
+  ### Links
+
+  - [Nano Banana 3 Reference](/en/api-reference/image-series/models/nano-banana-3)
+
+</Update>
+
 <a id="2026-12-23-muse-video-2-0"></a>
 
 <Update label="December 23, 2026" tags={["New models", "Video"]} rss={{ title: "Muse Video 2.0 (720p, 4-30s, multi-group routing)" }}>
@@ -1096,22 +1115,6 @@ Pages: **Page 1** · [Page 2](/en/updates/page-2) · [Page 3](/en/updates/page-3
 
   - [Native API Reference](/en/api-reference/text-series/gemini/native-generate)
   - [Streaming API Reference](/en/api-reference/text-series/gemini/native-stream)
-
-</Update>
-
-<a id="2026-10-18-browser-checked-reference-upload"></a>
-
-<Update label="October 18, 2026" tags={["Platform", "Video"]} rss={{ title: "Browser-checked reference-video uploads" }}>
-
-  Released on October 18, 2026.
-
-  - The influencer page inspects reference videos in the browser before adding or uploading them. Duration and framing follow the source; unsupported specifications use the existing top-of-page message and prevent adding or uploading the file.
-  - Upload presign and multipart fallback accept `purpose=influencer_reference_video` with complete raw `video_metadata`. Multipart sends that metadata as a JSON string. Client declarations are not server-verified media facts.
-  - This purpose keeps ownership, expiry, exact stored size, matching Content-Type and the 200 MiB hard limit. Direct confirmation uses R2 HEAD without media-content inspection, including above 100 MiB. The policy is bound when the ticket is issued; confirmation cannot change it. Ordinary upload checks and public generation API behavior remain unchanged.
-
-  ### Links
-
-  - [File upload contract](/en/api-reference/file-series/upload-stream)
 
 </Update>
 

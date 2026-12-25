@@ -1,0 +1,138 @@
+---
+title: "Nano Banana 3 生图与编辑"
+sidebarTitle: "Nano Banana 3 生图与编辑"
+description: "Nano Banana 3 生图、多参考图编辑与批量超分（model `nano-banana-3`）"
+api: "POST https://api.omnimux.ai/v1/images/generations"
+---
+
+- 调用 `POST /v1/images/generations`（文生图、参考图编辑、批量超分）或 `POST /v1/images/edits`（参考图编辑），`model` 为 `nano-banana-3`
+- 仅接受 `application/json` 请求体，不支持 `multipart/form-data`
+- 异步任务：创建响应返回 `task_id`，通过 `GET /v1/images/tasks/{task_id}` 轮询状态，完成后通过 `GET /v1/images/{task_id}/content` 下载图片
+
+## 身份
+
+| 字段 | 值 |
+| --- | --- |
+| 系列 | 图像系列 |
+| 品牌 | Nano Banana |
+| 厂商 | Google |
+| model | `nano-banana-3` |
+
+## 接口
+
+| 场景 | 方法 | 路径 |
+| --- | --- | --- |
+| 文生图 / 参考图编辑 / 批量超分 | `POST` | `/v1/images/generations` |
+| 参考图编辑 | `POST` | `/v1/images/edits` |
+| 查询任务状态 | `GET` | `/v1/images/tasks/{task_id}` |
+| 下载图片产物 | `GET` | `/v1/images/{task_id}/content` |
+
+Base URL：`https://api.omnimux.ai`
+
+## 鉴权
+
+| 名称 | 位置 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- | --- |
+| `Authorization` | header | string | 是 | `Bearer sk-...`（API Key） |
+
+## 请求体
+
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `model` | string | 是 | 固定为 `nano-banana-3` |
+| `prompt` | string | 文生图/编辑必填 | 图像描述，上限 32,000 个 Unicode 字符；批量超分模式不传 |
+| `images` / `image_urls` | array | 编辑/超分必填 | 1 至 14 张参考图（`jpeg`、`png`、`webp`），单张 ≤ 10 MiB |
+| `task` / `generation_type` | string | 否 | 传入 `"upscale"` 进入批量超分模式（仅限 `POST /v1/images/generations`） |
+| `resolution` | string | 否 | 文生图与编辑支持 `1K`、`2K`、`4K`、`8K`（默认 `1K`）；超分支持 `2K`、`4K`、`8K`（默认 `2K`） |
+| `aspect_ratio` / `size` | string | 否 | `auto` 或 14 种预设比例：`1:1`、`2:3`、`3:2`、`3:4`、`4:3`、`4:5`、`5:4`、`9:16`、`16:9`、`21:9`、`1:4`、`4:1`、`1:8`、`8:1` |
+| `background` | string | 否 | `auto`（默认）、`opaque`、`transparent`；`transparent` 必须配合 `png` 输出 |
+| `output_format` / `mime_type` | string | 否 | `png` / `image/png`（默认）或 `jpeg` / `image/jpeg` |
+| `thinking_level` | string | 否 | `minimal`、`medium`（默认）、`high` |
+| `media_resolution` | string | 否 | 参考图输入精度：`low`、`medium`、`high`（含参考图时默认 `high`） |
+| `n` | integer | 否 | **省略或固定为 1**，不支持批量生成多张主图 |
+
+### 能力与拒绝边界
+
+| 项目 | 说明 |
+| --- | --- |
+| 支持模式 | 文生图（`text_to_image`）、1 至 14 张参考图编辑（`image_to_image`）、1 至 14 张批量超分（`image_upscale`） |
+| 明确拒绝（HTTP 400） | `multipart/form-data` 上传、`width` / `height` 参数、蒙版编辑（`mask`）、`layer_decomposition`、分层 `svg`、`google_search` / `web_search`、`media_resolution="ultra_high"`、`nsfw_check` 与 `n > 1` |
+
+## 计费
+
+按 `resolution` 每张固定美元价计费（默认分组 `default` 倍率 1）：
+
+| 分辨率 | 单张价格（USD） | 适用模式 |
+| --- | --- | --- |
+| `1K` | **$0.016** | 文生图、参考图编辑 |
+| `2K` | **$0.019** | 文生图、参考图编辑、批量超分 |
+| `4K` | **$0.025** | 文生图、参考图编辑、批量超分 |
+| `8K` | **$0.028** | 文生图、参考图编辑、批量超分 |
+
+- 未传 `resolution` 时：文生图与编辑按 `1K` 计费，超分按 `2K` 计费。
+- 批量超分按输入图片张数（`image_count`）预扣，完成后按实际交付图片张数结算。
+- 失败任务自动全额退款；参数校验拒绝（HTTP 400）不创建任务、不扣费。
+
+## 响应
+
+### 200
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `task_id` / `id` | string | 异步任务 id |
+| `status` | string | 任务状态（如 `queued`、`processing`、`completed`、`failed`） |
+| `data` | array | 异步完成后的图片结果列表 |
+
+错误形态见右栏示例。
+
+<Panel>
+
+<RequestExample>
+
+```bash cURL（文生图）
+curl --request POST \
+  --url https://api.omnimux.ai/v1/images/generations \
+  --header 'Authorization: Bearer <token>' \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "model": "nano-banana-3",
+  "prompt": "a minimalist red ceramic apple on a white studio table, soft daylight",
+  "resolution": "1K",
+  "aspect_ratio": "1:1",
+  "output_format": "png"
+}'
+```
+
+```bash cURL（参考图编辑）
+curl --request POST \
+  --url https://api.omnimux.ai/v1/images/edits \
+  --header 'Authorization: Bearer <token>' \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "model": "nano-banana-3",
+  "prompt": "replace the background with a warm wooden cafe table",
+  "image_urls": ["https://example.com/reference.png"],
+  "resolution": "2K",
+  "output_format": "png"
+}'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{ "task_id": "task_xxx", "status": "queued", "model": "nano-banana-3" }
+```
+
+```json 400
+{ "error": { "message": "nano-banana-3 requires n=1", "type": "invalid_request_error", "code": "invalid_request" } }
+```
+
+```json 402
+{ "error": { "message": "Insufficient quota. Please top up your account.", "type": "insufficient_quota", "code": "insufficient_quota" } }
+```
+
+</ResponseExample>
+
+</Panel>

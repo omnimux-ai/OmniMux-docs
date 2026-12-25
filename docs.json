@@ -124,7 +124,8 @@
                       "en/api-reference/image-series/models/gemini-3.1-flash-image",
                       "en/api-reference/image-series/models/nano-banana-2-lite",
                       "en/api-reference/image-series/models/nano-banana-pro",
-                      "en/api-reference/image-series/models/nano-banana-2-1"
+                      "en/api-reference/image-series/models/nano-banana-2-1",
+                      "en/api-reference/image-series/models/nano-banana-3"
                     ],
                     "icon": "image"
                   },
@@ -695,7 +696,8 @@
                       "zh/api-reference/image-series/models/gemini-3.1-flash-image",
                       "zh/api-reference/image-series/models/nano-banana-2-lite",
                       "zh/api-reference/image-series/models/nano-banana-pro",
-                      "zh/api-reference/image-series/models/nano-banana-2-1"
+                      "zh/api-reference/image-series/models/nano-banana-2-1",
+                      "zh/api-reference/image-series/models/nano-banana-3"
                     ],
                     "icon": "image"
                   },
