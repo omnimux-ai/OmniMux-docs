@@ -9,6 +9,28 @@ Stay up to date with OmniMux gateway model launches and platform changes. The fu
 
 Pages: [Page 1](/en/updates) · **Page 2** · [Page 3](/en/updates/page-3)
 
+<a id="2026-10-18-gemini-4-argon-native"></a>
+
+<Update label="October 18, 2026" tags={["New models", "Text"]} rss={{ title: "Gemini 4 Argon Native Content API" }}>
+
+  Use Gemini 4 Argon under the single model ID `gemini-4-argon` with native synchronous and streaming content endpoints.
+
+  - Synchronous: `POST /v1beta/models/gemini-4-argon:generateContent`.
+  - Streaming: `POST /v1beta/models/gemini-4-argon:streamGenerateContent?alt=sse`.
+  - Submit text, one or more PNG images, MP4 video and PDF. One user message can combine the complete video and multiple images.
+  - Send system instructions separately; request structured output, low thinking effort or a single-turn function call. The client executes returned function calls.
+  - Example budgets and short fixtures do not establish service maxima.
+  - Native usage includes reported tool-use input and thinking; cache is an input subset. Automatic route changes retain the published price for this model.
+
+  See the [Native API Reference](/en/api-reference/text-series/gemini/native-generate) and [Streaming API Reference](/en/api-reference/text-series/gemini/native-stream).
+
+  ### Links
+
+  - [Native API Reference](/en/api-reference/text-series/gemini/native-generate)
+  - [Streaming API Reference](/en/api-reference/text-series/gemini/native-stream)
+
+</Update>
+
 <a id="2026-10-18-browser-checked-reference-upload"></a>
 
 <Update label="October 18, 2026" tags={["Platform", "Video"]} rss={{ title: "Browser-checked reference-video uploads" }}>
@@ -1197,28 +1219,6 @@ Pages: [Page 1](/en/updates) · **Page 2** · [Page 3](/en/updates/page-3)
   ### Links
 
   - [Pricing](/en/api-reference/account/pricing)
-
-</Update>
-
-<a id="2026-07-01-nano-banana"></a>
-
-<Update label="July 1, 2026" tags={["New models", "Image"]} rss={{ title: "Nano Banana 2 and Nano Banana Pro" }}>
-
-  ## Nano Banana
-
-  **Nano Banana 2** and **Nano Banana Pro** are now available on OmniMux.
-
-  ### New models
-
-  - **Model IDs:** `nano-banana-2`, `nano-banana-pro`
-  - **Modality:** image generation
-
-  See each model page for request parameters.
-
-  ### Links
-
-  - [Nano Banana 2](/en/api-reference/image-series/models/nano-banana-2)
-  - [Nano Banana Pro](/en/api-reference/image-series/models/nano-banana-pro)
 
 </Update>
 

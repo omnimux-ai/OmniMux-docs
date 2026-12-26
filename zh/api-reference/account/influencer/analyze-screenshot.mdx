@@ -11,6 +11,7 @@ openapi: "openapi/ops/influencer/zh/creation.json POST /api/influencer/v1/profil
 - 所需权限：`influencer_creation:write`。
 - 模型路由：默认以别名 `jev` 调用 TypeSafe System One（线上路由映射至 `jev-1.16.0`）。
 - 图片处理：复用公网 SSRF 防护（上限 5 MiB），将最长边等比缩放至不超过 768px 并编码为 JPEG 后送入分析器。
+- 每日限额：默认每账号每日 5 次、平台全局每日 50 次（服务端可配置）；调用失败不扣减次数，超限返回 HTTP 429 `screenshot_analysis_limit` 并附 `Retry-After`。
 
 <Note>
 托管文件域名（如 `files.omnimux.ai`）的图片必须属于当前账号且处于有效期内；非本人或已过期的托管图片会返回 HTTP 400 `invalid_reference_image`。当主体可用性置信度低于 0.70 时，接口 fail-closed 返回 `usable_female_subject: false`、`framing: null` 与空数组 `aesthetic_styles: []`。
@@ -82,8 +83,8 @@ curl --request POST \
 ```json 429
 {
   "success": false,
-  "code": "rate_limited",
-  "message": "Too many requests, please retry later."
+  "code": "screenshot_analysis_limit",
+  "message": "今天的截图分析次数已用完，请明天再试"
 }
 ```
 

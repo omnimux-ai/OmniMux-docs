@@ -9,6 +9,34 @@ Stay up to date with OmniMux gateway model launches and platform changes. The fu
 
 Pages: **Page 1** · [Page 2](/en/updates/page-2) · [Page 3](/en/updates/page-3)
 
+<a id="2026-12-26-free-tool-daily-limits"></a>
+
+<Update label="December 26, 2026" tags={["Platform"]} rss={{ title: "Tightened Daily Limits Across Free Web and Creator Analysis Tools" }}>
+
+  ## Tightened Daily Limits Across Free Web and Creator Analysis Tools
+
+  Starting with release `v1.0.0-rc.44+omnimux.20261226.g38dfcf5b575e`, all four free server-backed tools enforce standardized configurable daily limits of **5 requests per caller** (signed-in account or anonymous IP) and **50 requests platform-wide** per day by default.
+
+  ### Updated Default Limits
+
+  - **TikTok Resolve (`POST /api/tools/tiktok/resolve`):** 5 per anonymous IP per day, 5 per signed-in account per day (down from 10), and 50 platform-wide per day across both anonymous and signed-in traffic (anonymous global cap lowered from 3000). Excess returns HTTP 429 (`quota_exceeded` or `busy`).
+  - **TikTok Transcript AI Translate and Breakdown (`POST /api/tools/tiktok/translate`, `POST /api/tools/tiktok/breakdown`):** 5 per signed-in account per day (down from 20) and 50 platform-wide per day. Excess returns HTTP 429 (`ai_quota_exceeded`).
+  - **Profile Screenshot Persona Analysis (`POST /api/influencer/v1/profile/analyze-screenshot`):** 5 per signed-in account per day and 50 platform-wide per day. Excess returns HTTP 429 (`screenshot_analysis_limit`) with `Retry-After`.
+  - **Standalone Recreation Reference Analysis (`POST /api/influencer/v1/recreations/analyze`):** 5 per signed-in account per day (down from 20) and 50 platform-wide per day on standalone free analyses. Excess returns HTTP 429 (`recreate_analysis_limit`) with `Retry-After`.
+
+  ### Exemptions and Isolation
+
+  - Cache hits and failed upstream calls do not consume daily allowances.
+  - Paid queued recreation jobs are isolated from the 50-per-day free platform-wide cap.
+  - Client-side local tools and paid endpoints are unchanged.
+
+  ### Links
+
+  - [Analyze Recreation Reference](/en/api-reference/account/influencer/recreate-analyze)
+  - [Analyze Profile Screenshot](/en/api-reference/account/influencer/analyze-screenshot)
+
+</Update>
+
 <a id="2026-12-25-nano-banana-3"></a>
 
 <Update label="December 25, 2026" tags={["New models", "Image"]} rss={{ title: "Nano Banana 3 (1K-8K, multi-reference editing, batch upscale)" }}>
@@ -1088,28 +1116,6 @@ Pages: **Page 1** · [Page 2](/en/updates/page-2) · [Page 3](/en/updates/page-3
   - Validate streamed results after complete assembly; normal termination does not establish schema compliance.
 
   This update documents response-handling boundaries without changing the model price or request endpoints.
-
-  ### Links
-
-  - [Native API Reference](/en/api-reference/text-series/gemini/native-generate)
-  - [Streaming API Reference](/en/api-reference/text-series/gemini/native-stream)
-
-</Update>
-
-<a id="2026-10-18-gemini-4-argon-native"></a>
-
-<Update label="October 18, 2026" tags={["New models", "Text"]} rss={{ title: "Gemini 4 Argon Native Content API" }}>
-
-  Use Gemini 4 Argon under the single model ID `gemini-4-argon` with native synchronous and streaming content endpoints.
-
-  - Synchronous: `POST /v1beta/models/gemini-4-argon:generateContent`.
-  - Streaming: `POST /v1beta/models/gemini-4-argon:streamGenerateContent?alt=sse`.
-  - Submit text, one or more PNG images, MP4 video and PDF. One user message can combine the complete video and multiple images.
-  - Send system instructions separately; request structured output, low thinking effort or a single-turn function call. The client executes returned function calls.
-  - Example budgets and short fixtures do not establish service maxima.
-  - Native usage includes reported tool-use input and thinking; cache is an input subset. Automatic route changes retain the published price for this model.
-
-  See the [Native API Reference](/en/api-reference/text-series/gemini/native-generate) and [Streaming API Reference](/en/api-reference/text-series/gemini/native-stream).
 
   ### Links
 

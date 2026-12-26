@@ -11,6 +11,7 @@ Use this endpoint during creator onboarding to analyze an uploaded live-stream s
 - Required permission: `influencer_creation:write`.
 - Model routing: calls TypeSafe System One with the default alias `jev` (mapped on the gateway route to `jev-1.16.0`).
 - Image handling: fetches under public-only SSRF protection (max 5 MiB), downscales the longest edge to at most 768px, and encodes JPEG before calling the analyzer.
+- Daily limits: default 5 analyses per account per day and 50 platform-wide per day (server-configurable). Failed calls do not count; excess returns HTTP 429 `screenshot_analysis_limit` with `Retry-After`.
 
 <Note>
 Managed host URLs (for example `files.omnimux.ai`) must belong to the authenticated account as an active upload record. Unowned or expired managed URLs return HTTP 400 `invalid_reference_image`. When subject usability scores below 0.70, the endpoint returns `usable_female_subject: false`, `framing: null`, and an empty `aesthetic_styles` array.
@@ -82,8 +83,8 @@ curl --request POST \
 ```json 429
 {
   "success": false,
-  "code": "rate_limited",
-  "message": "Too many requests, please retry later."
+  "code": "screenshot_analysis_limit",
+  "message": "Today's screenshot analysis allowance is exhausted; retry tomorrow."
 }
 ```
 

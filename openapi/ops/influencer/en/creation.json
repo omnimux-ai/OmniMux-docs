@@ -1849,7 +1849,7 @@
             }
           },
           "429": {
-            "description": "The per-account daily analysis allowance is exhausted (default 20). Wait for Retry-After before retrying.",
+            "description": "The per-account daily analysis allowance is exhausted (default 5 per account, plus 50 platform-wide per day on standalone analyses). Wait for Retry-After before retrying.",
             "headers": {
               "Retry-After": {
                 "description": "Seconds to wait before retrying.",
@@ -2963,7 +2963,16 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded on user-critical screenshot analysis route.",
+            "description": "Daily screenshot analysis allowance exhausted (default 5 per account and 50 platform-wide per day) or route rate limit exceeded. Wait for Retry-After before retrying.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying.",
+                "schema": {
+                  "type": "string",
+                  "example": "3600"
+                }
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -2971,8 +2980,8 @@
                 },
                 "example": {
                   "success": false,
-                  "code": "rate_limited",
-                  "message": "Too many requests, please retry later."
+                  "code": "screenshot_analysis_limit",
+                  "message": "Today's screenshot analysis allowance is exhausted; retry tomorrow."
                 }
               }
             }

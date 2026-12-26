@@ -145,7 +145,7 @@ Generation keeps the usual account billing, task polling and artifact contract; 
 ## Failures and retries
 
 - **`failed` with a `message`.** Unparseable clips, clips outside 4–15 seconds, planner gate failures and a job that outlives its deadline all surface here. The analysis itself bills nothing; adjust the clip, images or intent and analyze again, keeping in mind that every accepted job counts against the daily allowance.
-- **429 `recreate_analysis_limit`.** The per-account daily allowance is exhausted (default 20). Respect `Retry-After`; retrying immediately keeps failing.
+- **429 `recreate_analysis_limit`.** The per-account daily allowance is exhausted (default 5 per account, plus a 50-per-day platform-wide cap on standalone analyses). Respect `Retry-After`; retrying immediately keeps failing.
 - **Unknown acceptance.** If the submission result was lost, there is no idempotency key: resubmit and accept one extra daily unit rather than guessing a task id.
 - **503 `influencer_creation_disabled`.** New command-line analyses are disabled. Already accepted jobs stay readable.
 - **Never recreate a video task to "fix" a queued analysis.** Polling does not cancel anything, and generation is charged separately from analysis.
@@ -157,7 +157,7 @@ Generation keeps the usual account billing, task polling and artifact contract; 
 | Reference clip | 4–15 seconds, MP4/MOV, at most 64 MiB. The derived output duration is that length rounded to whole seconds. |
 | Reference images | 1–9 public HTTPS images; each tag at most 20 characters. |
 | Creative intent | 1200 characters. The compiled prompt is capped at 4000. |
-| Analyses per account | 20 per day by default (server-configurable); excess returns 429. |
+| Analyses per account | 5 per account per day, plus 50 platform-wide per day on standalone analyses (server-configurable); excess returns 429. |
 | Resolution | `480p` or `720p`. |
 
 ## Content boundary

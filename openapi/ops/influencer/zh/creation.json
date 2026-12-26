@@ -1849,7 +1849,7 @@
             }
           },
           "429": {
-            "description": "该账号今日拆解次数已用完（默认 20 次）。按 Retry-After 等待后重试。",
+            "description": "该账号当日拆解次数或平台全局上限已用完（默认每账号每日 5 次，独立拆解另设平台全局每日 50 次总上限）。按 Retry-After 等待后重试。",
             "headers": {
               "Retry-After": {
                 "description": "重试前需要等待的秒数。",
@@ -2963,7 +2963,16 @@
             }
           },
           "429": {
-            "description": "触发用户级关键接口限流。",
+            "description": "当日截图分析次数已用完（默认每账号每日 5 次、平台全局每日 50 次）或触发接口限流。按 Retry-After 等待后重试。",
+            "headers": {
+              "Retry-After": {
+                "description": "重试前需要等待的秒数。",
+                "schema": {
+                  "type": "string",
+                  "example": "3600"
+                }
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -2971,8 +2980,8 @@
                 },
                 "example": {
                   "success": false,
-                  "code": "rate_limited",
-                  "message": "Too many requests, please retry later."
+                  "code": "screenshot_analysis_limit",
+                  "message": "今天的截图分析次数已用完，请明天再试"
                 }
               }
             }
