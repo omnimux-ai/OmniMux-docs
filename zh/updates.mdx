@@ -9,6 +9,34 @@ rss: true
 
 分页：**第 1 页** · [第 2 页](/zh/updates/page-2) · [第 3 页](/zh/updates/page-3)
 
+<a id="2026-12-26-free-tool-daily-limits"></a>
+
+<Update label="2026 年 12 月 26 日" tags={["平台"]} rss={{ title: "收紧免费工具与创作者分析接口每日限额" }}>
+
+  ## 收紧免费工具与创作者分析接口每日限额
+
+  自版本 `v1.0.0-rc.44+omnimux.20261226.g38dfcf5b575e` 起，全部 4 类消耗服务端资源的免费工具统一收紧为默认 **单账号或单 IP 每日 5 次**、**平台全局每日 50 次**（均支持服务端动态配置）。
+
+  ### 调整后的默认限额
+
+  - **TikTok 链接解析（`POST /api/tools/tiktok/resolve`）：** 匿名单 IP 每日 5 次、登录单账号每日 5 次（原 10 次），平台全局每日 50 次（含匿名与登录请求；原匿名全局上限 3000 次）。超限返回 HTTP 429（`quota_exceeded` 或 `busy`）。
+  - **TikTok 字幕 AI 翻译与拆解（`POST /api/tools/tiktok/translate`、`POST /api/tools/tiktok/breakdown`）：** 登录单账号每日 5 次（原 20 次），平台全局每日 50 次。超限返回 HTTP 429（`ai_quota_exceeded`）。
+  - **直播截图人设分析（`POST /api/influencer/v1/profile/analyze-screenshot`）：** 登录单账号每日 5 次，平台全局每日 50 次。超限返回 HTTP 429（`screenshot_analysis_limit`）并附 `Retry-After`。
+  - **爆款参考视频独立拆解（`POST /api/influencer/v1/recreations/analyze`）：** 登录单账号每日 5 次（原 20 次），独立免费拆解另设平台全局每日 50 次上限。超限返回 HTTP 429（`recreate_analysis_limit`）并附 `Retry-After`。
+
+  ### 扣减豁免与通道隔离
+
+  - 命中缓存或上游调用失败均不扣减当日次数。
+  - 付费排队复刻任务不受每日 50 次免费全局上限影响。
+  - 纯前端本地工具与现有付费接口不受本次调整影响。
+
+  ### 链接
+
+  - [拆解复刻参考视频](/zh/api-reference/account/influencer/recreate-analyze)
+  - [分析直播截图人设](/zh/api-reference/account/influencer/analyze-screenshot)
+
+</Update>
+
 <a id="2026-12-25-nano-banana-3"></a>
 
 <Update label="2026 年 12 月 25 日" tags={["新模型", "图像"]} rss={{ title: "Nano Banana 3（1K 至 8K、多参考图编辑与批量超分）上线" }}>
@@ -1088,28 +1116,6 @@ rss: true
   - 流式结果应在完整拼接后校验；正常结束不代表内容一定符合请求结构。
 
   本次更新说明返回内容的处理边界，不改变模型售价或调用入口。
-
-  ### 链接
-
-  - [原生接口文档](/zh/api-reference/text-series/gemini/native-generate)
-  - [流式接口文档](/zh/api-reference/text-series/gemini/native-stream)
-
-</Update>
-
-<a id="2026-10-18-gemini-4-argon-native"></a>
-
-<Update label="2026 年 10 月 18 日" tags={["新模型", "文本"]} rss={{ title: "Gemini 4 Argon 原生内容接口" }}>
-
-  Gemini 4 Argon 使用同一型号 `gemini-4-argon` 调用原生同步与流式内容接口。
-
-  - 同步：`POST /v1beta/models/gemini-4-argon:generateContent`。
-  - 流式：`POST /v1beta/models/gemini-4-argon:streamGenerateContent?alt=sse`。
-  - 提交文字、PNG 单图或多图、MP4 视频与 PDF；同一用户消息可以包含完整视频和多张图片。
-  - 系统指令独立传入，支持结构化结果、低思考档与单轮函数调用请求。函数由调用方执行。
-  - 不把示例预算或短素材长度当作最大上限。
-  - 原生用量包含已报告的工具输入与思考；缓存为输入子集。自动切换服务线路不改变本模型的已公布售价。
-
-  详见[原生接口文档](/zh/api-reference/text-series/gemini/native-generate)和[流式接口文档](/zh/api-reference/text-series/gemini/native-stream)。
 
   ### 链接
 

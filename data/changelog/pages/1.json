@@ -2,9 +2,58 @@
   "schema_version": 1,
   "page": 1,
   "page_size": 50,
-  "total": 111,
+  "total": 112,
   "total_pages": 3,
   "items": [
+    {
+      "id": "2026-12-26-free-tool-daily-limits",
+      "published_at": "2026-12-26",
+      "type": "platform",
+      "modality": [
+        "platform"
+      ],
+      "title": {
+        "en": "Tightened Daily Limits Across Free Web and Creator Analysis Tools",
+        "zh": "收紧免费工具与创作者分析接口每日限额"
+      },
+      "summary": {
+        "en": "Standardized daily limits across all four free server-backed tools (TikTok resolve, TikTok transcript AI translate/breakdown, screenshot persona analysis, and standalone recreation reference analysis) to 5 per caller per day and 50 platform-wide per day by default.",
+        "zh": "统一将全部 4 类消耗服务端资源的免费工具（TikTok 链接解析、TikTok 字幕 AI 翻译与拆解、直播截图人设分析、参考视频独立拆解）的每日默认限额收紧为单账号或单 IP 5 次、平台全局 50 次。"
+      },
+      "models": [],
+      "tags": [
+        "tools",
+        "influencer",
+        "rate-limits"
+      ],
+      "links": [
+        {
+          "label": {
+            "en": "Analyze Recreation Reference",
+            "zh": "拆解复刻参考视频"
+          },
+          "href": {
+            "en": "/en/api-reference/account/influencer/recreate-analyze",
+            "zh": "/zh/api-reference/account/influencer/recreate-analyze"
+          }
+        },
+        {
+          "label": {
+            "en": "Analyze Profile Screenshot",
+            "zh": "分析直播截图人设"
+          },
+          "href": {
+            "en": "/en/api-reference/account/influencer/analyze-screenshot",
+            "zh": "/zh/api-reference/account/influencer/analyze-screenshot"
+          }
+        }
+      ],
+      "body": {
+        "en": "## Tightened Daily Limits Across Free Web and Creator Analysis Tools\n\nStarting with release `v1.0.0-rc.44+omnimux.20261226.g38dfcf5b575e`, all four free server-backed tools enforce standardized configurable daily limits of **5 requests per caller** (signed-in account or anonymous IP) and **50 requests platform-wide** per day by default.\n\n### Updated Default Limits\n\n- **TikTok Resolve (`POST /api/tools/tiktok/resolve`):** 5 per anonymous IP per day, 5 per signed-in account per day (down from 10), and 50 platform-wide per day across both anonymous and signed-in traffic (anonymous global cap lowered from 3000). Excess returns HTTP 429 (`quota_exceeded` or `busy`).\n- **TikTok Transcript AI Translate and Breakdown (`POST /api/tools/tiktok/translate`, `POST /api/tools/tiktok/breakdown`):** 5 per signed-in account per day (down from 20) and 50 platform-wide per day. Excess returns HTTP 429 (`ai_quota_exceeded`).\n- **Profile Screenshot Persona Analysis (`POST /api/influencer/v1/profile/analyze-screenshot`):** 5 per signed-in account per day and 50 platform-wide per day. Excess returns HTTP 429 (`screenshot_analysis_limit`) with `Retry-After`.\n- **Standalone Recreation Reference Analysis (`POST /api/influencer/v1/recreations/analyze`):** 5 per signed-in account per day (down from 20) and 50 platform-wide per day on standalone free analyses. Excess returns HTTP 429 (`recreate_analysis_limit`) with `Retry-After`.\n\n### Exemptions and Isolation\n\n- Cache hits and failed upstream calls do not consume daily allowances.\n- Paid queued recreation jobs are isolated from the 50-per-day free platform-wide cap.\n- Client-side local tools and paid endpoints are unchanged.",
+        "zh": "## 收紧免费工具与创作者分析接口每日限额\n\n自版本 `v1.0.0-rc.44+omnimux.20261226.g38dfcf5b575e` 起，全部 4 类消耗服务端资源的免费工具统一收紧为默认 **单账号或单 IP 每日 5 次**、**平台全局每日 50 次**（均支持服务端动态配置）。\n\n### 调整后的默认限额\n\n- **TikTok 链接解析（`POST /api/tools/tiktok/resolve`）：** 匿名单 IP 每日 5 次、登录单账号每日 5 次（原 10 次），平台全局每日 50 次（含匿名与登录请求；原匿名全局上限 3000 次）。超限返回 HTTP 429（`quota_exceeded` 或 `busy`）。\n- **TikTok 字幕 AI 翻译与拆解（`POST /api/tools/tiktok/translate`、`POST /api/tools/tiktok/breakdown`）：** 登录单账号每日 5 次（原 20 次），平台全局每日 50 次。超限返回 HTTP 429（`ai_quota_exceeded`）。\n- **直播截图人设分析（`POST /api/influencer/v1/profile/analyze-screenshot`）：** 登录单账号每日 5 次，平台全局每日 50 次。超限返回 HTTP 429（`screenshot_analysis_limit`）并附 `Retry-After`。\n- **爆款参考视频独立拆解（`POST /api/influencer/v1/recreations/analyze`）：** 登录单账号每日 5 次（原 20 次），独立免费拆解另设平台全局每日 50 次上限。超限返回 HTTP 429（`recreate_analysis_limit`）并附 `Retry-After`。\n\n### 扣减豁免与通道隔离\n\n- 命中缓存或上游调用失败均不扣减当日次数。\n- 付费排队复刻任务不受每日 50 次免费全局上限影响。\n- 纯前端本地工具与现有付费接口不受本次调整影响。"
+      },
+      "schema_version": 1
+    },
     {
       "id": "2026-12-25-nano-banana-3",
       "published_at": "2026-12-25",
@@ -2234,58 +2283,6 @@
       "body": {
         "zh": "补充 `gemini-4-argon` 原生接口的结构化结果处理说明。\n\n- `responseMimeType` 与 `responseSchema` 按原生请求转发；返回内容仍可能包含代码围栏，或出现与请求结构不一致的字段类型，例如数组字段返回为对象。\n- 调用方须校验实际内容和字段类型，再用于后续处理。\n- 流式结果应在完整拼接后校验；正常结束不代表内容一定符合请求结构。\n\n本次更新说明返回内容的处理边界，不改变模型售价或调用入口。",
         "en": "Clarify structured-result handling for the native `gemini-4-argon` API.\n\n- `responseMimeType` and `responseSchema` are forwarded in the native request. Returned content may still contain code fences or field types that differ from the requested schema, such as an object where an array was requested.\n- Validate actual content and field types before further processing.\n- Validate streamed results after complete assembly; normal termination does not establish schema compliance.\n\nThis update documents response-handling boundaries without changing the model price or request endpoints."
-      },
-      "schema_version": 1
-    },
-    {
-      "id": "2026-10-18-gemini-4-argon-native",
-      "published_at": "2026-10-18",
-      "type": "model_launch",
-      "modality": [
-        "text"
-      ],
-      "title": {
-        "zh": "Gemini 4 Argon 原生内容接口",
-        "en": "Gemini 4 Argon Native Content API"
-      },
-      "summary": {
-        "zh": "使用同一型号调用原生同步与流式接口，支持文字、PNG、MP4 和 PDF 输入；线路切换不改变已公布售价。",
-        "en": "Use one model ID for native synchronous and streaming requests with text, PNG, MP4 and PDF inputs. Route changes retain the published price."
-      },
-      "models": [
-        "gemini-4-argon"
-      ],
-      "tags": [
-        "gemini",
-        "google",
-        "native",
-        "text"
-      ],
-      "links": [
-        {
-          "label": {
-            "zh": "原生接口文档",
-            "en": "Native API Reference"
-          },
-          "href": {
-            "zh": "/zh/api-reference/text-series/gemini/native-generate",
-            "en": "/en/api-reference/text-series/gemini/native-generate"
-          }
-        },
-        {
-          "label": {
-            "zh": "流式接口文档",
-            "en": "Streaming API Reference"
-          },
-          "href": {
-            "zh": "/zh/api-reference/text-series/gemini/native-stream",
-            "en": "/en/api-reference/text-series/gemini/native-stream"
-          }
-        }
-      ],
-      "body": {
-        "zh": "Gemini 4 Argon 使用同一型号 `gemini-4-argon` 调用原生同步与流式内容接口。\n\n- 同步：`POST /v1beta/models/gemini-4-argon:generateContent`。\n- 流式：`POST /v1beta/models/gemini-4-argon:streamGenerateContent?alt=sse`。\n- 提交文字、PNG 单图或多图、MP4 视频与 PDF；同一用户消息可以包含完整视频和多张图片。\n- 系统指令独立传入，支持结构化结果、低思考档与单轮函数调用请求。函数由调用方执行。\n- 不把示例预算或短素材长度当作最大上限。\n- 原生用量包含已报告的工具输入与思考；缓存为输入子集。自动切换服务线路不改变本模型的已公布售价。\n\n详见[原生接口文档](/zh/api-reference/text-series/gemini/native-generate)和[流式接口文档](/zh/api-reference/text-series/gemini/native-stream)。",
-        "en": "Use Gemini 4 Argon under the single model ID `gemini-4-argon` with native synchronous and streaming content endpoints.\n\n- Synchronous: `POST /v1beta/models/gemini-4-argon:generateContent`.\n- Streaming: `POST /v1beta/models/gemini-4-argon:streamGenerateContent?alt=sse`.\n- Submit text, one or more PNG images, MP4 video and PDF. One user message can combine the complete video and multiple images.\n- Send system instructions separately; request structured output, low thinking effort or a single-turn function call. The client executes returned function calls.\n- Example budgets and short fixtures do not establish service maxima.\n- Native usage includes reported tool-use input and thinking; cache is an input subset. Automatic route changes retain the published price for this model.\n\nSee the [Native API Reference](/en/api-reference/text-series/gemini/native-generate) and [Streaming API Reference](/en/api-reference/text-series/gemini/native-stream)."
       },
       "schema_version": 1
     }

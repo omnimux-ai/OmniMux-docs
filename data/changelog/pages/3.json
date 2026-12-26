@@ -2,9 +2,59 @@
   "schema_version": 1,
   "page": 3,
   "page_size": 50,
-  "total": 111,
+  "total": 112,
   "total_pages": 3,
   "items": [
+    {
+      "id": "2026-07-01-nano-banana",
+      "published_at": "2026-07-01",
+      "type": "model_launch",
+      "modality": [
+        "image"
+      ],
+      "title": {
+        "en": "Nano Banana 2 and Nano Banana Pro",
+        "zh": "Nano Banana 2 与 Nano Banana Pro"
+      },
+      "summary": {
+        "en": "Nano Banana image models on OmniMux.",
+        "zh": "Nano Banana 图像模型已在 OmniMux 可调用。"
+      },
+      "models": [
+        "nano-banana-2",
+        "nano-banana-pro"
+      ],
+      "tags": [
+        "image"
+      ],
+      "links": [
+        {
+          "label": {
+            "en": "Nano Banana 2",
+            "zh": "Nano Banana 2"
+          },
+          "href": {
+            "en": "/en/api-reference/image-series/models/nano-banana-2",
+            "zh": "/zh/api-reference/image-series/models/nano-banana-2"
+          }
+        },
+        {
+          "label": {
+            "en": "Nano Banana Pro",
+            "zh": "Nano Banana Pro"
+          },
+          "href": {
+            "en": "/en/api-reference/image-series/models/nano-banana-pro",
+            "zh": "/zh/api-reference/image-series/models/nano-banana-pro"
+          }
+        }
+      ],
+      "body": {
+        "en": "## Nano Banana\n\n**Nano Banana 2** and **Nano Banana Pro** are now available on OmniMux.\n\n### New models\n\n- **Model IDs:** `nano-banana-2`, `nano-banana-pro`\n- **Modality:** image generation\n\nSee each model page for request parameters.",
+        "zh": "## Nano Banana\n\n**Nano Banana 2** 与 **Nano Banana Pro** 现已在 OmniMux 可调用。\n\n### 新模型\n\n- **模型 ID：** `nano-banana-2`、`nano-banana-pro`\n- **模态：** 图像生成\n\n请求参数见各模型文档页。"
+      },
+      "schema_version": 1
+    },
     {
       "id": "2026-06-25-seedance-2-0",
       "published_at": "2026-06-25",
