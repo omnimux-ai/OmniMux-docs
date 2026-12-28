@@ -16,6 +16,12 @@ openapi: "openapi/ops/chat/minimax.json POST /v1/chat/completions"
 | `minimax-m2.5` |
 | `minimax-m2.7` |
 | `minimax-m3` |
+| `minimax-m4` |
 
 
 Base URL：`https://api.omnimux.ai`
+
+## 旗舰能力与分组说明
+
+- `minimax-m4` 支持 1M 上下文、256K 最大输出（默认 128K），文本/图像/视频输入，自适应思考常开（`low` 至 `max`，默认 `max`）。
+- 公开分组：`minimax-standard`（`1.0x`）。

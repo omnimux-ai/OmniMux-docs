@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Kimi · Chat Completions",
-    "description": "OpenAI-compatible Chat Completions for Kimi models on OmniMux. Supported model ids: `kimi-k2.6`, `kimi-k2.7-code`, `kimi-k3`.",
+    "description": "OpenAI-compatible Chat Completions for Kimi models on OmniMux. Supported model ids: `kimi-k2.6`, `kimi-k2.7-code`, `kimi-k3`, `kimi-k3.1-pro`.",
     "version": "1.0.0"
   },
   "servers": [
@@ -295,7 +295,8 @@
             "enum": [
               "kimi-k2.6",
               "kimi-k2.7-code",
-              "kimi-k3"
+              "kimi-k3",
+              "kimi-k3.1-pro"
             ],
             "default": "kimi-k2.6",
             "example": "kimi-k2.6"

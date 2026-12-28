@@ -1,7 +1,7 @@
 ---
 title: "Claude · Complete API Reference"
 sidebarTitle: "Claude · Complete API Reference"
-description: "Claude Chat Completions API reference on OmniMux (POST /v1/chat/completions): claude-opus-5, claude-sonnet-5, claude-sonnet-4-6, claude-haiku-4-5, and SSE streaming."
+description: "Claude Chat Completions API reference on OmniMux (POST /v1/chat/completions): claude-opus-5-6, claude-sonnet-5-6, claude-haiku-5-5, claude-opus-5, claude-sonnet-5, and SSE streaming."
 openapi: "openapi/ops/chat/claude.json POST /v1/chat/completions"
 ---
 
@@ -14,6 +14,9 @@ openapi: "openapi/ops/chat/claude.json POST /v1/chat/completions"
 
 | model id | Typical Use |
 | --- | --- |
+| `claude-opus-5-6` | Latest flagship coding, multi-step agents, and deep reasoning (1M ctx, 128K output) |
+| `claude-sonnet-5-6` | Latest fast coding, tool calls, and production agents (1M ctx, 128K output) |
+| `claude-haiku-5-5` | Latest low-latency classification, extraction, and subagents (1M ctx, 128K output) |
 | `claude-fable-5` | Complex architecture, planning, and deep reasoning |
 | `claude-opus-5` | Flagship coding, multi-step agents, and heavy analysis |
 | `claude-opus-4-8` | High-capability Opus generation |
@@ -24,3 +27,8 @@ openapi: "openapi/ops/chat/claude.json POST /v1/chat/completions"
 | `claude-haiku-4-5` | Low-latency classification, summaries, and lightweight tasks |
 
 Base URL: `https://api.omnimux.ai` (OpenAI SDK clients typically set `base_url` to `https://api.omnimux.ai/v1`).
+
+## Protocol & Routing Group
+
+- `claude-opus-5-6`, `claude-sonnet-5-6`, and `claude-haiku-5-5` support both `POST /v1/chat/completions` and `POST /v1/messages` with adaptive thinking (`low`, `medium`, `high`, `xhigh`, `max`; default `medium`).
+- Public routing group: `claude-standard` (`1.0x`).

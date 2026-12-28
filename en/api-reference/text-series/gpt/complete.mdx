@@ -19,6 +19,8 @@ openapi: "openapi/ops/chat/gpt.json POST /v1/chat/completions"
 | `gpt-5.6-luna` |
 | `gpt-5.6-sol` |
 | `gpt-5.6-terra` |
+| `gpt-6.1-terra` |
+| `gpt-6.2-sol` |
 | `gpt-6.3-astra` |
 
 
@@ -27,4 +29,5 @@ Base URL: `https://api.omnimux.ai`
 ## Reasoning Effort & Public Tiers
 
 - `gpt-6.3-astra` supports both `POST /v1/chat/completions` and `POST /v1/responses` (`1,050,000` context window, `128,000` max output tokens) with `reasoning_effort` levels `low`, `medium`, `high`, `xhigh`, and `max`.
+- `gpt-6.2-sol` (`1,050,000` context, `128,000` max output; rejects `reasoning_effort: "none"`) and `gpt-6.1-terra` (`none` through `max`, default `medium`) also support both endpoints; use `POST /v1/responses` for function tool calling with reasoning.
 - Public routing groups: `gpt-codex-lite` (`0.15x`), `gpt-codex-pro` (`0.25x`), and `gpt-standard` (`1.0x`).

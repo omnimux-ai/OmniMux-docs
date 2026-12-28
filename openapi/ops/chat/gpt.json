@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "GPT · Chat Completions",
-    "description": "OpenAI-compatible Chat Completions for GPT models on OmniMux. Supported model ids: `gpt-5.4-mini`, `gpt-5.4`, `gpt-5.5`, `gpt-5.6-luna`, `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-6.3-astra`.",
+    "description": "OpenAI-compatible Chat Completions for GPT models on OmniMux. Supported model ids: `gpt-5.4-mini`, `gpt-5.4`, `gpt-5.5`, `gpt-5.6-luna`, `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-6.1-terra`, `gpt-6.2-sol`, `gpt-6.3-astra`.",
     "version": "1.0.0"
   },
   "servers": [
@@ -299,6 +299,8 @@
               "gpt-5.6-luna",
               "gpt-5.6-sol",
               "gpt-5.6-terra",
+              "gpt-6.1-terra",
+              "gpt-6.2-sol",
               "gpt-6.3-astra"
             ],
             "default": "gpt-5.4-mini",

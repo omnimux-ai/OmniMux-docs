@@ -2,9 +2,60 @@
   "schema_version": 1,
   "page": 2,
   "page_size": 50,
-  "total": 112,
+  "total": 113,
   "total_pages": 3,
   "items": [
+    {
+      "id": "2026-10-18-gemini-4-argon-structured-results",
+      "published_at": "2026-10-18",
+      "type": "capability",
+      "modality": [
+        "text"
+      ],
+      "title": {
+        "zh": "Gemini 原生结构化结果校验说明",
+        "en": "Gemini Native Structured Result Validation"
+      },
+      "summary": {
+        "zh": "说明结构化输出参数的转发与返回内容限制；调用方须校验代码围栏和实际字段类型。",
+        "en": "Clarify native structured-output forwarding and response limits: validate code fences and actual field types."
+      },
+      "models": [
+        "gemini-4-argon"
+      ],
+      "tags": [
+        "gemini",
+        "native",
+        "structured-output"
+      ],
+      "links": [
+        {
+          "label": {
+            "zh": "原生接口文档",
+            "en": "Native API Reference"
+          },
+          "href": {
+            "zh": "/zh/api-reference/text-series/gemini/native-generate",
+            "en": "/en/api-reference/text-series/gemini/native-generate"
+          }
+        },
+        {
+          "label": {
+            "zh": "流式接口文档",
+            "en": "Streaming API Reference"
+          },
+          "href": {
+            "zh": "/zh/api-reference/text-series/gemini/native-stream",
+            "en": "/en/api-reference/text-series/gemini/native-stream"
+          }
+        }
+      ],
+      "body": {
+        "zh": "补充 `gemini-4-argon` 原生接口的结构化结果处理说明。\n\n- `responseMimeType` 与 `responseSchema` 按原生请求转发；返回内容仍可能包含代码围栏，或出现与请求结构不一致的字段类型，例如数组字段返回为对象。\n- 调用方须校验实际内容和字段类型，再用于后续处理。\n- 流式结果应在完整拼接后校验；正常结束不代表内容一定符合请求结构。\n\n本次更新说明返回内容的处理边界，不改变模型售价或调用入口。",
+        "en": "Clarify structured-result handling for the native `gemini-4-argon` API.\n\n- `responseMimeType` and `responseSchema` are forwarded in the native request. Returned content may still contain code fences or field types that differ from the requested schema, such as an object where an array was requested.\n- Validate actual content and field types before further processing.\n- Validate streamed results after complete assembly; normal termination does not establish schema compliance.\n\nThis update documents response-handling boundaries without changing the model price or request endpoints."
+      },
+      "schema_version": 1
+    },
     {
       "id": "2026-10-18-gemini-4-argon-native",
       "published_at": "2026-10-18",
@@ -2242,45 +2293,6 @@
       "body": {
         "en": "## Kimi K3\n\n**Kimi K3** is now available on OmniMux.\n\n### New model\n\n- **Model ID:** `kimi-k3`\n- **API:** Chat Completions at `https://api.omnimux.ai/v1`\n- **Focus:** long-context reasoning and agent-style workflows\n\nSee the Kimi complete page for the full model enum.",
         "zh": "## Kimi K3\n\n**Kimi K3** 现已在 OmniMux 可调用。\n\n### 新模型\n\n- **模型 ID：** `kimi-k3`\n- **API：** Chat Completions：`https://api.omnimux.ai/v1`\n- **定位：** 长上下文推理与 Agent 类工作流\n\n完整模型枚举见 Kimi 完整参数页。"
-      },
-      "schema_version": 1
-    },
-    {
-      "id": "2026-07-16-suno",
-      "published_at": "2026-07-16",
-      "type": "model_launch",
-      "modality": [
-        "audio"
-      ],
-      "title": {
-        "en": "Suno — music generation",
-        "zh": "Suno — 音乐生成"
-      },
-      "summary": {
-        "en": "Suno music generation is available on OmniMux.",
-        "zh": "Suno 音乐生成已在 OmniMux 可调用。"
-      },
-      "models": [
-        "suno"
-      ],
-      "tags": [
-        "audio"
-      ],
-      "links": [
-        {
-          "label": {
-            "en": "Pricing",
-            "zh": "定价"
-          },
-          "href": {
-            "en": "/en/api-reference/account/pricing",
-            "zh": "/zh/api-reference/account/pricing"
-          }
-        }
-      ],
-      "body": {
-        "en": "## Suno\n\n**Suno** music generation is now available on OmniMux.\n\n### New model\n\n- **Model ID:** `suno`\n- **Use:** AI music generation workflows via the gateway catalog\n\nConfirm billing and request shape from live pricing / console before production traffic.",
-        "zh": "## Suno\n\n**Suno** 音乐生成现已在 OmniMux 可调用。\n\n### 新模型\n\n- **模型 ID：** `suno`\n- **用途：** 通过网关目录进行 AI 音乐生成\n\n上线生产前请在控制台定价中确认计费与请求形态。"
       },
       "schema_version": 1
     }
