@@ -2,9 +2,101 @@
   "schema_version": 1,
   "page": 1,
   "page_size": 50,
-  "total": 112,
+  "total": 113,
   "total_pages": 3,
   "items": [
+    {
+      "id": "2026-12-28-flagship-text-models",
+      "published_at": "2026-12-28",
+      "type": "model_launch",
+      "modality": [
+        "text"
+      ],
+      "title": {
+        "en": "Eight flagship text models now available",
+        "zh": "八款旗舰文本模型上线"
+      },
+      "summary": {
+        "en": "Claude Opus 5.6, Claude Sonnet 5.6, Claude Haiku 5.5, GPT 6.2 Sol, GPT 6.1 Terra, MiniMax M4, Kimi K3.1 Pro, and DeepSeek V4 Pro are now live with 1M+ context windows and multi-modal or reasoning capabilities.",
+        "zh": "Claude Opus 5.6、Claude Sonnet 5.6、Claude Haiku 5.5、GPT 6.2 Sol、GPT 6.1 Terra、MiniMax M4、Kimi K3.1 Pro 与 DeepSeek V4 Pro 现已上线，支持百万级上下文、多模态理解与推理控制。"
+      },
+      "models": [
+        "claude-opus-5-6",
+        "claude-sonnet-5-6",
+        "claude-haiku-5-5",
+        "gpt-6.2-sol",
+        "gpt-6.1-terra",
+        "minimax-m4",
+        "kimi-k3.1-pro",
+        "deepseek-v4-pro"
+      ],
+      "tags": [
+        "chat",
+        "reasoning",
+        "claude",
+        "gpt",
+        "minimax",
+        "kimi",
+        "deepseek"
+      ],
+      "links": [
+        {
+          "label": {
+            "en": "Claude API Reference",
+            "zh": "Claude 接口参考"
+          },
+          "href": {
+            "en": "/en/api-reference/text-series/claude/complete",
+            "zh": "/zh/api-reference/text-series/claude/complete"
+          }
+        },
+        {
+          "label": {
+            "en": "GPT API Reference",
+            "zh": "GPT 接口参考"
+          },
+          "href": {
+            "en": "/en/api-reference/text-series/gpt/complete",
+            "zh": "/zh/api-reference/text-series/gpt/complete"
+          }
+        },
+        {
+          "label": {
+            "en": "MiniMax API Reference",
+            "zh": "MiniMax 接口参考"
+          },
+          "href": {
+            "en": "/en/api-reference/text-series/minimax/complete",
+            "zh": "/zh/api-reference/text-series/minimax/complete"
+          }
+        },
+        {
+          "label": {
+            "en": "Kimi API Reference",
+            "zh": "Kimi 接口参考"
+          },
+          "href": {
+            "en": "/en/api-reference/text-series/kimi/complete",
+            "zh": "/zh/api-reference/text-series/kimi/complete"
+          }
+        },
+        {
+          "label": {
+            "en": "DeepSeek API Reference",
+            "zh": "DeepSeek 接口参考"
+          },
+          "href": {
+            "en": "/en/api-reference/text-series/deepseek/complete",
+            "zh": "/zh/api-reference/text-series/deepseek/complete"
+          }
+        }
+      ],
+      "body": {
+        "en": "## New flagship text models\n\nEight flagship text models are now available on OmniMux.\n\n- **Claude (`claude-standard`):** `claude-opus-5-6` (`$4 / $20`), `claude-sonnet-5-6` (`$2 / $10`), and `claude-haiku-5-5` (`$0.10 / $0.50` up to 100K input tokens, `$0.50 / $2.50` above 100K). All three offer a 1M context window, 128K max output, adaptive thinking (`low` to `max`, default `medium`), and support both `POST /v1/chat/completions` and `POST /v1/messages`.\n- **GPT (`gpt-standard` / `gpt-codex-lite`):** `gpt-6.2-sol` (`$2 / $10` up to 272K input tokens; rejects `reasoning_effort: \"none\"`) and `gpt-6.1-terra` (`$1 / $5` up to 272K input tokens; supports `none` to `max`, default `medium`). Both offer a 1,050K context window and 128K max output. Use `POST /v1/responses` for function tool calling with reasoning.\n- **MiniMax (`minimax-standard`):** `minimax-m4` (`$0.80 / $3.10`, cache read `$0.05`) with a 1M context window, 256K max output (128K default), text/image/video input, and always-on adaptive thinking (`low` to `max`, default `max`).\n- **Kimi (`kimi-official`):** `kimi-k3.1-pro` (`$2 / $10`, cache read `$0.20`) with a 1,048,576 context window, text/image/video input, and reasoning effort `low` / `high` / `max` (default `max`).\n- **DeepSeek (`deepseek-pro-economy` / `default`):** `deepseek-v4-pro` (`$1.32 / $3.96` standard, `0.92x` in `deepseek-pro-economy`) with a 1M context window, 384K max output, text input, and tool calling.\n\nPrices shown above are per 1M tokens at standard rates before group multipliers. Confirm live availability and exact pricing in the console or via `GET /v1/models`.",
+        "zh": "## 八款旗舰文本模型上线\n\nOmniMux 现已开放八款旗舰文本模型。\n\n- **Claude（`claude-standard`）：** `claude-opus-5-6`（`$4 / $20`）、`claude-sonnet-5-6`（`$2 / $10`）、`claude-haiku-5-5`（100K 输入以内 `$0.10 / $0.50`，超过 100K 为 `$0.50 / $2.50`）。均支持 1M 上下文、128K 最大输出、自适应思考（`low` 至 `max`，默认 `medium`），同时兼容 `POST /v1/chat/completions` 与 `POST /v1/messages`。\n- **GPT（`gpt-standard` / `gpt-codex-lite`）：** `gpt-6.2-sol`（272K 输入以内 `$2 / $10`，不接受 `reasoning_effort: \"none\"`）与 `gpt-6.1-terra`（272K 输入以内 `$1 / $5`，支持 `none` 至 `max`，默认 `medium`）。均支持 1,050K 上下文与 128K 最大输出，带推理的工具调用请使用 `POST /v1/responses`。\n- **MiniMax（`minimax-standard`）：** `minimax-m4`（`$0.80 / $3.10`，缓存读取 `$0.05`），1M 上下文、256K 最大输出（默认 128K），支持文本、图像与视频输入，自适应思考常开（`low` 至 `max`，默认 `max`）。\n- **Kimi（`kimi-official`）：** `kimi-k3.1-pro`（`$2 / $10`，缓存读取 `$0.20`），1,048,576 上下文，支持文本、图像与视频输入，推理强度支持 `low` / `high` / `max`（默认 `max`）。\n- **DeepSeek（`deepseek-pro-economy` / `default`）：** `deepseek-v4-pro`（标准 `$1.32 / $3.96`，`deepseek-pro-economy` 分组按 `0.92x` 计费），1M 上下文、384K 最大输出，支持文本对话与工具调用。\n\n以上价格为每百万 token 标准费率（未乘分组倍率），实时可用状态与报价以控制台或 `GET /v1/models` 为准。"
+      },
+      "schema_version": 1
+    },
     {
       "id": "2026-12-26-free-tool-daily-limits",
       "published_at": "2026-12-26",
@@ -2232,57 +2324,6 @@
       "body": {
         "en": "## Public page search settings and sitemap scope\n\nThe homepage (`/`), pricing (`/pricing`), and about page (`/about`) each provide their own canonical address, title, and corresponding readable content.\n\nApplication pages, including the character workspace (`/influencer`), use `noindex` and are excluded from the website sitemap. The sitemap contains only `/`, `/pricing`, `/about`, `/privacy`, and `/terms`.\n\nThese page settings do not establish that Google has indexed the pages, selected their canonical addresses, or changed brand-name corrections.",
         "zh": "## 公开页面搜索设置与网站地图范围\n\n首页（`/`）、价格页（`/pricing`）和关于页（`/about`）分别提供自己的正式地址、标题和对应的可读正文。\n\n角色工作台（`/influencer`）等应用页面设置 `noindex`，不进入网站地图。地图仅包含 `/`、`/pricing`、`/about`、`/privacy` 和 `/terms`。\n\n这些页面设置不代表谷歌已经收录页面、采用其正式地址，或改变品牌名称纠错。"
-      },
-      "schema_version": 1
-    },
-    {
-      "id": "2026-10-18-gemini-4-argon-structured-results",
-      "published_at": "2026-10-18",
-      "type": "capability",
-      "modality": [
-        "text"
-      ],
-      "title": {
-        "zh": "Gemini 原生结构化结果校验说明",
-        "en": "Gemini Native Structured Result Validation"
-      },
-      "summary": {
-        "zh": "说明结构化输出参数的转发与返回内容限制；调用方须校验代码围栏和实际字段类型。",
-        "en": "Clarify native structured-output forwarding and response limits: validate code fences and actual field types."
-      },
-      "models": [
-        "gemini-4-argon"
-      ],
-      "tags": [
-        "gemini",
-        "native",
-        "structured-output"
-      ],
-      "links": [
-        {
-          "label": {
-            "zh": "原生接口文档",
-            "en": "Native API Reference"
-          },
-          "href": {
-            "zh": "/zh/api-reference/text-series/gemini/native-generate",
-            "en": "/en/api-reference/text-series/gemini/native-generate"
-          }
-        },
-        {
-          "label": {
-            "zh": "流式接口文档",
-            "en": "Streaming API Reference"
-          },
-          "href": {
-            "zh": "/zh/api-reference/text-series/gemini/native-stream",
-            "en": "/en/api-reference/text-series/gemini/native-stream"
-          }
-        }
-      ],
-      "body": {
-        "zh": "补充 `gemini-4-argon` 原生接口的结构化结果处理说明。\n\n- `responseMimeType` 与 `responseSchema` 按原生请求转发；返回内容仍可能包含代码围栏，或出现与请求结构不一致的字段类型，例如数组字段返回为对象。\n- 调用方须校验实际内容和字段类型，再用于后续处理。\n- 流式结果应在完整拼接后校验；正常结束不代表内容一定符合请求结构。\n\n本次更新说明返回内容的处理边界，不改变模型售价或调用入口。",
-        "en": "Clarify structured-result handling for the native `gemini-4-argon` API.\n\n- `responseMimeType` and `responseSchema` are forwarded in the native request. Returned content may still contain code fences or field types that differ from the requested schema, such as an object where an array was requested.\n- Validate actual content and field types before further processing.\n- Validate streamed results after complete assembly; normal termination does not establish schema compliance.\n\nThis update documents response-handling boundaries without changing the model price or request endpoints."
       },
       "schema_version": 1
     }

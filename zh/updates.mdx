@@ -9,6 +9,32 @@ rss: true
 
 分页：**第 1 页** · [第 2 页](/zh/updates/page-2) · [第 3 页](/zh/updates/page-3)
 
+<a id="2026-12-28-flagship-text-models"></a>
+
+<Update label="2026 年 12 月 28 日" tags={["新模型", "文本"]} rss={{ title: "八款旗舰文本模型上线" }}>
+
+  ## 八款旗舰文本模型上线
+
+  OmniMux 现已开放八款旗舰文本模型。
+
+  - **Claude（`claude-standard`）：** `claude-opus-5-6`（`$4 / $20`）、`claude-sonnet-5-6`（`$2 / $10`）、`claude-haiku-5-5`（100K 输入以内 `$0.10 / $0.50`，超过 100K 为 `$0.50 / $2.50`）。均支持 1M 上下文、128K 最大输出、自适应思考（`low` 至 `max`，默认 `medium`），同时兼容 `POST /v1/chat/completions` 与 `POST /v1/messages`。
+  - **GPT（`gpt-standard` / `gpt-codex-lite`）：** `gpt-6.2-sol`（272K 输入以内 `$2 / $10`，不接受 `reasoning_effort: "none"`）与 `gpt-6.1-terra`（272K 输入以内 `$1 / $5`，支持 `none` 至 `max`，默认 `medium`）。均支持 1,050K 上下文与 128K 最大输出，带推理的工具调用请使用 `POST /v1/responses`。
+  - **MiniMax（`minimax-standard`）：** `minimax-m4`（`$0.80 / $3.10`，缓存读取 `$0.05`），1M 上下文、256K 最大输出（默认 128K），支持文本、图像与视频输入，自适应思考常开（`low` 至 `max`，默认 `max`）。
+  - **Kimi（`kimi-official`）：** `kimi-k3.1-pro`（`$2 / $10`，缓存读取 `$0.20`），1,048,576 上下文，支持文本、图像与视频输入，推理强度支持 `low` / `high` / `max`（默认 `max`）。
+  - **DeepSeek（`deepseek-pro-economy` / `default`）：** `deepseek-v4-pro`（标准 `$1.32 / $3.96`，`deepseek-pro-economy` 分组按 `0.92x` 计费），1M 上下文、384K 最大输出，支持文本对话与工具调用。
+
+  以上价格为每百万 token 标准费率（未乘分组倍率），实时可用状态与报价以控制台或 `GET /v1/models` 为准。
+
+  ### 链接
+
+  - [Claude 接口参考](/zh/api-reference/text-series/claude/complete)
+  - [GPT 接口参考](/zh/api-reference/text-series/gpt/complete)
+  - [MiniMax 接口参考](/zh/api-reference/text-series/minimax/complete)
+  - [Kimi 接口参考](/zh/api-reference/text-series/kimi/complete)
+  - [DeepSeek 接口参考](/zh/api-reference/text-series/deepseek/complete)
+
+</Update>
+
 <a id="2026-12-26-free-tool-daily-limits"></a>
 
 <Update label="2026 年 12 月 26 日" tags={["平台"]} rss={{ title: "收紧免费工具与创作者分析接口每日限额" }}>
@@ -1102,25 +1128,6 @@ rss: true
 
   - [官网](https://omnimux.ai/)
   - [产品使用指南](/zh)
-
-</Update>
-
-<a id="2026-10-18-gemini-4-argon-structured-results"></a>
-
-<Update label="2026 年 10 月 18 日" tags={["能力更新", "文本"]} rss={{ title: "Gemini 原生结构化结果校验说明" }}>
-
-  补充 `gemini-4-argon` 原生接口的结构化结果处理说明。
-
-  - `responseMimeType` 与 `responseSchema` 按原生请求转发；返回内容仍可能包含代码围栏，或出现与请求结构不一致的字段类型，例如数组字段返回为对象。
-  - 调用方须校验实际内容和字段类型，再用于后续处理。
-  - 流式结果应在完整拼接后校验；正常结束不代表内容一定符合请求结构。
-
-  本次更新说明返回内容的处理边界，不改变模型售价或调用入口。
-
-  ### 链接
-
-  - [原生接口文档](/zh/api-reference/text-series/gemini/native-generate)
-  - [流式接口文档](/zh/api-reference/text-series/gemini/native-stream)
 
 </Update>
 

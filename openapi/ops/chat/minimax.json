@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "MiniMax · Chat Completions",
-    "description": "OpenAI-compatible Chat Completions for MiniMax models on OmniMux. Supported model ids: `minimax-m2.5`, `minimax-m2.7`, `minimax-m3`.",
+    "description": "OpenAI-compatible Chat Completions for MiniMax models on OmniMux. Supported model ids: `minimax-m2.5`, `minimax-m2.7`, `minimax-m3`, `minimax-m4`.",
     "version": "1.0.0"
   },
   "servers": [
@@ -295,7 +295,8 @@
             "enum": [
               "minimax-m2.5",
               "minimax-m2.7",
-              "minimax-m3"
+              "minimax-m3",
+              "minimax-m4"
             ],
             "default": "minimax-m2.5",
             "example": "minimax-m2.5"

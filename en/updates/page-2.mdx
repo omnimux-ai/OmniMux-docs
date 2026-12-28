@@ -9,6 +9,25 @@ Stay up to date with OmniMux gateway model launches and platform changes. The fu
 
 Pages: [Page 1](/en/updates) · **Page 2** · [Page 3](/en/updates/page-3)
 
+<a id="2026-10-18-gemini-4-argon-structured-results"></a>
+
+<Update label="October 18, 2026" tags={["Improvements", "Text"]} rss={{ title: "Gemini Native Structured Result Validation" }}>
+
+  Clarify structured-result handling for the native `gemini-4-argon` API.
+
+  - `responseMimeType` and `responseSchema` are forwarded in the native request. Returned content may still contain code fences or field types that differ from the requested schema, such as an object where an array was requested.
+  - Validate actual content and field types before further processing.
+  - Validate streamed results after complete assembly; normal termination does not establish schema compliance.
+
+  This update documents response-handling boundaries without changing the model price or request endpoints.
+
+  ### Links
+
+  - [Native API Reference](/en/api-reference/text-series/gemini/native-generate)
+  - [Streaming API Reference](/en/api-reference/text-series/gemini/native-stream)
+
+</Update>
+
 <a id="2026-10-18-gemini-4-argon-native"></a>
 
 <Update label="October 18, 2026" tags={["New models", "Text"]} rss={{ title: "Gemini 4 Argon Native Content API" }}>
@@ -1198,27 +1217,6 @@ Pages: [Page 1](/en/updates) · **Page 2** · [Page 3](/en/updates/page-3)
   ### Links
 
   - [Kimi complete](/en/api-reference/text-series/kimi/complete)
-
-</Update>
-
-<a id="2026-07-16-suno"></a>
-
-<Update label="July 16, 2026" tags={["New models", "Audio"]} rss={{ title: "Suno — music generation" }}>
-
-  ## Suno
-
-  **Suno** music generation is now available on OmniMux.
-
-  ### New model
-
-  - **Model ID:** `suno`
-  - **Use:** AI music generation workflows via the gateway catalog
-
-  Confirm billing and request shape from live pricing / console before production traffic.
-
-  ### Links
-
-  - [Pricing](/en/api-reference/account/pricing)
 
 </Update>
 

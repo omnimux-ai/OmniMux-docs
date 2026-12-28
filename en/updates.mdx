@@ -9,6 +9,32 @@ Stay up to date with OmniMux gateway model launches and platform changes. The fu
 
 Pages: **Page 1** · [Page 2](/en/updates/page-2) · [Page 3](/en/updates/page-3)
 
+<a id="2026-12-28-flagship-text-models"></a>
+
+<Update label="December 28, 2026" tags={["New models", "Text"]} rss={{ title: "Eight flagship text models now available" }}>
+
+  ## New flagship text models
+
+  Eight flagship text models are now available on OmniMux.
+
+  - **Claude (`claude-standard`):** `claude-opus-5-6` (`$4 / $20`), `claude-sonnet-5-6` (`$2 / $10`), and `claude-haiku-5-5` (`$0.10 / $0.50` up to 100K input tokens, `$0.50 / $2.50` above 100K). All three offer a 1M context window, 128K max output, adaptive thinking (`low` to `max`, default `medium`), and support both `POST /v1/chat/completions` and `POST /v1/messages`.
+  - **GPT (`gpt-standard` / `gpt-codex-lite`):** `gpt-6.2-sol` (`$2 / $10` up to 272K input tokens; rejects `reasoning_effort: "none"`) and `gpt-6.1-terra` (`$1 / $5` up to 272K input tokens; supports `none` to `max`, default `medium`). Both offer a 1,050K context window and 128K max output. Use `POST /v1/responses` for function tool calling with reasoning.
+  - **MiniMax (`minimax-standard`):** `minimax-m4` (`$0.80 / $3.10`, cache read `$0.05`) with a 1M context window, 256K max output (128K default), text/image/video input, and always-on adaptive thinking (`low` to `max`, default `max`).
+  - **Kimi (`kimi-official`):** `kimi-k3.1-pro` (`$2 / $10`, cache read `$0.20`) with a 1,048,576 context window, text/image/video input, and reasoning effort `low` / `high` / `max` (default `max`).
+  - **DeepSeek (`deepseek-pro-economy` / `default`):** `deepseek-v4-pro` (`$1.32 / $3.96` standard, `0.92x` in `deepseek-pro-economy`) with a 1M context window, 384K max output, text input, and tool calling.
+
+  Prices shown above are per 1M tokens at standard rates before group multipliers. Confirm live availability and exact pricing in the console or via `GET /v1/models`.
+
+  ### Links
+
+  - [Claude API Reference](/en/api-reference/text-series/claude/complete)
+  - [GPT API Reference](/en/api-reference/text-series/gpt/complete)
+  - [MiniMax API Reference](/en/api-reference/text-series/minimax/complete)
+  - [Kimi API Reference](/en/api-reference/text-series/kimi/complete)
+  - [DeepSeek API Reference](/en/api-reference/text-series/deepseek/complete)
+
+</Update>
+
 <a id="2026-12-26-free-tool-daily-limits"></a>
 
 <Update label="December 26, 2026" tags={["Platform"]} rss={{ title: "Tightened Daily Limits Across Free Web and Creator Analysis Tools" }}>
@@ -1102,25 +1128,6 @@ Pages: **Page 1** · [Page 2](/en/updates/page-2) · [Page 3](/en/updates/page-3
 
   - [Website](https://omnimux.ai/)
   - [Product guide](/en)
-
-</Update>
-
-<a id="2026-10-18-gemini-4-argon-structured-results"></a>
-
-<Update label="October 18, 2026" tags={["Improvements", "Text"]} rss={{ title: "Gemini Native Structured Result Validation" }}>
-
-  Clarify structured-result handling for the native `gemini-4-argon` API.
-
-  - `responseMimeType` and `responseSchema` are forwarded in the native request. Returned content may still contain code fences or field types that differ from the requested schema, such as an object where an array was requested.
-  - Validate actual content and field types before further processing.
-  - Validate streamed results after complete assembly; normal termination does not establish schema compliance.
-
-  This update documents response-handling boundaries without changing the model price or request endpoints.
-
-  ### Links
-
-  - [Native API Reference](/en/api-reference/text-series/gemini/native-generate)
-  - [Streaming API Reference](/en/api-reference/text-series/gemini/native-stream)
 
 </Update>
 

@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Claude · Chat Completions",
-    "description": "OpenAI-compatible Chat Completions for Claude models on OmniMux. Supported model ids: `claude-fable-5`, `claude-haiku-4-5`, `claude-opus-4-6`, `claude-opus-4-7`, `claude-opus-4-8`, `claude-opus-5`, `claude-sonnet-4-6`, `claude-sonnet-5`.",
+    "description": "OpenAI-compatible Chat Completions for Claude models on OmniMux. Supported model ids: `claude-fable-5`, `claude-haiku-4-5`, `claude-haiku-5-5`, `claude-opus-4-6`, `claude-opus-4-7`, `claude-opus-4-8`, `claude-opus-5`, `claude-opus-5-6`, `claude-sonnet-4-6`, `claude-sonnet-5`, `claude-sonnet-5-6`.",
     "version": "1.0.0"
   },
   "servers": [
@@ -295,12 +295,15 @@
             "enum": [
               "claude-fable-5",
               "claude-haiku-4-5",
+              "claude-haiku-5-5",
               "claude-opus-4-6",
               "claude-opus-4-7",
               "claude-opus-4-8",
               "claude-opus-5",
+              "claude-opus-5-6",
               "claude-sonnet-4-6",
-              "claude-sonnet-5"
+              "claude-sonnet-5",
+              "claude-sonnet-5-6"
             ],
             "default": "claude-fable-5",
             "example": "claude-fable-5"

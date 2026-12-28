@@ -1,7 +1,7 @@
 ---
 title: "Claude · 完整参数"
 sidebarTitle: "Claude · 完整参数"
-description: "OmniMux Claude Chat Completions API 完整参数（POST /v1/chat/completions），支持 claude-opus-5、claude-sonnet-5、claude-sonnet-4-6、claude-haiku-4-5 与 SSE 流式响应。"
+description: "OmniMux Claude Chat Completions API 完整参数（POST /v1/chat/completions），支持 claude-opus-5-6、claude-sonnet-5-6、claude-haiku-5-5、claude-opus-5、claude-sonnet-5 与 SSE 流式响应。"
 openapi: "openapi/ops/chat/claude.json POST /v1/chat/completions"
 ---
 
@@ -14,6 +14,9 @@ openapi: "openapi/ops/chat/claude.json POST /v1/chat/completions"
 
 | model id | 适用场景 |
 | --- | --- |
+| `claude-opus-5-6` | 最新旗舰长周期编程、多步 Agent 与深度推理（1M 上下文，128K 输出） |
+| `claude-sonnet-5-6` | 最新高速编码、工具调用与生产 Agent 首选（1M 上下文，128K 输出） |
+| `claude-haiku-5-5` | 最新低延迟分类、抽取与子代理任务（1M 上下文，128K 输出） |
 | `claude-fable-5` | 复杂架构设计、长链路规划与深度推理 |
 | `claude-opus-5` | 旗舰编程、多步 Agent 与高难度分析 |
 | `claude-opus-4-8` | 高能力 Opus 档位 |
@@ -24,3 +27,8 @@ openapi: "openapi/ops/chat/claude.json POST /v1/chat/completions"
 | `claude-haiku-4-5` | 低延迟分类、摘要与轻量级批处理 |
 
 Base URL：`https://api.omnimux.ai`（使用 OpenAI SDK 时通常将 `base_url` 设为 `https://api.omnimux.ai/v1`）。
+
+## 协议与分组说明
+
+- `claude-opus-5-6`、`claude-sonnet-5-6`、`claude-haiku-5-5` 同时兼容 `POST /v1/chat/completions` 与 `POST /v1/messages`，支持自适应思考（`low`、`medium`、`high`、`xhigh`、`max`，默认 `medium`）。
+- 公开分组：`claude-standard`（`1.0x`）。
