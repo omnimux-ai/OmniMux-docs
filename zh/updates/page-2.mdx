@@ -9,6 +9,25 @@ rss: true
 
 分页：[第 1 页](/zh/updates) · **第 2 页** · [第 3 页](/zh/updates/page-3)
 
+<a id="2026-10-18-gemini-4-argon-structured-results"></a>
+
+<Update label="2026 年 10 月 18 日" tags={["能力更新", "文本"]} rss={{ title: "Gemini 原生结构化结果校验说明" }}>
+
+  补充 `gemini-4-argon` 原生接口的结构化结果处理说明。
+
+  - `responseMimeType` 与 `responseSchema` 按原生请求转发；返回内容仍可能包含代码围栏，或出现与请求结构不一致的字段类型，例如数组字段返回为对象。
+  - 调用方须校验实际内容和字段类型，再用于后续处理。
+  - 流式结果应在完整拼接后校验；正常结束不代表内容一定符合请求结构。
+
+  本次更新说明返回内容的处理边界，不改变模型售价或调用入口。
+
+  ### 链接
+
+  - [原生接口文档](/zh/api-reference/text-series/gemini/native-generate)
+  - [流式接口文档](/zh/api-reference/text-series/gemini/native-stream)
+
+</Update>
+
 <a id="2026-10-18-gemini-4-argon-native"></a>
 
 <Update label="2026 年 10 月 18 日" tags={["新模型", "文本"]} rss={{ title: "Gemini 4 Argon 原生内容接口" }}>
@@ -1198,27 +1217,6 @@ rss: true
   ### 链接
 
   - [Kimi 完整参数](/zh/api-reference/text-series/kimi/complete)
-
-</Update>
-
-<a id="2026-07-16-suno"></a>
-
-<Update label="2026 年 7 月 16 日" tags={["新模型", "音频"]} rss={{ title: "Suno — 音乐生成" }}>
-
-  ## Suno
-
-  **Suno** 音乐生成现已在 OmniMux 可调用。
-
-  ### 新模型
-
-  - **模型 ID：** `suno`
-  - **用途：** 通过网关目录进行 AI 音乐生成
-
-  上线生产前请在控制台定价中确认计费与请求形态。
-
-  ### 链接
-
-  - [定价](/zh/api-reference/account/pricing)
 
 </Update>
 
