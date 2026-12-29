@@ -28,6 +28,7 @@ Do **not** invent IA. Do **not** follow stale chat memory over that skill.
 4. 连接账户 = Connecting Accounts; 社交数据 ≠ 社媒发布; never L1 name “Social Ops”.  
 5. Right-rail examples: `<Panel>` + `<RequestExample>` + `<ResponseExample>`.  
 6. **Changelog**: true home `data/changelog/entries/*.json`; generate with `python3 scripts/gen-changelog-pages.py`; verify `python3 scripts/check-changelog.py`. Do not hand-edit generated `en|zh/updates*.mdx` or `data/changelog/index.json` / `pages/*.json`.
+7. **MDX syntax**: run `python3 scripts/check-mdx.py` before opening a PR to catch unescaped `<`/`<=` sequences and invalid JSX tags that break Mintlify sync.
 
 ## Terminology (minimal)
 
@@ -54,7 +55,7 @@ npx mint dev
 
 - Never commit private ops docs (`OPS.md`), local home paths, Apple signing identities/Team IDs, Keychain service names, internal channel IDs, reseller names in customer API docs, or commercial margin/cost notes.
 - Local commit gate: `git config core.hooksPath .githooks` enforces `.githooks/pre-commit` (`scripts/check-public-boundary.py --staged`).
-- Full check: `python3 scripts/check-public-boundary.py` and `python3 -m unittest discover -s scripts -p 'test_*.py'`.
+- Full check: `python3 scripts/check-public-boundary.py`, `python3 scripts/check-mdx.py`, and `python3 -m unittest discover -s scripts -p 'test_*.py'`.
 
 ## Ops notes
 
