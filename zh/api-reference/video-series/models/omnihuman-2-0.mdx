@@ -1,0 +1,141 @@
+---
+title: "OmniHuman 2.0 数字人口播视频 API"
+sidebarTitle: "OmniHuman 2.0 数字人视频"
+description: "通过 POST /v1/video/generations 调用 ByteDance OmniHuman 2.0 数字人视频生成 API（omnihuman-2-0），上传 1 张人像图和 1 段 4 至 300 秒 MP3/WAV 音频，支持可选提示词描述场景、手势与运镜。"
+api: "POST https://api.omnimux.ai/v1/video/generations"
+---
+
+- 创建：`POST /v1/video/generations`，`model` 固定为 `omnihuman-2-0`（兼容别名 `omnihuman-2.0`）
+- 异步任务：用返回的 `task_id` 查询 [查询视频任务](/zh/api-reference/tasks/video-task)
+- 上传 1 张清晰正脸人像图片和 1 段 4 至 300 秒的 MP3/WAV 音频（不超过 15 MiB），支持整段提交口播或讲解任务
+- 输出分辨率与画幅随输入人像自适应，成片时长跟随输入音频；产物 URL 请及时落盘（上游链接可能有时效）
+
+## 身份
+
+| 字段 | 值 |
+| --- | --- |
+| 系列 | 视频系列 |
+| 品牌 | ByteDance |
+| model | `omnihuman-2-0` |
+
+## 支持模式
+
+| 模式 (`operation`) | 说明 |
+| --- | --- |
+| `digital_human` | 数字人口播视频（1 张人像图 + 1 段 4 至 300 秒 MP3/WAV 音频，提示词可选） |
+
+## 接口
+
+| 方法 | 路径 |
+| --- | --- |
+| `POST` | `/v1/video/generations` |
+| `GET` | `/v1/video/generations/{task_id}` |
+
+Base URL：`https://api.omnimux.ai`
+
+## 鉴权
+
+| 名称 | 位置 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- | --- |
+| `Authorization` | header | string | 是 | `Bearer sk-...`（API Key） |
+
+## 请求体
+
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `model` | string | 是 | 固定为 `omnihuman-2-0`（兼容别名 `omnihuman-2.0`） |
+| `image_urls` | array | 是 | 仅接受 1 张人像图片的公开 HTTPS URL（也接受别名 `images`、`image_url`、`image`，不可混用；推荐 JPG/PNG/WebP） |
+| `audio_url` | string | 是 | 仅接受 1 段 MP3 或 WAV 音频的公开 HTTPS URL（4 至 300 秒，不超过 15 MiB；控制台亦使用别名 `audios`，不可与 `audio_url` 混用） |
+| `prompt` | string | 否 | 可选提示词，用于描述人物手势、动作、场景或镜头移动（支持中、英、日、韩、西班牙语与印尼语） |
+| `callback_url` | string | 否 | 可选 HTTPS 回调地址（不超过 2048 字符） |
+
+不支持 `duration`、`seconds`、`resolution`、`quality`、`aspect_ratio`、`size`、`audio_urls`、`mask_url`、`subject_check`、`auto_mask`、`pe_fast_mode`、`model_params`、`video_urls`、`image_with_roles`、`image_start`、`image_end`、`seed`、`generate_audio`、`audio`、`output_format`、`watermark` 等字段，传入会返回 HTTP `400`。
+
+## 计费说明
+
+- **按实际成片时长计费：** 向上取整至 `0.1` 秒，现行基准单价 `$0.11/秒`（无分辨率或模式档位）。
+- **提交预扣与完工退差：** 网关在提交前实测音频时长，按 `ceil(音频秒数) + 1` 秒预扣；任务完成后按实际成片时长自动结算并退还多余预扣，任务失败全额退款。
+- 实际费用受分组与会员倍率影响，请以 [OmniMux 定价目录](https://omnimux.ai/pricing) 与实际账单为准。
+
+## 响应
+
+### 200（创建）
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `task_id` | string | 任务 id，用于轮询 |
+| `status` | string | 如 `pending` / `processing` / `completed` |
+
+轮询字段见 [查询视频任务](/zh/api-reference/tasks/video-task)。错误见右栏与 [错误码](/zh/faqs/connection-usage)。
+
+<Panel>
+
+<RequestExample>
+
+```bash cURL
+curl --request POST \
+  --url https://api.omnimux.ai/v1/video/generations \
+  --header 'Authorization: Bearer <token>' \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "model": "omnihuman-2-0",
+  "image_urls": ["https://example.com/portrait.jpg"],
+  "audio_url": "https://example.com/speech.mp3",
+  "prompt": "The presenter speaks naturally to the camera with subtle hand gestures while the camera slowly pushes in."
+}'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "task_id": "task_01HXYZABCDEF",
+  "status": "queued"
+}
+```
+
+```json 400
+{
+  "error": { "message": "Invalid request", "type": "invalid_request_error", "code": "bad_request" }
+}
+```
+
+```json 401
+{
+  "error": { "message": "Invalid token", "type": "authentication_error", "code": "unauthorized" }
+}
+```
+
+```json 402
+{
+  "error": {
+    "message": "Insufficient quota. Please top up your account.",
+    "type": "insufficient_quota",
+    "code": "insufficient_quota"
+  }
+}
+```
+
+```json 403
+{
+  "error": { "message": "Model not allowed", "type": "permission_error", "code": "forbidden" }
+}
+```
+
+```json 429
+{
+  "error": { "message": "Rate limit exceeded", "type": "rate_limit_error", "code": "rate_limit_exceeded" }
+}
+```
+
+```json 500
+{
+  "error": { "message": "Internal server error", "type": "server_error", "code": "internal_error" }
+}
+```
+
+</ResponseExample>
+
+</Panel>

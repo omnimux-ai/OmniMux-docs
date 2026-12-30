@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "2026-12-30-omnihuman-2-0",
+  "published_at": "2026-12-30",
+  "rank": 2,
+  "type": "model_launch",
+  "modality": [
+    "video"
+  ],
+  "title": {
+    "en": "ByteDance OmniHuman 2.0 (omnihuman-2-0) Digital Human Video Model Available",
+    "zh": "ByteDance OmniHuman 2.0（omnihuman-2-0）数字人口播视频模型上线"
+  },
+  "summary": {
+    "en": "ByteDance OmniHuman 2.0 (omnihuman-2-0) is now live on POST /v1/video/generations. Upload 1 portrait image and 1 MP3/WAV audio clip (4-300s, up to 15 MiB) with an optional prompt for gestures, scene, or camera motion, billed at $0.11/s rounded up to 0.1s.",
+    "zh": "ByteDance OmniHuman 2.0（omnihuman-2-0）现已上线 POST /v1/video/generations。上传 1 张人像图和 1 段 4 至 300 秒 MP3/WAV 音频（不超过 15 MiB），支持可选提示词描述手势、场景或镜头移动，按成片时长 $0.11/秒（0.1 秒进位）计费并自动退差。"
+  },
+  "models": [
+    "omnihuman-2-0"
+  ],
+  "tags": [
+    "video",
+    "digital-human",
+    "omnihuman-2-0"
+  ],
+  "links": [
+    {
+      "label": {
+        "en": "OmniHuman 2.0 Digital Human Reference",
+        "zh": "OmniHuman 2.0 数字人视频文档"
+      },
+      "href": {
+        "en": "/en/api-reference/video-series/models/omnihuman-2-0",
+        "zh": "/zh/api-reference/video-series/models/omnihuman-2-0"
+      }
+    }
+  ],
+  "body": {
+    "en": "## OmniHuman 2.0\n\n**ByteDance OmniHuman 2.0 (`omnihuman-2-0`)** is now available on OmniMux via `POST /v1/video/generations`.\n\n### New model\n\n- **Model ID:** `omnihuman-2-0` (alias `omnihuman-2.0` accepted)\n- **Mode:** `digital_human` (1 portrait image + 1 MP3/WAV audio clip of 4-300s, up to 15 MiB; optional `prompt` for gestures, scene, or camera movement)\n- **Billing:** `$0.11/s` based on actual generated video duration (rounded up to the nearest `0.1s`). Requests pre-authorize `ceil(audio duration) + 1` second and automatically refund any difference on completion; failed tasks are fully refunded.",
+    "zh": "## OmniHuman 2.0\n\n**ByteDance OmniHuman 2.0（`omnihuman-2-0`）** 现已正式上线 OmniMux `POST /v1/video/generations`。\n\n### 新模型特性\n\n- **模型标识：** `omnihuman-2-0`（兼容别名 `omnihuman-2.0`）\n- **支持模式：** `digital_human`（1 张人像图 + 1 段 4 至 300 秒 MP3/WAV 音频，不超过 15 MiB；可选 `prompt` 描述手势、场景或镜头移动）\n- **计费方式：** 按实际成片时长 `$0.11/秒`（向上取整至 `0.1` 秒）计费；提交时按 `ceil(音频秒数) + 1` 秒预扣，完工后自动退还差额，任务失败全额退款。"
+  }
+}

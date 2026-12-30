@@ -9,6 +9,26 @@ rss: true
 
 分页：**第 1 页** · [第 2 页](/zh/updates/page-2) · [第 3 页](/zh/updates/page-3)
 
+<a id="2026-12-30-omnihuman-2-0"></a>
+
+<Update label="2026 年 12 月 30 日" tags={["新模型", "视频"]} rss={{ title: "ByteDance OmniHuman 2.0（omnihuman-2-0）数字人口播视频模型上线" }}>
+
+  ## OmniHuman 2.0
+
+  **ByteDance OmniHuman 2.0（`omnihuman-2-0`）** 现已正式上线 OmniMux `POST /v1/video/generations`。
+
+  ### 新模型特性
+
+  - **模型标识：** `omnihuman-2-0`（兼容别名 `omnihuman-2.0`）
+  - **支持模式：** `digital_human`（1 张人像图 + 1 段 4 至 300 秒 MP3/WAV 音频，不超过 15 MiB；可选 `prompt` 描述手势、场景或镜头移动）
+  - **计费方式：** 按实际成片时长 `$0.11/秒`（向上取整至 `0.1` 秒）计费；提交时按 `ceil(音频秒数) + 1` 秒预扣，完工后自动退还差额，任务失败全额退款。
+
+  ### 链接
+
+  - [OmniHuman 2.0 数字人视频文档](/zh/api-reference/video-series/models/omnihuman-2-0)
+
+</Update>
+
 <a id="2026-12-30-magi-2-5"></a>
 
 <Update label="2026 年 12 月 30 日" tags={["新模型", "视频"]} rss={{ title: "Sand AI MAGI-2.5（magi-2-5）多模态视频模型上线" }}>
@@ -1113,22 +1133,6 @@ rss: true
 
   - [文件上传契约](/zh/api-reference/file-series/upload-stream)
   - [创作成品](/zh/api-reference/account/influencer/get-artifacts)
-
-</Update>
-
-<a id="2026-10-18-reference-video-audio-tail"></a>
-
-<Update label="2026 年 10 月 18 日" tags={["平台", "视频"]} rss={{ title: "参考视频兼容有限音视频尾差" }}>
-
-  已于 2026 年 10 月 18 日生效。
-
-  - 修正后的规则从画面时长计算 `s = round(video_duration)`，画面到整数秒的容差仍为 `T = 1 / frame_rate + 0.001` 秒。容器到整数秒的原有条件保留；新增分支仅允许受支持音轨且 `duration >= video_duration`、`duration - video_duration <= T` 的情况。
-  - 24 帧/秒、AAC 音轨、容器 7.072 秒、画面 7.041667 秒的参考视频可以跟随 7 秒生成请求，同时保留原始媒体信息。两种原始时长仍必须均在 4–30 秒内；真实画面 7.2 秒、超出尾差范围，以及无音轨却需要新增分支的情况仍会拒绝。
-  - 仍由浏览器在上传前检查，不支持的文件通过既有顶部消息提示，不添加、不上传。服务器只检查声明一致性，不重新检测媒体；不改写文件或原始信息，有限尾差不表示已证明是编码补齐。
-
-  ### 链接
-
-  - [参考视频上传规则](/zh/api-reference/file-series/upload-stream)
 
 </Update>
 

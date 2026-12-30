@@ -9,6 +9,26 @@ Stay up to date with OmniMux gateway model launches and platform changes. The fu
 
 Pages: **Page 1** · [Page 2](/en/updates/page-2) · [Page 3](/en/updates/page-3)
 
+<a id="2026-12-30-omnihuman-2-0"></a>
+
+<Update label="December 30, 2026" tags={["New models", "Video"]} rss={{ title: "ByteDance OmniHuman 2.0 (omnihuman-2-0) Digital Human Video Model Available" }}>
+
+  ## OmniHuman 2.0
+
+  **ByteDance OmniHuman 2.0 (`omnihuman-2-0`)** is now available on OmniMux via `POST /v1/video/generations`.
+
+  ### New model
+
+  - **Model ID:** `omnihuman-2-0` (alias `omnihuman-2.0` accepted)
+  - **Mode:** `digital_human` (1 portrait image + 1 MP3/WAV audio clip of 4-300s, up to 15 MiB; optional `prompt` for gestures, scene, or camera movement)
+  - **Billing:** `$0.11/s` based on actual generated video duration (rounded up to the nearest `0.1s`). Requests pre-authorize `ceil(audio duration) + 1` second and automatically refund any difference on completion; failed tasks are fully refunded.
+
+  ### Links
+
+  - [OmniHuman 2.0 Digital Human Reference](/en/api-reference/video-series/models/omnihuman-2-0)
+
+</Update>
+
 <a id="2026-12-30-magi-2-5"></a>
 
 <Update label="December 30, 2026" tags={["New models", "Video"]} rss={{ title: "Sand AI MAGI-2.5 (magi-2-5) Multimodal Video Model Available" }}>
@@ -1113,22 +1133,6 @@ Pages: **Page 1** · [Page 2](/en/updates/page-2) · [Page 3](/en/updates/page-3
 
   - [File upload contract](/en/api-reference/file-series/upload-stream)
   - [Creation artifacts](/en/api-reference/account/influencer/get-artifacts)
-
-</Update>
-
-<a id="2026-10-18-reference-video-audio-tail"></a>
-
-<Update label="October 18, 2026" tags={["Platform", "Video"]} rss={{ title: "Reference-video audio-tail compatibility" }}>
-
-  Released on October 18, 2026.
-
-  - The corrected duration rule derives `s = round(video_duration)` and keeps the video-to-integer tolerance at `T = 1 / frame_rate + 0.001` seconds. The existing container-to-integer condition remains valid; an additional branch permits only a supported audio track with `duration >= video_duration` and `duration - video_duration <= T`.
-  - A 24 fps AAC reference with container duration 7.072 seconds and video duration 7.041667 seconds can follow a 7-second generation request while retaining the raw metadata. Both raw durations must still be within 4–30 seconds; genuine 7.2-second video, excessive tail differences, and the additional branch without audio remain rejected.
-  - The browser still checks before upload. Unsupported files use the existing top-of-page message and are not added or uploaded. The server checks declaration consistency without probing the media. No files or raw metadata are rewritten, and the bounded tail difference is not proof of encoding padding.
-
-  ### Links
-
-  - [Reference-video upload rules](/en/api-reference/file-series/upload-stream)
 
 </Update>
 

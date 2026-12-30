@@ -288,6 +288,13 @@
                     "icon": "video"
                   },
                   {
+                    "group": "OmniHuman",
+                    "pages": [
+                      "en/api-reference/video-series/models/omnihuman-2-0"
+                    ],
+                    "icon": "video"
+                  },
+                  {
                     "group": "Wan",
                     "pages": [
                       "en/api-reference/video-series/models/wan-3.0",
@@ -857,6 +864,13 @@
                     "pages": [
                       "zh/api-reference/video-series/models/magi-2",
                       "zh/api-reference/video-series/models/magi-2-5"
+                    ],
+                    "icon": "video"
+                  },
+                  {
+                    "group": "OmniHuman",
+                    "pages": [
+                      "zh/api-reference/video-series/models/omnihuman-2-0"
                     ],
                     "icon": "video"
                   },
