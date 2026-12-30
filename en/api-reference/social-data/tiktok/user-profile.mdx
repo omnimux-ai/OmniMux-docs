@@ -45,12 +45,20 @@ Base URL: `https://api.omnimux.ai`
 
 ### 200
 
+The gateway passes the upstream TikTok profile JSON straight through at the top level of the HTTP response body (no OpenAI `choices[].message.content` wrapper). Fields shown below cover the core public profile fields; additional upstream fields may also be present.
+
 | Field | Type | Description |
 | --- | --- | --- |
-| `id` | string | Completion id |
-| `object` | string | `chat.completion` |
-| `model` | string | `tiktok-user` |
-| `choices[].message.content` | string | Upstream platform JSON string (shape varies by capability) |
+| `code` | number | Upstream status code (`200` on success) |
+| `data.statusCode` | number | TikTok profile status (`0` on success) |
+| `data.userInfo.user.uniqueId` | string | Public `@handle` |
+| `data.userInfo.user.nickname` | string | Display name |
+| `data.userInfo.user.signature` | string | Profile bio |
+| `data.userInfo.user.verified` | boolean | Verified badge flag |
+| `data.userInfo.user.avatarLarger` | string | Highest-resolution avatar image URL |
+| `data.userInfo.stats.followerCount` | number | Public follower count |
+| `data.userInfo.stats.followingCount` | number | Public following count |
+| `data.userInfo.stats.videoCount` | number | Public video count |
 
 Errors: right rail and [Error codes](/en/faqs/connection-usage).
 
@@ -76,19 +84,24 @@ Errors: right rail and [Error codes](/en/faqs/connection-usage).
 
 ```json 200
 {
-  "id": "chatcmpl-social-data-example",
-  "object": "chat.completion",
-  "model": "tiktok-user",
-  "choices": [
-    {
-      "index": 0,
-      "message": {
-        "role": "assistant",
-        "content": "{ /* upstream platform JSON; shape varies by capability */ }"
+  "code": 200,
+  "data": {
+    "statusCode": 0,
+    "userInfo": {
+      "user": {
+        "uniqueId": "tiktok",
+        "nickname": "TikTok",
+        "signature": "One TikTok can make a big impact",
+        "verified": true,
+        "avatarLarger": "https://.../1080x1080.jpeg"
       },
-      "finish_reason": "stop"
+      "stats": {
+        "followerCount": 80000000,
+        "followingCount": 120,
+        "videoCount": 1100
+      }
     }
-  ]
+  }
 }
 ```
 

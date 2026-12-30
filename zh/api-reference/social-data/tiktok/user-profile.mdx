@@ -45,12 +45,20 @@ Base URL：`https://api.omnimux.ai`
 
 ### 200
 
+网关将上游 TikTok 用户资料 JSON 原样透传至 HTTP 响应体顶层（不做 OpenAI `choices[].message.content` 包装）。下表列出核心公开资料字段，实际响应可能包含更多上游字段。
+
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| `id` | string | 完成 id |
-| `object` | string | `chat.completion` |
-| `model` | string | `tiktok-user` |
-| `choices[].message.content` | string | 上游平台 JSON 字符串（结构因接口而异） |
+| `code` | number | 上游状态码（成功为 `200`） |
+| `data.statusCode` | number | TikTok 资料状态码（成功为 `0`） |
+| `data.userInfo.user.uniqueId` | string | 公开 `@handle` |
+| `data.userInfo.user.nickname` | string | 显示昵称 |
+| `data.userInfo.user.signature` | string | 账号简介 |
+| `data.userInfo.user.verified` | boolean | 认证标记 |
+| `data.userInfo.user.avatarLarger` | string | 最高分辨率头像地址 |
+| `data.userInfo.stats.followerCount` | number | 公开粉丝数 |
+| `data.userInfo.stats.followingCount` | number | 公开关注数 |
+| `data.userInfo.stats.videoCount` | number | 公开视频数 |
 
 错误形态见右栏示例与 [错误码](/zh/faqs/connection-usage)。
 
@@ -78,19 +86,24 @@ curl --request POST \
 
 ```json 200
 {
-  "id": "chatcmpl-social-data-example",
-  "object": "chat.completion",
-  "model": "tiktok-user",
-  "choices": [
-    {
-      "index": 0,
-      "message": {
-        "role": "assistant",
-        "content": "{ /* 上游平台 JSON，结构因接口而异 */ }"
+  "code": 200,
+  "data": {
+    "statusCode": 0,
+    "userInfo": {
+      "user": {
+        "uniqueId": "tiktok",
+        "nickname": "TikTok",
+        "signature": "One TikTok can make a big impact",
+        "verified": true,
+        "avatarLarger": "https://.../1080x1080.jpeg"
       },
-      "finish_reason": "stop"
+      "stats": {
+        "followerCount": 80000000,
+        "followingCount": 120,
+        "videoCount": 1100
+      }
     }
-  ]
+  }
 }
 ```
 
