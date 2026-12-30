@@ -2,9 +2,50 @@
   "schema_version": 1,
   "page": 1,
   "page_size": 50,
-  "total": 113,
+  "total": 114,
   "total_pages": 3,
   "items": [
+    {
+      "id": "2026-12-30-magi-2-5",
+      "published_at": "2026-12-30",
+      "type": "model_launch",
+      "modality": [
+        "video"
+      ],
+      "title": {
+        "en": "Sand AI MAGI-2.5 (magi-2-5) Multimodal Video Model Available",
+        "zh": "Sand AI MAGI-2.5（magi-2-5）多模态视频模型上线"
+      },
+      "summary": {
+        "en": "Sand AI MAGI-2.5 (magi-2-5) is now live on POST /v1/video/generations with native 1080p audio-video synthesis, 4-30s durations, auto aspect ratio, expanded multimodal references (50 images, 10 videos, 10 audio clips), and separate video-reference settlement.",
+        "zh": "Sand AI MAGI-2.5（magi-2-5）现已上线 POST /v1/video/generations，支持原生 1080p 同步音画输出、4 至 30 秒时长、auto 比例、扩展多模态参考（50 图 / 10 视频 / 10 音频）及含视频参考独立结算档位。"
+      },
+      "models": [
+        "magi-2-5"
+      ],
+      "tags": [
+        "video",
+        "sand-ai",
+        "magi-2-5"
+      ],
+      "links": [
+        {
+          "label": {
+            "en": "MAGI-2.5 Video Generation Reference",
+            "zh": "MAGI-2.5 视频生成文档"
+          },
+          "href": {
+            "en": "/en/api-reference/video-series/models/magi-2-5",
+            "zh": "/zh/api-reference/video-series/models/magi-2-5"
+          }
+        }
+      ],
+      "body": {
+        "en": "## MAGI-2.5\n\n**Sand AI MAGI-2.5 (`magi-2-5`)** is now available on OmniMux via `POST /v1/video/generations`.\n\n### New model\n\n- **Model ID:** `magi-2-5`\n- **API:** `POST /v1/video/generations` and `GET /v1/video/generations/{task_id}`\n- **Highlights:** Native 1080p audio-video synthesis, integer 4-30s durations (`-1` not supported), `auto` plus 6 explicit aspect ratios (`16:9`, `9:16`, `1:1`, `4:3`, `3:4`, `21:9`), `prompt` required up to 20,000 characters / 60,000 bytes, and up to 50 images, 10 videos, and 10 audio references. Requests without reference videos bill `$0.12/s` base; requests with reference videos pre-authorize up to the 30s input cap and settle against actual usage on completion.",
+        "zh": "## MAGI-2.5\n\n**Sand AI MAGI-2.5（`magi-2-5`）** 现已正式上线 OmniMux `POST /v1/video/generations`。\n\n### 新模型特性\n\n- **模型标识：** `magi-2-5`\n- **接口路径：** `POST /v1/video/generations` 与 `GET /v1/video/generations/{task_id}`\n- **核心能力：** 原生 1080p 同步音画输出（含音频不另加价），支持 4 至 30 秒整数时长（不支持 `-1`）、`auto` 加 6 种显式比例（`16:9`、`9:16`、`1:1`、`4:3`、`3:4`、`21:9`），提示词必填且上限 20000 字符 / 60000 字节，多模态参考上限提升至 50 张图片、10 段视频、10 段音频。无视频参考基准 `$0.12/秒`；含视频参考按 30 秒输入上限预扣并在终态按实际用量结算退差。"
+      },
+      "schema_version": 1
+    },
     {
       "id": "2026-12-28-flagship-text-models",
       "published_at": "2026-12-28",
@@ -2277,53 +2318,6 @@
       "body": {
         "en": "Released on October 18, 2026.\n\n- The corrected duration rule derives `s = round(video_duration)` and keeps the video-to-integer tolerance at `T = 1 / frame_rate + 0.001` seconds. The existing container-to-integer condition remains valid; an additional branch permits only a supported audio track with `duration >= video_duration` and `duration - video_duration <= T`.\n- A 24 fps AAC reference with container duration 7.072 seconds and video duration 7.041667 seconds can follow a 7-second generation request while retaining the raw metadata. Both raw durations must still be within 4–30 seconds; genuine 7.2-second video, excessive tail differences, and the additional branch without audio remain rejected.\n- The browser still checks before upload. Unsupported files use the existing top-of-page message and are not added or uploaded. The server checks declaration consistency without probing the media. No files or raw metadata are rewritten, and the bounded tail difference is not proof of encoding padding.",
         "zh": "已于 2026 年 10 月 18 日生效。\n\n- 修正后的规则从画面时长计算 `s = round(video_duration)`，画面到整数秒的容差仍为 `T = 1 / frame_rate + 0.001` 秒。容器到整数秒的原有条件保留；新增分支仅允许受支持音轨且 `duration >= video_duration`、`duration - video_duration <= T` 的情况。\n- 24 帧/秒、AAC 音轨、容器 7.072 秒、画面 7.041667 秒的参考视频可以跟随 7 秒生成请求，同时保留原始媒体信息。两种原始时长仍必须均在 4–30 秒内；真实画面 7.2 秒、超出尾差范围，以及无音轨却需要新增分支的情况仍会拒绝。\n- 仍由浏览器在上传前检查，不支持的文件通过既有顶部消息提示，不添加、不上传。服务器只检查声明一致性，不重新检测媒体；不改写文件或原始信息，有限尾差不表示已证明是编码补齐。"
-      },
-      "schema_version": 1
-    },
-    {
-      "id": "2026-10-18-public-page-search-settings",
-      "published_at": "2026-10-18",
-      "type": "platform",
-      "modality": [
-        "platform"
-      ],
-      "title": {
-        "en": "Public page search settings and sitemap scope",
-        "zh": "公开页面搜索设置与网站地图范围"
-      },
-      "summary": {
-        "en": "The website separates public page addresses and content, excludes application pages from indexing, and limits its sitemap to five public pages.",
-        "zh": "官网分别提供公开页面地址与正文，应用页面排除收录，网站地图仅保留五个公开页面。"
-      },
-      "models": [],
-      "tags": [
-        "website-search"
-      ],
-      "links": [
-        {
-          "label": {
-            "en": "Website",
-            "zh": "官网"
-          },
-          "href": {
-            "en": "https://omnimux.ai/",
-            "zh": "https://omnimux.ai/"
-          }
-        },
-        {
-          "label": {
-            "en": "Product guide",
-            "zh": "产品使用指南"
-          },
-          "href": {
-            "en": "/en",
-            "zh": "/zh"
-          }
-        }
-      ],
-      "body": {
-        "en": "## Public page search settings and sitemap scope\n\nThe homepage (`/`), pricing (`/pricing`), and about page (`/about`) each provide their own canonical address, title, and corresponding readable content.\n\nApplication pages, including the character workspace (`/influencer`), use `noindex` and are excluded from the website sitemap. The sitemap contains only `/`, `/pricing`, `/about`, `/privacy`, and `/terms`.\n\nThese page settings do not establish that Google has indexed the pages, selected their canonical addresses, or changed brand-name corrections.",
-        "zh": "## 公开页面搜索设置与网站地图范围\n\n首页（`/`）、价格页（`/pricing`）和关于页（`/about`）分别提供自己的正式地址、标题和对应的可读正文。\n\n角色工作台（`/influencer`）等应用页面设置 `noindex`，不进入网站地图。地图仅包含 `/`、`/pricing`、`/about`、`/privacy` 和 `/terms`。\n\n这些页面设置不代表谷歌已经收录页面、采用其正式地址，或改变品牌名称纠错。"
       },
       "schema_version": 1
     }

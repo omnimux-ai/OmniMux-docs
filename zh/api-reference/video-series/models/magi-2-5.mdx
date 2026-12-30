@@ -1,0 +1,152 @@
+---
+title: "MAGI-2.5 视频生成 API（1080p 多模态参考）"
+sidebarTitle: "MAGI-2.5 视频生成"
+description: "通过 POST /v1/video/generations 调用 Sand AI MAGI-2.5 视频生成 API（magi-2-5），支持原生 1080p 同步音画、4-30 秒时长、auto 比例与最多 50 张图片、10 段视频和 10 段音频参考。"
+api: "POST https://api.omnimux.ai/v1/video/generations"
+---
+
+- 创建：`POST /v1/video/generations`，`model` 固定为 `magi-2-5`
+- 异步任务：用返回的 `task_id` 查询 [查询视频任务](/zh/api-reference/tasks/video-task)
+- 原生 1080p 同步音画输出，支持 4 至 30 秒整数时长、`auto` 画面比例及扩展多模态参考（最多 50 张图片、10 段视频、10 段音频）
+- 产物 URL 请及时落盘（上游链接可能有时效）
+
+## 身份
+
+| 字段 | 值 |
+| --- | --- |
+| 系列 | 视频系列 |
+| 品牌 | Sand AI |
+| model | `magi-2-5` |
+
+## 支持模式
+
+| 模式 (`operation`) | 说明 |
+| --- | --- |
+| `text_to_video` | 文生视频（`prompt` 必填） |
+| `first_frame` | 首帧图生视频（1 张参考图，`prompt` 必填） |
+| `first_last_frame` | 首尾帧视频生成（2 张参考图，`prompt` 必填） |
+| `video_multi_ref` | 多模态参考生视频（参考图最多 50 张、参考视频最多 10 段、参考音频最多 10 段，`prompt` 必填） |
+
+当前一期暂不开放独立的 `video_edit` 与 `video_extend` 操作。
+
+## 接口
+
+| 方法 | 路径 |
+| --- | --- |
+| `POST` | `/v1/video/generations` |
+| `GET` | `/v1/video/generations/{task_id}` |
+
+Base URL：`https://api.omnimux.ai`
+
+## 鉴权
+
+| 名称 | 位置 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- | --- |
+| `Authorization` | header | string | 是 | `Bearer sk-...`（API Key） |
+
+## 请求体
+
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `model` | string | 是 | 固定为 `magi-2-5` |
+| `prompt` | string | 是 | 全部模式必填，最长 20000 Unicode 字符且不超过 60000 字节 |
+| `duration` | integer | 否 | 视频时长（秒），支持 4 至 30 整数（不支持 `-1` 自动时长） |
+| `resolution` | string | 否 | 分辨率，仅支持 `1080p`（默认 `1080p`） |
+| `aspect_ratio` | string | 否 | 画面比例，支持 `auto`、`16:9`、`9:16`、`1:1`、`4:3`、`3:4`、`21:9`（默认 `auto`） |
+| `generate_audio` | boolean | 否 | 是否生成同步音频（含音频不另加价） |
+| `image_urls` | array | 否 | 参考图片 HTTPS URL 列表（首帧 1 张，首尾帧 2 张，多模态参考最多 50 张） |
+| `video_urls` | array | 否 | 参考视频 HTTPS URL 列表（多模态参考最多 10 段） |
+| `audio_urls` | array | 否 | 参考音频 HTTPS URL 列表（多模态参考最多 10 段） |
+
+不支持 `seed`、`output_format`、`watermark`、`return_last_frame`、`omni_reference_task_type`、`generation_type`、`tools`、`draft`、`draft_task_id`、`file_url`、`link_url` 等字段，传入会返回 HTTP `400`。
+
+## 计费说明
+
+- **无视频参考：** 按输出时长计费，1080p 单档现行基准单价 `$0.12/秒`（含原生同步音轨不另加价）。
+- **含视频参考：** 除输出时长外额外计入输入参考视频时长，提交时按输入 30 秒上限预扣（1.0x 基准倍率下为 `$2.25 + 秒数 * $0.12`），任务完成后按实际用量结算并退还差额。
+- 实际费用受分组与会员倍率影响，请以 [OmniMux 定价目录](https://omnimux.ai/pricing) 与提交前报价为准。
+
+## 响应
+
+### 200（创建）
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `task_id` | string | 任务 id，用于轮询 |
+| `status` | string | 如 `pending` / `processing` / `completed` |
+
+轮询字段见 [查询视频任务](/zh/api-reference/tasks/video-task)。错误见右栏与 [错误码](/zh/faqs/connection-usage)。
+
+<Panel>
+
+<RequestExample>
+
+```bash cURL
+curl --request POST \
+  --url https://api.omnimux.ai/v1/video/generations \
+  --header 'Authorization: Bearer <token>' \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "model": "magi-2-5",
+  "prompt": "A sunlit mountain lake with gentle ripples at dawn, cinematic camera pan",
+  "duration": 4,
+  "resolution": "1080p",
+  "aspect_ratio": "16:9",
+  "generate_audio": true
+}'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "task_id": "task_01HXYZABCDEF",
+  "status": "queued"
+}
+```
+
+```json 400
+{
+  "error": { "message": "Invalid request", "type": "invalid_request_error", "code": "bad_request" }
+}
+```
+
+```json 401
+{
+  "error": { "message": "Invalid token", "type": "authentication_error", "code": "unauthorized" }
+}
+```
+
+```json 402
+{
+  "error": {
+    "message": "Insufficient quota. Please top up your account.",
+    "type": "insufficient_quota",
+    "code": "insufficient_quota"
+  }
+}
+```
+
+```json 403
+{
+  "error": { "message": "Model not allowed", "type": "permission_error", "code": "forbidden" }
+}
+```
+
+```json 429
+{
+  "error": { "message": "Rate limit exceeded", "type": "rate_limit_error", "code": "rate_limit_exceeded" }
+}
+```
+
+```json 500
+{
+  "error": { "message": "Internal server error", "type": "server_error", "code": "internal_error" }
+}
+```
+
+</ResponseExample>
+
+</Panel>

@@ -9,6 +9,26 @@ rss: true
 
 分页：**第 1 页** · [第 2 页](/zh/updates/page-2) · [第 3 页](/zh/updates/page-3)
 
+<a id="2026-12-30-magi-2-5"></a>
+
+<Update label="2026 年 12 月 30 日" tags={["新模型", "视频"]} rss={{ title: "Sand AI MAGI-2.5（magi-2-5）多模态视频模型上线" }}>
+
+  ## MAGI-2.5
+
+  **Sand AI MAGI-2.5（`magi-2-5`）** 现已正式上线 OmniMux `POST /v1/video/generations`。
+
+  ### 新模型特性
+
+  - **模型标识：** `magi-2-5`
+  - **接口路径：** `POST /v1/video/generations` 与 `GET /v1/video/generations/{task_id}`
+  - **核心能力：** 原生 1080p 同步音画输出（含音频不另加价），支持 4 至 30 秒整数时长（不支持 `-1`）、`auto` 加 6 种显式比例（`16:9`、`9:16`、`1:1`、`4:3`、`3:4`、`21:9`），提示词必填且上限 20000 字符 / 60000 字节，多模态参考上限提升至 50 张图片、10 段视频、10 段音频。无视频参考基准 `$0.12/秒`；含视频参考按 30 秒输入上限预扣并在终态按实际用量结算退差。
+
+  ### 链接
+
+  - [MAGI-2.5 视频生成文档](/zh/api-reference/video-series/models/magi-2-5)
+
+</Update>
+
 <a id="2026-12-28-flagship-text-models"></a>
 
 <Update label="2026 年 12 月 28 日" tags={["新模型", "文本"]} rss={{ title: "八款旗舰文本模型上线" }}>
@@ -1109,25 +1129,6 @@ rss: true
   ### 链接
 
   - [参考视频上传规则](/zh/api-reference/file-series/upload-stream)
-
-</Update>
-
-<a id="2026-10-18-public-page-search-settings"></a>
-
-<Update label="2026 年 10 月 18 日" tags={["平台"]} rss={{ title: "公开页面搜索设置与网站地图范围" }}>
-
-  ## 公开页面搜索设置与网站地图范围
-
-  首页（`/`）、价格页（`/pricing`）和关于页（`/about`）分别提供自己的正式地址、标题和对应的可读正文。
-
-  角色工作台（`/influencer`）等应用页面设置 `noindex`，不进入网站地图。地图仅包含 `/`、`/pricing`、`/about`、`/privacy` 和 `/terms`。
-
-  这些页面设置不代表谷歌已经收录页面、采用其正式地址，或改变品牌名称纠错。
-
-  ### 链接
-
-  - [官网](https://omnimux.ai/)
-  - [产品使用指南](/zh)
 
 </Update>
 
