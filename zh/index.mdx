@@ -1,41 +1,42 @@
 ---
-title: "统一 AI API 网关与视频创作文档"
+title: "AI 社交营销内容自动化与统一接口文档"
 sidebarTitle: "OmniMux"
-description: "通过 https://api.omnimux.ai/v1 统一调用 Claude、GPT、Gemini、图像、视频与豆包语音识别 API，配置终端编程助手或创作 AI 角色带货视频。"
+description: "通过 https://api.omnimux.ai/v1 统一调用多模态模型与 24 套 AI 代理接入指南，结合 OmniMux 桌面端运行海外社媒增长与 TikTok 跨境带货工作流。"
 ---
 
 [OmniMux | omnimux.ai](https://omnimux.ai/)
 
-OmniMux 提供统一兼容 OpenAI 协议的 AI API 网关（`https://api.omnimux.ai`）以及 AI 角色与带货视频工作室（[omnimux.ai/ai-influencer-studio](https://omnimux.ai/ai-influencer-studio)）。
+OmniMux 是 **AI 社交营销内容自动化**平台，结合统一兼容 OpenAI 协议的 AI API 网关（`https://api.omnimux.ai`）、本地优先桌面自动化工作台（[omnimux.ai](https://omnimux.ai/)）以及多平台社交数据与发布接口契约，重点服务两大主力板块：**海外社媒增长与 AI 代理自动化**（X / YouTube / LinkedIn / Instagram）与 **TikTok 跨境带货**。
 
-## API 网关快速入口
+## 统一 AI 网关与 24 套 AI 代理接入
 
 - **5 分钟上手**：[快速开始](/zh/quickstart)（`https://api.omnimux.ai/v1`、`sk-` API Key 与 Chat Completions 示例）
-- **CLI 与客户端接入**：[Hermes Agent](/zh/integration-guide/hermes) | [CodeBuddy / WorkBuddy](/zh/integration-guide/codebuddy-workbuddy) | [OpenCode](/zh/integration-guide/opencode) | [Codex CLI](/zh/integration-guide/codex-cli) | [Claude Code CLI](/zh/integration-guide/claude-code-cli) | [Pi Coding Agent](/zh/integration-guide/pi)
+- **CLI 与代理集成（24 篇指南）**：[Hermes Agent](/zh/integration-guide/hermes) | [CodeBuddy / WorkBuddy](/zh/integration-guide/codebuddy-workbuddy) | [OpenCode](/zh/integration-guide/opencode) | [Codex CLI](/zh/integration-guide/codex-cli) | [Claude Code CLI](/zh/integration-guide/claude-code-cli) | [Pi Coding Agent](/zh/integration-guide/pi)
 - **热门模型接口文档**：[Claude 完整参数](/zh/api-reference/text-series/claude/complete) | [Grok Imagine 生图](/zh/api-reference/image-series/models/grok-imagine-image) | [豆包语音识别](/zh/api-reference/audio-series/models/doubao-asr) | [Seedance 2.5 Flash](/zh/api-reference/video-series/models/seedance-2-5-flash) | [MiniMax H3](/zh/api-reference/video-series/models/minimax-h3)
 - **报错排查与安全**：[连接配置与 401/402/403/429 排查](/zh/faqs/connection-usage) | [安全与限定权限凭据](/zh/faqs/security)
 
-## 让你的角色成为热门视频的主角
+## OmniMux 桌面端工作台
 
-创建角色，挑选参考视频，生成专属角色视频。同一个角色可以用于不同的视频创意。
+在 macOS 与 Windows 上运行本地优先的社交营销内容自动化工作台（[omnimux.ai](https://omnimux.ai/)）：
 
-- **建立角色**：用描述或特征搭配生成角色；参考照片可以作为视频角色素材。
-- **准备多角度参考**：从本人成功生成的角色主图生成多角度设定图，供后续创作使用。
-- **生成角色视频**：结合角色素材与有权使用的参考片段生成视频，查看历史记录并下载成品。
+- **品牌、商品与资产库**：统一管理实物与数字产品、6 模块品牌策略、角色形象、场景与可复用素材。
+- **多形态内容生产**：结合无限工作流画布、多轨视频剪辑、代码动效、视频拆解与复刻流程，支撑海外社媒增长与 TikTok 跨境带货。
+- **本地多平台运营**：提供桌面端本地发布适配器、错峰排期日历与数据采集器。桌面端本地适配器与云端官方直连 API 边界严格区分。
 
-进入 [AI 网红工作室](https://omnimux.ai/ai-influencer-studio) 开始创作。可以先浏览作品、尝试搭配，上传或生成时登录。照片与参考视频在工作台上传，首页不直接上传或生成。
+## 社交数据与社媒发布接口
 
-## 从参考视频开始
+社交数据读取与社媒发布写入为两套独立能力面：
 
-1. 登录 AI 网红工作室，上传角色参考图（可包含多角度图）和短参考视频。
+- **社交数据（只读托管接口）**：通过 API 手册拉取 X、Instagram、YouTube 与 TikTok 的公开帖子、主页与内容情报数据。
+- **社媒发布（官方直连草稿链路）**：云端官方直连当前仅支持 TikTok 收件箱草稿上传（`video.upload`，返回 `sent_to_inbox`；`video.publish` 公开直发默认关闭且默认 `SELF_ONLY`）。非 TikTok 云端官方直连发布 API、云端定时队列与云端数据仓库尚未交付。
+
+## AI 角色工作室
+
+在网页端 [AI 角色工作室](https://omnimux.ai/ai-influencer-studio) 创建可复用 AI 角色、生成多角度设定图，并结合参考视频创作专属角色视频。可先浏览作品与尝试搭配，上传或生成时登录。
+
+1. 登录 AI 角色工作室，上传角色参考图（可包含多角度图）和已获授权的短参考视频。
 2. 写清希望保留的角色特征、动作顺序、构图与场景要求，再提交生成。
-3. 完成后进入历史记录，打开“预览”播放，核对画面后下载。
-
-### 站内完成示例：4 秒角色视频
-
-一条已完成的站内记录使用两张角色参考图和一段 4 秒参考视频。创作方向要求保留角色服装、交替踏步与摆臂的动作顺序，采用固定全身构图，场景只作轻微变化。
-
-该任务显示成功，实际预览可播放：结果为 480 × 854、约 4 秒，画面可见橙色夹克角色踏步摆臂。
+3. 完成后进入历史记录打开预览核对画面，再下载成品。
 
 ## 使用与收费
 
@@ -49,4 +50,4 @@ OmniMux 提供统一兼容 OpenAI 协议的 AI API 网关（`https://api.omnimux
 - 文档：[docs.omnimux.ai](https://docs.omnimux.ai/zh)
 - [技术接入入门](/zh/quickstart)
 
-技术文档保留现有接口、命令行、智能体技能与工具服务的接入契约，供高级集成使用。某个接口或导航条目存在，不代表当前面向普通用户开放，也不代表产品自动完成策划、发布、账号托管或数据复盘。使用前请核对每项操作的身份验证、权限、输入限制与计费规则。
+技术文档保留现有接口、命令行、智能体技能与工具服务的接入契约，供高级集成使用。某个接口或导航条目存在，不代表当前面向普通用户开放，也不代表产品自动完成无人值守策划、发布、账号托管或数据复盘。使用前请核对每项操作的身份验证、权限、输入限制与计费规则。
