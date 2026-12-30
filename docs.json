@@ -2,7 +2,7 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "name": "OmniMux",
-  "description": "OmniMux helps you create AI characters, build multi-view reference sheets, and generate character videos from reference clips.",
+  "description": "OmniMux is an AI Social Marketing Content Automation platform combining a unified AI API gateway, desktop automation studio, AI agent integrations, and multi-platform social data and publishing APIs.",
   "colors": {
     "primary": "#6757e7",
     "light": "#6757e7",
