@@ -2,9 +2,62 @@
   "schema_version": 1,
   "page": 1,
   "page_size": 50,
-  "total": 115,
+  "total": 116,
   "total_pages": 3,
   "items": [
+    {
+      "id": "2026-12-31-seedance-2-6-flash-480p",
+      "published_at": "2026-12-31",
+      "type": "capability",
+      "modality": [
+        "video"
+      ],
+      "title": {
+        "en": "Seedance 2.6 Flash adds 480p, auto duration, adaptive aspect ratio, and 5-video edit/extend",
+        "zh": "Seedance 2.6 Flash 新增 480p、自动时长、自适应画幅与 5 段视频编辑/延长"
+      },
+      "summary": {
+        "en": "Seedance 2.6 Flash (seedance-2-6-flash) now supports 480p ($0.036/s economy tier via seedance-2-6-flash-480p; $0.10/s standard tier on default), auto duration (-1) and adaptive aspect ratio on text_to_video and video_multi_ref (default group), and up to 5 source videos (totaling up to 30s) for video_edit and video_extend. video_extend now returns only the newly generated segment.",
+        "zh": "Seedance 2.6 Flash（seedance-2-6-flash）新增 480p 分辨率（经济档 seedance-2-6-flash-480p 为 $0.036/秒；default 标准档无参考视频为 $0.10/秒），并在 default 分组支持文生视频与参考生视频的 -1 自动时长和 adaptive 自适应画幅，视频编辑与延长支持最多 5 段源视频（总时长不超过 30 秒）。视频延长现仅返回新生成的片段，需与原视频自行拼接。"
+      },
+      "models": [
+        "seedance-2-6-flash",
+        "seedance-2-5-flash"
+      ],
+      "tags": [
+        "video",
+        "seedance",
+        "seedance-2-6-flash",
+        "480p"
+      ],
+      "links": [
+        {
+          "label": {
+            "en": "Seedance 2.6 Flash Reference",
+            "zh": "Seedance 2.6 Flash 文档"
+          },
+          "href": {
+            "en": "/en/api-reference/video-series/models/seedance-2-6-flash",
+            "zh": "/zh/api-reference/video-series/models/seedance-2-6-flash"
+          }
+        },
+        {
+          "label": {
+            "en": "Seedance 2.5 Flash Reference",
+            "zh": "Seedance 2.5 Flash 文档"
+          },
+          "href": {
+            "en": "/en/api-reference/video-series/models/seedance-2-5-flash",
+            "zh": "/zh/api-reference/video-series/models/seedance-2-5-flash"
+          }
+        }
+      ],
+      "body": {
+        "en": "## Seedance 2.6 Flash Updates\n\n- **480p output:** Use `resolution: \"480p\"` for rapid drafts and camera-motion checks. Economy group `seedance-2-6-flash-480p` (routed automatically under `auto`) is billed at `$0.036/s`; standard group `default` is billed at `$0.10/s` without reference videos (`720p` `$0.20/s`, `1080p` `$0.40/s`).\n- **Auto duration & adaptive aspect ratio (`default` group):** `text_to_video` and `video_multi_ref` now accept `duration: -1` and `aspect_ratio: \"adaptive\"` on `default`. Economy groups require explicit integer durations (4-30s) and fixed aspect ratios.\n- **Multi-video edit & extend:** Both `video_edit` and `video_extend` on `seedance-2-6-flash` and `seedance-2-5-flash` accept up to 5 source videos totaling at most 30 seconds on `default`.\n- **Extend output change:** `video_extend` now returns only the newly generated segment; concatenate it with the original video on the client side.\n- **Reference-video billing (`default` group):** Requests with reference videos pre-authorize a conservative upper bound at submission and settle against actual usage upon completion with any excess refunded.",
+        "zh": "## Seedance 2.6 Flash 功能更新\n\n- **新增 480p 分辨率：** 支持 `resolution: \"480p\"` 用于样片与运镜测试。经济档 `seedance-2-6-flash-480p`（`auto` 自动路由）为 `$0.036/秒`；标准档 `default` 无参考视频为 `$0.10/秒`（`720p` `$0.20/秒`、`1080p` `$0.40/秒`）。\n- **自动时长与自适应画幅（仅 `default` 分组）：** 文生视频（`text_to_video`）与参考生视频（`video_multi_ref`）现支持 `duration: -1` 与 `aspect_ratio: \"adaptive\"`；经济档仍需指定 4 至 30 整数秒数与固定比例。\n- **多段源视频编辑与延长：** `seedance-2-6-flash` 与 `seedance-2-5-flash` 在 `default` 分组下的 `video_edit` 与 `video_extend` 支持最多输入 5 段源视频，总时长不超过 30 秒。\n- **视频延长返回变更：** `video_extend` 现仅返回新生成的片段，请自行与原视频拼接。\n- **含参考视频计费（`default` 分组）：** 提交时按保守上限预扣，完工后按实际用量结算并退还差额。"
+      },
+      "schema_version": 1
+    },
     {
       "id": "2026-12-30-omnihuman-2-0",
       "published_at": "2026-12-30",
@@ -2271,55 +2324,6 @@
       "body": {
         "en": "Viral recreation adds a reference-video analysis step to the account creation API. The reference clip is **decomposition material only**: it never enters a generation model, so the later generation request carries images and one compiled prompt and no video or audio reference.\n\n## New endpoints\n\n- `POST /api/influencer/v1/recreations/analyze` (`influencer_creation:write`) accepts a 4-15 second public HTTPS clip (MP4/MOV, at most 64 MiB), 1-9 reference images and an optional creative intent of up to 1200 characters. It answers HTTP 202 with `{task_id, status: \"waiting\", progress: \"0%\"}`.\n- `GET /api/influencer/v1/recreations/{task_id}` (`influencer_creation:read`) reports `running`, `success` or `failed`. Success carries one compiled prompt, a `viral-recreate.analysis/1` structured breakdown, one reading per reference image, and `meta` with the derived `duration_sec`, `reference_duration_sec`, `aspect_ratio: \"9:16\"` and `pricing`.\n\n## Generation\n\n`POST /api/influencer/v1/videos` accepts `mode: \"recreate\"`. It takes no reference video, requires `prompt` plus `image_urls`, requires `duration_sec` equal to the analyzed `meta.duration_sec` (whole seconds, 4-15), fixes framing to `9:16`, and accepts `resolution` `480p` or `720p`.\n\n## Billing and limits\n\n- Analysis is not billed separately; its cost is included in the generation price.\n- `meta.pricing` reports the exact credits per selectable quality at the derived duration, so the generate control can show the amount the pre-charge takes instead of an estimate. Recreation is the only video mode with a precise upfront quote.\n- Each account has 20 analyses per day by default (server-configurable). Excess returns 429 `recreate_analysis_limit` with `Retry-After`.\n- An unparseable clip, a clip outside 4-15 seconds, or a failed prompt gate ends the analysis job as `failed` with a public `message`; the analysis itself bills nothing.\n\n## Documentation\n\n- [Recreation analysis API](/en/api-reference/account/influencer/recreate-analyze)\n- [Create Character Video](/en/api-reference/account/influencer/create-video)",
         "zh": "爆款复刻在账号创作接口中新增「参考视频拆解」这一步。参考视频只作**拆解素材**：不进入生成模型，后续生成请求只带图片和一条编译好的提示词，不带视频或音频参考。\n\n## 新增接口\n\n- `POST /api/influencer/v1/recreations/analyze`（`influencer_creation:write`）接受 4–15 秒公网 HTTPS 参考视频（MP4/MOV，最大 64 MiB）、1–9 张参考图与最多 1200 字符的可选创作意图，返回 HTTP 202 与 `{task_id, status: \"waiting\", progress: \"0%\"}`。\n- `GET /api/influencer/v1/recreations/{task_id}`（`influencer_creation:read`）返回 `running`、`success` 或 `failed`。成功时带一条编译提示词、`viral-recreate.analysis/1` 结构化拆解、每张参考图一条解读，以及包含推导 `duration_sec`、`reference_duration_sec`、`aspect_ratio: \"9:16\"` 与 `pricing` 的 `meta`。\n\n## 生成\n\n`POST /api/influencer/v1/videos` 新增 `mode: \"recreate\"`：不带参考视频，必须提供 `prompt` 与 `image_urls`，`duration_sec` 需等于拆解返回的 `meta.duration_sec`（整秒，4–15），画幅固定 `9:16`，`resolution` 为 `480p` 或 `720p`。\n\n## 计费与限制\n\n- 拆解不单独计费，成本含在生成价格内。\n- `meta.pricing` 返回该推导时长下各清晰度的精确积分，生成按钮可直接展示预扣金额，不需要自行估算。爆款复刻是唯一提供生成前精确报价的视频模式。\n- 每个账号默认每日 20 次拆解（服务端可配置），超出返回 429 `recreate_analysis_limit` 与 `Retry-After`。\n- 参考视频无法解析、时长不在 4–15 秒、或提示词未通过门禁时，拆解任务以 `failed` 结束并带公开 `message`；拆解本身不计费。\n\n## 文档\n\n- [复刻拆解接口](/zh/api-reference/account/influencer/recreate-analyze)\n- [创建角色视频](/zh/api-reference/account/influencer/create-video)"
-      },
-      "schema_version": 1
-    },
-    {
-      "id": "2026-10-19-influencer-video-metadata-echo",
-      "published_at": "2026-10-19",
-      "type": "capability",
-      "modality": [
-        "video",
-        "platform"
-      ],
-      "title": {
-        "en": "Optional video metadata in upload and artifact responses",
-        "zh": "上传与成品响应新增可选视频元数据"
-      },
-      "summary": {
-        "en": "Upload confirm/stream responses and task artifact projections can now carry optional video_metadata fields. The additions are backward compatible.",
-        "zh": "上传确认/表单响应与任务成品投影可新增可选的 video_metadata 字段，属于向后兼容的增量变化。"
-      },
-      "models": [],
-      "tags": [
-        "storage",
-        "task-artifacts"
-      ],
-      "links": [
-        {
-          "label": {
-            "en": "File upload contract",
-            "zh": "文件上传契约"
-          },
-          "href": {
-            "en": "/en/api-reference/file-series/upload-stream",
-            "zh": "/zh/api-reference/file-series/upload-stream"
-          }
-        },
-        {
-          "label": {
-            "en": "Creation artifacts",
-            "zh": "创作成品"
-          },
-          "href": {
-            "en": "/en/api-reference/account/influencer/get-artifacts",
-            "zh": "/zh/api-reference/account/influencer/get-artifacts"
-          }
-        }
-      ],
-      "body": {
-        "en": "Released on October 19, 2026.\n\n- `POST /api/v1/files/upload/confirm` and `POST /api/v1/files/upload/stream` responses can now include an optional `video_metadata` object in `data` when the upload used `purpose=influencer_reference_video`. It echoes the nine fields the browser declared at presign/stream. It is absent for ordinary uploads and for files recorded before this field existed, and it remains a client-provided declaration, not server-verified media evidence.\n- Video entries in task artifact projections, including `GET /api/task/self?...&with_artifacts=true` and the influencer creation task/artifact detail endpoints, can now include an optional `video_metadata` object when the server has recorded the generated output's media facts. It is absent for older tasks and non-video artifacts. Values are server-observed but best-effort: `duration` comes from the container, `video_duration` currently mirrors it because the output is not fully decoded, and consumers still validate against their own constraints.\n- These are additive, optional response fields. No endpoint, authentication, billing or existing response shape changes; clients that ignore unknown fields need no update.",
-        "zh": "已于 2026 年 10 月 19 日生效。\n\n- 使用 `purpose=influencer_reference_video` 时，`POST /api/v1/files/upload/confirm` 与 `POST /api/v1/files/upload/stream` 的响应 `data` 现在可包含可选的 `video_metadata` 对象，回显浏览器在申请凭证或表单上传时声明的九个字段。普通上传，以及在该字段出现之前已记录的文件，都不包含；它仍是客户端提交的声明，不是服务器已核验的媒体事实。\n- 任务成品投影中的视频项，包括 `GET /api/task/self?...&with_artifacts=true` 与创作任务/成品明细接口，在服务器已记录生成成品媒体信息时可包含可选的 `video_metadata` 对象。历史任务和非视频成品不包含。数值由服务器观测但为尽力而为：`duration` 取自容器，`video_duration` 因未完整解码当前与它相同，调用方仍须按自己的约束校验。\n- 以上均为可选的新增响应字段：不新增接口，不改变鉴权、计费或既有响应结构，忽略未知字段的客户端无需调整。"
       },
       "schema_version": 1
     }

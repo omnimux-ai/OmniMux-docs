@@ -27,8 +27,8 @@ api: "POST https://api.omnimux.ai/v1/video/generations"
 | `first_frame` | 首帧图生视频 |
 | `first_last_frame` | 首尾帧视频生成 |
 | `video_multi_ref` | 多模态参考生视频（参考图最多 10 张、参考视频最多 5 段、参考音频最多 5 段） |
-| `video_edit` | 视频编辑（仅 `default` 分组） |
-| `video_extend` | 视频延长（仅 `default` 分组） |
+| `video_edit` | 视频编辑（仅 `default` 分组，最多 5 段源视频且总时长 ≤ 30 秒，`duration: -1`，固定 `adaptive`） |
+| `video_extend` | 视频延长（仅 `default` 分组，最多 5 段源视频且总时长 ≤ 30 秒，固定 `adaptive`） |
 
 ## 接口
 

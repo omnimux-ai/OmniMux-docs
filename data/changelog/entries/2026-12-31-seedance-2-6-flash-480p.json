@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "2026-12-31-seedance-2-6-flash-480p",
+  "published_at": "2026-12-31",
+  "rank": 1,
+  "type": "capability",
+  "modality": [
+    "video"
+  ],
+  "title": {
+    "en": "Seedance 2.6 Flash adds 480p, auto duration, adaptive aspect ratio, and 5-video edit/extend",
+    "zh": "Seedance 2.6 Flash 新增 480p、自动时长、自适应画幅与 5 段视频编辑/延长"
+  },
+  "summary": {
+    "en": "Seedance 2.6 Flash (seedance-2-6-flash) now supports 480p ($0.036/s economy tier via seedance-2-6-flash-480p; $0.10/s standard tier on default), auto duration (-1) and adaptive aspect ratio on text_to_video and video_multi_ref (default group), and up to 5 source videos (totaling up to 30s) for video_edit and video_extend. video_extend now returns only the newly generated segment.",
+    "zh": "Seedance 2.6 Flash（seedance-2-6-flash）新增 480p 分辨率（经济档 seedance-2-6-flash-480p 为 $0.036/秒；default 标准档无参考视频为 $0.10/秒），并在 default 分组支持文生视频与参考生视频的 -1 自动时长和 adaptive 自适应画幅，视频编辑与延长支持最多 5 段源视频（总时长不超过 30 秒）。视频延长现仅返回新生成的片段，需与原视频自行拼接。"
+  },
+  "models": [
+    "seedance-2-6-flash",
+    "seedance-2-5-flash"
+  ],
+  "tags": [
+    "video",
+    "seedance",
+    "seedance-2-6-flash",
+    "480p"
+  ],
+  "links": [
+    {
+      "label": {
+        "en": "Seedance 2.6 Flash Reference",
+        "zh": "Seedance 2.6 Flash 文档"
+      },
+      "href": {
+        "en": "/en/api-reference/video-series/models/seedance-2-6-flash",
+        "zh": "/zh/api-reference/video-series/models/seedance-2-6-flash"
+      }
+    },
+    {
+      "label": {
+        "en": "Seedance 2.5 Flash Reference",
+        "zh": "Seedance 2.5 Flash 文档"
+      },
+      "href": {
+        "en": "/en/api-reference/video-series/models/seedance-2-5-flash",
+        "zh": "/zh/api-reference/video-series/models/seedance-2-5-flash"
+      }
+    }
+  ],
+  "body": {
+    "en": "## Seedance 2.6 Flash Updates\n\n- **480p output:** Use `resolution: \"480p\"` for rapid drafts and camera-motion checks. Economy group `seedance-2-6-flash-480p` (routed automatically under `auto`) is billed at `$0.036/s`; standard group `default` is billed at `$0.10/s` without reference videos (`720p` `$0.20/s`, `1080p` `$0.40/s`).\n- **Auto duration & adaptive aspect ratio (`default` group):** `text_to_video` and `video_multi_ref` now accept `duration: -1` and `aspect_ratio: \"adaptive\"` on `default`. Economy groups require explicit integer durations (4-30s) and fixed aspect ratios.\n- **Multi-video edit & extend:** Both `video_edit` and `video_extend` on `seedance-2-6-flash` and `seedance-2-5-flash` accept up to 5 source videos totaling at most 30 seconds on `default`.\n- **Extend output change:** `video_extend` now returns only the newly generated segment; concatenate it with the original video on the client side.\n- **Reference-video billing (`default` group):** Requests with reference videos pre-authorize a conservative upper bound at submission and settle against actual usage upon completion with any excess refunded.",
+    "zh": "## Seedance 2.6 Flash 功能更新\n\n- **新增 480p 分辨率：** 支持 `resolution: \"480p\"` 用于样片与运镜测试。经济档 `seedance-2-6-flash-480p`（`auto` 自动路由）为 `$0.036/秒`；标准档 `default` 无参考视频为 `$0.10/秒`（`720p` `$0.20/秒`、`1080p` `$0.40/秒`）。\n- **自动时长与自适应画幅（仅 `default` 分组）：** 文生视频（`text_to_video`）与参考生视频（`video_multi_ref`）现支持 `duration: -1` 与 `aspect_ratio: \"adaptive\"`；经济档仍需指定 4 至 30 整数秒数与固定比例。\n- **多段源视频编辑与延长：** `seedance-2-6-flash` 与 `seedance-2-5-flash` 在 `default` 分组下的 `video_edit` 与 `video_extend` 支持最多输入 5 段源视频，总时长不超过 30 秒。\n- **视频延长返回变更：** `video_extend` 现仅返回新生成的片段，请自行与原视频拼接。\n- **含参考视频计费（`default` 分组）：** 提交时按保守上限预扣，完工后按实际用量结算并退还差额。"
+  }
+}

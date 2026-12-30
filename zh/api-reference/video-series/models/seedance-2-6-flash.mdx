@@ -1,14 +1,16 @@
 ---
 title: "Seedance 2.6 Flash 视频生成"
 sidebarTitle: "Seedance 2.6 Flash 视频生成"
-description: "Seedance 2.6 Flash 高速多模态视频生成（model `seedance-2-6-flash`，支持 720p 与 1080p）"
+description: "Seedance 2.6 Flash 高速多模态视频生成（model `seedance-2-6-flash`，支持 480p、720p 与 1080p）"
 api: "POST https://api.omnimux.ai/v1/video/generations"
 ---
 
 - 创建：`POST /v1/video/generations` 或 `POST /v1/videos`，`model` 固定为 `seedance-2-6-flash`
 - 异步任务：用返回的 `task_id` 查询 [查询视频任务](/zh/api-reference/tasks/video-task)
-- 支持 `720p` 与 `1080p` 分辨率（不支持 `480p` 与 `4k`）、4 至 30 秒时长（`default` 分组支持 `-1` 自动时长）、同步音画及多模态参考（图片最多 10 张、视频最多 5 段、音频最多 5 段）
-- 分组说明：使用 `auto` 分组时网关按 `resolution` 自动路由至 `seedance-2-6-flash-720p` 或 `seedance-2-6-flash-1080p`；如需视频编辑（`video_edit`）、视频延长（`video_extend`）或 `-1` 自动时长，请选用 `default` 分组
+- 支持 `480p`、`720p` 与 `1080p` 分辨率（不支持 `4k`）、4 至 30 秒时长（`default` 分组支持 `-1` 自动时长与 `adaptive` 自适应画幅）、同步音画及多模态参考（图片最多 10 张、视频最多 5 段、音频最多 5 段）
+- 视频编辑（`video_edit`）与视频延长（`video_extend`）支持同时输入最多 5 段源视频，总时长不超过 30 秒；视频延长现仅返回新生成的片段，需与原视频自行拼接
+- 分组与参考价：使用 `auto` 分组时网关按 `resolution` 自动路由至经济档 `seedance-2-6-flash-480p`（`$0.036/秒`）、`seedance-2-6-flash-720p` 或 `seedance-2-6-flash-1080p`（经济档不支持 `-1` 自动时长与 `adaptive` 自适应画幅）；如需 `480p` 标准档（无参考视频 `$0.10/秒`，`720p` `$0.20/秒`，`1080p` `$0.40/秒`）、视频编辑、视频延长、`-1` 自动时长或 `adaptive` 画幅，请选用 `default` 分组并携带请求头 `X-Omnimux-Group: default` 与 `X-OmniMux-Video-Protocol: video_generations`
+- 含参考视频请求（`default` 分组）提交时按保守上限预扣，完工后按实际用量结算并自动退差
 - 产物 URL 请及时落盘（上游链接可能有时效）
 
 ## 身份
@@ -23,12 +25,12 @@ api: "POST https://api.omnimux.ai/v1/video/generations"
 
 | 模式 (`operation`) | 说明 |
 | --- | --- |
-| `text_to_video` | 文生视频 |
+| `text_to_video` | 文生视频（`default` 分组支持 `-1` 自动时长与 `adaptive` 画幅） |
 | `first_frame` | 首帧图生视频（固定 `adaptive` 宽高比） |
 | `first_last_frame` | 首尾帧视频生成（固定 `adaptive` 宽高比） |
-| `video_multi_ref` | 多模态参考生视频（参考图最多 10 张、参考视频最多 5 段、参考音频最多 5 段） |
-| `video_edit` | 视频编辑（仅 `default` 分组，`duration: -1`，固定 `adaptive`） |
-| `video_extend` | 视频延长（仅 `default` 分组，固定 `adaptive`） |
+| `video_multi_ref` | 多模态参考生视频（参考图最多 10 张、参考视频最多 5 段、参考音频最多 5 段；`default` 分组支持 `-1` 自动时长与 `adaptive` 画幅） |
+| `video_edit` | 视频编辑（仅 `default` 分组，最多 5 段源视频且总时长 ≤ 30 秒，`duration: -1`，固定 `adaptive`） |
+| `video_extend` | 视频延长（仅 `default` 分组，最多 5 段源视频且总时长 ≤ 30 秒，固定 `adaptive`；仅返回新生成片段） |
 
 ## 接口
 
@@ -55,8 +57,8 @@ Base URL：`https://api.omnimux.ai`
 | `model` | string | 是 | 固定为 `seedance-2-6-flash` |
 | `prompt` | string | 是 | 视频生成描述提示词 |
 | `duration` / `seconds` | integer | 否 | 视频时长（秒），支持 4 至 30 整数；`default` 分组支持 `-1` 自动时长 |
-| `resolution` | string | 否 | 分辨率：`720p` 或 `1080p`（默认 `720p`，拒绝 `480p` 与 `4k`） |
-| `aspect_ratio` / `size` | string | 否 | 画面比例：`16:9`、`4:3`、`1:1`、`3:4`、`9:16`、`21:9`、`adaptive` |
+| `resolution` | string | 否 | 分辨率：`480p`、`720p` 或 `1080p`（默认 `720p`，拒绝 `4k`） |
+| `aspect_ratio` / `size` | string | 否 | 画面比例：`16:9`、`4:3`、`1:1`、`3:4`、`9:16`、`21:9`、`adaptive`（`adaptive` 需使用 `default` 分组） |
 | `generate_audio` | boolean | 否 | 是否生成同步音频，默认 `true` |
 | `image_urls` | array | 否 | 参考图片 HTTPS URL 列表（最多 10 张） |
 | `video_urls` | array | 否 | 参考视频 HTTPS URL 列表（最多 5 段） |

@@ -2,9 +2,48 @@
   "schema_version": 1,
   "page": 3,
   "page_size": 50,
-  "total": 115,
+  "total": 116,
   "total_pages": 3,
   "items": [
+    {
+      "id": "2026-07-25-claude-opus-5",
+      "published_at": "2026-07-25",
+      "type": "model_launch",
+      "modality": [
+        "text"
+      ],
+      "title": {
+        "en": "Claude Opus 5",
+        "zh": "Claude Opus 5"
+      },
+      "summary": {
+        "en": "Claude Opus 5 is available via Chat Completions on OmniMux.",
+        "zh": "Claude Opus 5 已通过 Chat Completions 在 OmniMux 可调用。"
+      },
+      "models": [
+        "claude-opus-5"
+      ],
+      "tags": [
+        "text"
+      ],
+      "links": [
+        {
+          "label": {
+            "en": "Claude complete",
+            "zh": "Claude 完整参数"
+          },
+          "href": {
+            "en": "/en/api-reference/text-series/claude/complete",
+            "zh": "/zh/api-reference/text-series/claude/complete"
+          }
+        }
+      ],
+      "body": {
+        "en": "## Claude Opus 5\n\n**Claude Opus 5** is now available on OmniMux through OpenAI-compatible Chat Completions.\n\n### New model\n\n- **Model ID:** `claude-opus-5`\n- **Endpoint:** `https://api.omnimux.ai/v1` (Chat Completions)\n- **Docs:** one complete page per brand — `model` is an enum on the Claude complete page\n\nRelated Claude IDs on the gateway include other Opus / Sonnet / Haiku SKUs on live pricing.",
+        "zh": "## Claude Opus 5\n\n**Claude Opus 5** 现已通过 OpenAI 兼容 Chat Completions 在 OmniMux 可调用。\n\n### 新模型\n\n- **模型 ID：** `claude-opus-5`\n- **端点：** `https://api.omnimux.ai/v1`（Chat Completions）\n- **文档：** 每个品牌一页完整参数 — `model` 为 Claude 完整参数页内枚举\n\n网关上同族还有其他 Opus / Sonnet / Haiku SKU，以线上定价为准。"
+      },
+      "schema_version": 1
+    },
     {
       "id": "2026-07-22-gemini-3-6-flash",
       "published_at": "2026-07-22",

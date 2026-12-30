@@ -9,6 +9,23 @@ rss: true
 
 分页：[第 1 页](/zh/updates) · **第 2 页** · [第 3 页](/zh/updates/page-3)
 
+<a id="2026-10-19-influencer-video-metadata-echo"></a>
+
+<Update label="2026 年 10 月 19 日" tags={["能力更新", "视频", "平台"]} rss={{ title: "上传与成品响应新增可选视频元数据" }}>
+
+  已于 2026 年 10 月 19 日生效。
+
+  - 使用 `purpose=influencer_reference_video` 时，`POST /api/v1/files/upload/confirm` 与 `POST /api/v1/files/upload/stream` 的响应 `data` 现在可包含可选的 `video_metadata` 对象，回显浏览器在申请凭证或表单上传时声明的九个字段。普通上传，以及在该字段出现之前已记录的文件，都不包含；它仍是客户端提交的声明，不是服务器已核验的媒体事实。
+  - 任务成品投影中的视频项，包括 `GET /api/task/self?...&with_artifacts=true` 与创作任务/成品明细接口，在服务器已记录生成成品媒体信息时可包含可选的 `video_metadata` 对象。历史任务和非视频成品不包含。数值由服务器观测但为尽力而为：`duration` 取自容器，`video_duration` 因未完整解码当前与它相同，调用方仍须按自己的约束校验。
+  - 以上均为可选的新增响应字段：不新增接口，不改变鉴权、计费或既有响应结构，忽略未知字段的客户端无需调整。
+
+  ### 链接
+
+  - [文件上传契约](/zh/api-reference/file-series/upload-stream)
+  - [创作成品](/zh/api-reference/account/influencer/get-artifacts)
+
+</Update>
+
 <a id="2026-10-18-reference-video-audio-tail"></a>
 
 <Update label="2026 年 10 月 18 日" tags={["平台", "视频"]} rss={{ title: "参考视频兼容有限音视频尾差" }}>
@@ -1187,28 +1204,6 @@ rss: true
 
   - [Grok Imagine Video 1.5](/zh/api-reference/video-series/models/grok-imagine-video-1-5)
   - [视频任务查询](/zh/api-reference/tasks/video-task)
-
-</Update>
-
-<a id="2026-07-25-claude-opus-5"></a>
-
-<Update label="2026 年 7 月 25 日" tags={["新模型", "文本"]} rss={{ title: "Claude Opus 5" }}>
-
-  ## Claude Opus 5
-
-  **Claude Opus 5** 现已通过 OpenAI 兼容 Chat Completions 在 OmniMux 可调用。
-
-  ### 新模型
-
-  - **模型 ID：** `claude-opus-5`
-  - **端点：** `https://api.omnimux.ai/v1`（Chat Completions）
-  - **文档：** 每个品牌一页完整参数 — `model` 为 Claude 完整参数页内枚举
-
-  网关上同族还有其他 Opus / Sonnet / Haiku SKU，以线上定价为准。
-
-  ### 链接
-
-  - [Claude 完整参数](/zh/api-reference/text-series/claude/complete)
 
 </Update>
 
