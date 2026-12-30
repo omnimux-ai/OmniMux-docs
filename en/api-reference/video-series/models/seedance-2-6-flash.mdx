@@ -1,14 +1,16 @@
 ---
 title: "Seedance 2.6 Flash Video Generation"
 sidebarTitle: "Seedance 2.6 Flash Video Generation"
-description: "Seedance 2.6 Flash fast multimodal video generation (model `seedance-2-6-flash`, 720p and 1080p)"
+description: "Seedance 2.6 Flash fast multimodal video generation (model `seedance-2-6-flash`, 480p, 720p, and 1080p)"
 api: "POST https://api.omnimux.ai/v1/video/generations"
 ---
 
 - Create: `POST /v1/video/generations` or `POST /v1/videos` with `model` set to `seedance-2-6-flash`
 - Async: poll [Video task](/en/api-reference/tasks/video-task) with the returned `task_id`
-- Supports `720p` and `1080p` output (`480p` and `4k` are not supported), 4-30s durations (`-1` auto-duration on `default`), synchronized audio, and multimodal references (up to 10 images, 5 videos, 5 audios)
-- Groups: tokens using `auto` route automatically by `resolution` to `seedance-2-6-flash-720p` or `seedance-2-6-flash-1080p`; select `default` for `video_edit`, `video_extend`, or `-1` auto-duration
+- Supports `480p`, `720p`, and `1080p` output (`4k` is not supported), 4-30s durations (`-1` auto-duration and `adaptive` aspect ratio on `default`), synchronized audio, and multimodal references (up to 10 images, 5 videos, 5 audios)
+- `video_edit` and `video_extend` accept up to 5 source videos totaling at most 30 seconds; `video_extend` returns only the newly generated segment (concatenate it with the source clip on the client side)
+- Groups & pricing: tokens using `auto` route automatically by `resolution` to economy `seedance-2-6-flash-480p` (`$0.036/s`), `seedance-2-6-flash-720p`, or `seedance-2-6-flash-1080p` (economy groups do not support `-1` auto-duration or `adaptive` aspect ratio); select `default` with headers `X-Omnimux-Group: default` and `X-OmniMux-Video-Protocol: video_generations` for standard `480p` (`$0.10/s` without reference video, `720p` `$0.20/s`, `1080p` `$0.40/s`), `video_edit`, `video_extend`, `-1` auto-duration, or `adaptive` aspect ratio
+- Requests with reference videos on `default` pre-authorize a conservative upper bound at submission and settle against actual usage upon completion with the excess refunded
 - Persist result URLs promptly (upstream links may expire)
 
 ## Identity
@@ -23,12 +25,12 @@ api: "POST https://api.omnimux.ai/v1/video/generations"
 
 | Mode (`operation`) | Description |
 | --- | --- |
-| `text_to_video` | Text-to-video |
+| `text_to_video` | Text-to-video (`-1` auto-duration and `adaptive` aspect ratio on `default`) |
 | `first_frame` | First-frame image-to-video (`adaptive` aspect ratio) |
 | `first_last_frame` | First and last frame interpolation (`adaptive` aspect ratio) |
-| `video_multi_ref` | Multimodal reference-to-video (up to 10 images, 5 videos, 5 audios) |
-| `video_edit` | Video editing (`default` group only, `duration: -1`, `adaptive` aspect ratio) |
-| `video_extend` | Video extension (`default` group only, `adaptive` aspect ratio) |
+| `video_multi_ref` | Multimodal reference-to-video (up to 10 images, 5 videos, 5 audios; `-1` auto-duration and `adaptive` aspect ratio on `default`) |
+| `video_edit` | Video editing (`default` group only, up to 5 source videos totaling ≤ 30s, `duration: -1`, `adaptive` aspect ratio) |
+| `video_extend` | Video extension (`default` group only, up to 5 source videos totaling ≤ 30s, `adaptive` aspect ratio; returns only the new segment) |
 
 ## Endpoint
 
@@ -55,8 +57,8 @@ Base URL: `https://api.omnimux.ai`
 | `model` | string | yes | Must be `seedance-2-6-flash` |
 | `prompt` | string | yes | Video generation prompt |
 | `duration` / `seconds` | integer | no | Output duration in seconds (integer 4-30; `-1` auto-duration on `default`) |
-| `resolution` | string | no | Resolution: `720p` or `1080p` (default `720p`; `480p` and `4k` are rejected) |
-| `aspect_ratio` / `size` | string | no | Aspect ratio: `16:9`, `4:3`, `1:1`, `3:4`, `9:16`, `21:9`, or `adaptive` |
+| `resolution` | string | no | Resolution: `480p`, `720p`, or `1080p` (default `720p`; `4k` is rejected) |
+| `aspect_ratio` / `size` | string | no | Aspect ratio: `16:9`, `4:3`, `1:1`, `3:4`, `9:16`, `21:9`, or `adaptive` (`adaptive` requires `default`) |
 | `generate_audio` | boolean | no | Generate synchronized audio, default `true` |
 | `image_urls` | array | no | Reference image HTTPS URLs (up to 10) |
 | `video_urls` | array | no | Reference video HTTPS URLs (up to 5) |

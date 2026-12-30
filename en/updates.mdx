@@ -9,6 +9,25 @@ Stay up to date with OmniMux gateway model launches and platform changes. The fu
 
 Pages: **Page 1** · [Page 2](/en/updates/page-2) · [Page 3](/en/updates/page-3)
 
+<a id="2026-12-31-seedance-2-6-flash-480p"></a>
+
+<Update label="December 31, 2026" tags={["Improvements", "Video"]} rss={{ title: "Seedance 2.6 Flash adds 480p, auto duration, adaptive aspect ratio, and 5-video edit/extend" }}>
+
+  ## Seedance 2.6 Flash Updates
+
+  - **480p output:** Use `resolution: "480p"` for rapid drafts and camera-motion checks. Economy group `seedance-2-6-flash-480p` (routed automatically under `auto`) is billed at `$0.036/s`; standard group `default` is billed at `$0.10/s` without reference videos (`720p` `$0.20/s`, `1080p` `$0.40/s`).
+  - **Auto duration & adaptive aspect ratio (`default` group):** `text_to_video` and `video_multi_ref` now accept `duration: -1` and `aspect_ratio: "adaptive"` on `default`. Economy groups require explicit integer durations (4-30s) and fixed aspect ratios.
+  - **Multi-video edit & extend:** Both `video_edit` and `video_extend` on `seedance-2-6-flash` and `seedance-2-5-flash` accept up to 5 source videos totaling at most 30 seconds on `default`.
+  - **Extend output change:** `video_extend` now returns only the newly generated segment; concatenate it with the original video on the client side.
+  - **Reference-video billing (`default` group):** Requests with reference videos pre-authorize a conservative upper bound at submission and settle against actual usage upon completion with any excess refunded.
+
+  ### Links
+
+  - [Seedance 2.6 Flash Reference](/en/api-reference/video-series/models/seedance-2-6-flash)
+  - [Seedance 2.5 Flash Reference](/en/api-reference/video-series/models/seedance-2-5-flash)
+
+</Update>
+
 <a id="2026-12-30-omnihuman-2-0"></a>
 
 <Update label="December 30, 2026" tags={["New models", "Video"]} rss={{ title: "ByteDance OmniHuman 2.0 (omnihuman-2-0) Digital Human Video Model Available" }}>
@@ -1116,23 +1135,6 @@ Pages: **Page 1** · [Page 2](/en/updates/page-2) · [Page 3](/en/updates/page-3
 
   - [Recreation analysis API](/en/api-reference/account/influencer/recreate-analyze)
   - [Create Character Video](/en/api-reference/account/influencer/create-video)
-
-</Update>
-
-<a id="2026-10-19-influencer-video-metadata-echo"></a>
-
-<Update label="October 19, 2026" tags={["Improvements", "Video", "Platform"]} rss={{ title: "Optional video metadata in upload and artifact responses" }}>
-
-  Released on October 19, 2026.
-
-  - `POST /api/v1/files/upload/confirm` and `POST /api/v1/files/upload/stream` responses can now include an optional `video_metadata` object in `data` when the upload used `purpose=influencer_reference_video`. It echoes the nine fields the browser declared at presign/stream. It is absent for ordinary uploads and for files recorded before this field existed, and it remains a client-provided declaration, not server-verified media evidence.
-  - Video entries in task artifact projections, including `GET /api/task/self?...&with_artifacts=true` and the influencer creation task/artifact detail endpoints, can now include an optional `video_metadata` object when the server has recorded the generated output's media facts. It is absent for older tasks and non-video artifacts. Values are server-observed but best-effort: `duration` comes from the container, `video_duration` currently mirrors it because the output is not fully decoded, and consumers still validate against their own constraints.
-  - These are additive, optional response fields. No endpoint, authentication, billing or existing response shape changes; clients that ignore unknown fields need no update.
-
-  ### Links
-
-  - [File upload contract](/en/api-reference/file-series/upload-stream)
-  - [Creation artifacts](/en/api-reference/account/influencer/get-artifacts)
 
 </Update>
 

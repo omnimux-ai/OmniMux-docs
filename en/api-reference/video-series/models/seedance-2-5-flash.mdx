@@ -27,8 +27,8 @@ api: "POST https://api.omnimux.ai/v1/video/generations"
 | `first_frame` | First-frame image-to-video |
 | `first_last_frame` | First and last frame interpolation |
 | `video_multi_ref` | Multimodal reference-to-video (up to 10 images, 5 videos, 5 audios) |
-| `video_edit` | Video editing (`default` group only) |
-| `video_extend` | Video extension (`default` group only) |
+| `video_edit` | Video editing (`default` group only, up to 5 source videos totaling ≤ 30s, `duration: -1`, `adaptive` aspect ratio) |
+| `video_extend` | Video extension (`default` group only, up to 5 source videos totaling ≤ 30s, `adaptive` aspect ratio) |
 
 ## Endpoint
 

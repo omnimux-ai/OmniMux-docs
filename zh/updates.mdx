@@ -9,6 +9,25 @@ rss: true
 
 分页：**第 1 页** · [第 2 页](/zh/updates/page-2) · [第 3 页](/zh/updates/page-3)
 
+<a id="2026-12-31-seedance-2-6-flash-480p"></a>
+
+<Update label="2026 年 12 月 31 日" tags={["能力更新", "视频"]} rss={{ title: "Seedance 2.6 Flash 新增 480p、自动时长、自适应画幅与 5 段视频编辑/延长" }}>
+
+  ## Seedance 2.6 Flash 功能更新
+
+  - **新增 480p 分辨率：** 支持 `resolution: "480p"` 用于样片与运镜测试。经济档 `seedance-2-6-flash-480p`（`auto` 自动路由）为 `$0.036/秒`；标准档 `default` 无参考视频为 `$0.10/秒`（`720p` `$0.20/秒`、`1080p` `$0.40/秒`）。
+  - **自动时长与自适应画幅（仅 `default` 分组）：** 文生视频（`text_to_video`）与参考生视频（`video_multi_ref`）现支持 `duration: -1` 与 `aspect_ratio: "adaptive"`；经济档仍需指定 4 至 30 整数秒数与固定比例。
+  - **多段源视频编辑与延长：** `seedance-2-6-flash` 与 `seedance-2-5-flash` 在 `default` 分组下的 `video_edit` 与 `video_extend` 支持最多输入 5 段源视频，总时长不超过 30 秒。
+  - **视频延长返回变更：** `video_extend` 现仅返回新生成的片段，请自行与原视频拼接。
+  - **含参考视频计费（`default` 分组）：** 提交时按保守上限预扣，完工后按实际用量结算并退还差额。
+
+  ### 链接
+
+  - [Seedance 2.6 Flash 文档](/zh/api-reference/video-series/models/seedance-2-6-flash)
+  - [Seedance 2.5 Flash 文档](/zh/api-reference/video-series/models/seedance-2-5-flash)
+
+</Update>
+
 <a id="2026-12-30-omnihuman-2-0"></a>
 
 <Update label="2026 年 12 月 30 日" tags={["新模型", "视频"]} rss={{ title: "ByteDance OmniHuman 2.0（omnihuman-2-0）数字人口播视频模型上线" }}>
@@ -1116,23 +1135,6 @@ rss: true
 
   - [复刻拆解接口](/zh/api-reference/account/influencer/recreate-analyze)
   - [创建角色视频](/zh/api-reference/account/influencer/create-video)
-
-</Update>
-
-<a id="2026-10-19-influencer-video-metadata-echo"></a>
-
-<Update label="2026 年 10 月 19 日" tags={["能力更新", "视频", "平台"]} rss={{ title: "上传与成品响应新增可选视频元数据" }}>
-
-  已于 2026 年 10 月 19 日生效。
-
-  - 使用 `purpose=influencer_reference_video` 时，`POST /api/v1/files/upload/confirm` 与 `POST /api/v1/files/upload/stream` 的响应 `data` 现在可包含可选的 `video_metadata` 对象，回显浏览器在申请凭证或表单上传时声明的九个字段。普通上传，以及在该字段出现之前已记录的文件，都不包含；它仍是客户端提交的声明，不是服务器已核验的媒体事实。
-  - 任务成品投影中的视频项，包括 `GET /api/task/self?...&with_artifacts=true` 与创作任务/成品明细接口，在服务器已记录生成成品媒体信息时可包含可选的 `video_metadata` 对象。历史任务和非视频成品不包含。数值由服务器观测但为尽力而为：`duration` 取自容器，`video_duration` 因未完整解码当前与它相同，调用方仍须按自己的约束校验。
-  - 以上均为可选的新增响应字段：不新增接口，不改变鉴权、计费或既有响应结构，忽略未知字段的客户端无需调整。
-
-  ### 链接
-
-  - [文件上传契约](/zh/api-reference/file-series/upload-stream)
-  - [创作成品](/zh/api-reference/account/influencer/get-artifacts)
 
 </Update>
 
