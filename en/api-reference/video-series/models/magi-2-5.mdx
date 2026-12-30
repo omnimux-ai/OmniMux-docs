@@ -1,0 +1,142 @@
+---
+title: "MAGI-2.5 Video Generation API: 1080p Multimodal Reference"
+sidebarTitle: "MAGI-2.5 Video Generation"
+description: "Call Sand AI MAGI-2.5 Video Generation API (magi-2-5) via POST /v1/video/generations for native 1080p audio-synced clips, 4-30s duration, auto aspect ratio, and up to 50 images, 10 videos, and 10 audio references."
+api: "POST https://api.omnimux.ai/v1/video/generations"
+---
+
+- Create: `POST /v1/video/generations` with `model` set to `magi-2-5`
+- Async: poll [Video task](/en/api-reference/tasks/video-task) with the returned `task_id`
+- Native 1080p audio-video synthesis supporting integer 4-30 second durations, `auto` aspect ratio, and expanded multimodal references (up to 50 images, 10 videos, and 10 audio clips)
+- Persist result URLs promptly (upstream links may expire)
+
+## Identity
+
+| Field | Value |
+| --- | --- |
+| Series | Video series |
+| Brand | Sand AI |
+| model | `magi-2-5` |
+
+## Supported Modes
+
+| Mode (`operation`) | Description |
+| --- | --- |
+| `text_to_video` | Text-to-video (`prompt` required) |
+| `first_frame` | First-frame image-to-video (1 reference image, `prompt` required) |
+| `first_last_frame` | First and last frame interpolation (2 reference images, `prompt` required) |
+| `video_multi_ref` | Multimodal reference-to-video (up to 50 images, 10 videos, and 10 audio clips, `prompt` required) |
+
+Standalone `video_edit` and `video_extend` operations are not enabled in this release.
+
+## Endpoint
+
+| Method | Path |
+| --- | --- |
+| `POST` | `/v1/video/generations` |
+| `GET` | `/v1/video/generations/{task_id}` |
+
+Base URL: `https://api.omnimux.ai`
+
+## Authorizations
+
+| Name | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `Authorization` | header | string | yes | `Bearer sk-...` (API key) |
+
+## Body
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Must be `magi-2-5` |
+| `prompt` | string | yes | Required across all modes; up to 20,000 Unicode characters and 60,000 bytes |
+| `duration` | integer | no | Output duration in seconds (integer 4-30; `-1` auto duration is not supported) |
+| `resolution` | string | no | Resolution, `1080p` only (default `1080p`) |
+| `aspect_ratio` | string | no | Aspect ratio: `auto`, `16:9`, `9:16`, `1:1`, `4:3`, `3:4`, or `21:9` (default `auto`) |
+| `generate_audio` | boolean | no | Whether to generate synchronized audio (included at no extra charge) |
+| `image_urls` | array | no | Reference image HTTPS URLs (1 for first frame, 2 for first-last frame, up to 50 for multi-ref) |
+| `video_urls` | array | no | Reference video HTTPS URLs (up to 10 clips for multi-ref) |
+| `audio_urls` | array | no | Reference audio HTTPS URLs (up to 10 clips for multi-ref) |
+
+Unsupported fields including `seed`, `output_format`, `watermark`, `return_last_frame`, `omni_reference_task_type`, `generation_type`, `tools`, `draft`, `draft_task_id`, `file_url`, and `link_url` are rejected with HTTP `400`.
+
+## Billing
+
+- **Without reference videos:** billed per output second at the `1080p` base rate of `$0.12/s` (synchronized audio included at no extra charge).
+- **With reference videos:** input reference video duration is billed in addition to output duration. Requests pre-authorize up to the 30s input cap at submission (`$2.25 + seconds * $0.12` at base `1.0x` group ratio) and settle against actual usage upon completion, refunding any unused balance.
+- Final quotes reflect account group and membership multipliers. Check [OmniMux Pricing](https://omnimux.ai/pricing) before submission.
+
+## Response
+
+### 200 (create)
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `task_id` | string | Task id for polling |
+| `status` | string | e.g. `pending` / `processing` / `completed` |
+
+See [Video task](/en/api-reference/tasks/video-task). Errors: right rail and [Error codes](/en/faqs/connection-usage).
+
+<Panel>
+
+<RequestExample>
+
+```bash cURL
+curl --request POST \
+  --url https://api.omnimux.ai/v1/video/generations \
+  --header 'Authorization: Bearer <token>' \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "model": "magi-2-5",
+  "prompt": "A sunlit mountain lake with gentle ripples at dawn, cinematic camera pan",
+  "duration": 4,
+  "resolution": "1080p",
+  "aspect_ratio": "16:9",
+  "generate_audio": true
+}'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "task_id": "task_01HXYZABCDEF",
+  "status": "queued"
+}
+```
+
+```json 400
+{ "error": { "message": "Invalid request", "type": "invalid_request_error", "code": "bad_request" } }
+```
+
+```json 401
+{ "error": { "message": "Invalid token", "type": "authentication_error", "code": "unauthorized" } }
+```
+
+```json 402
+{
+  "error": {
+    "message": "Insufficient quota. Please top up your account.",
+    "type": "insufficient_quota",
+    "code": "insufficient_quota"
+  }
+}
+```
+
+```json 403
+{ "error": { "message": "Forbidden", "type": "permission_error", "code": "forbidden" } }
+```
+
+```json 429
+{ "error": { "message": "Rate limit exceeded", "type": "rate_limit_error", "code": "rate_limit_exceeded" } }
+```
+
+```json 500
+{ "error": { "message": "Internal server error", "type": "server_error", "code": "internal_error" } }
+```
+
+</ResponseExample>
+
+</Panel>

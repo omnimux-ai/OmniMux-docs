@@ -9,6 +9,26 @@ Stay up to date with OmniMux gateway model launches and platform changes. The fu
 
 Pages: **Page 1** · [Page 2](/en/updates/page-2) · [Page 3](/en/updates/page-3)
 
+<a id="2026-12-30-magi-2-5"></a>
+
+<Update label="December 30, 2026" tags={["New models", "Video"]} rss={{ title: "Sand AI MAGI-2.5 (magi-2-5) Multimodal Video Model Available" }}>
+
+  ## MAGI-2.5
+
+  **Sand AI MAGI-2.5 (`magi-2-5`)** is now available on OmniMux via `POST /v1/video/generations`.
+
+  ### New model
+
+  - **Model ID:** `magi-2-5`
+  - **API:** `POST /v1/video/generations` and `GET /v1/video/generations/{task_id}`
+  - **Highlights:** Native 1080p audio-video synthesis, integer 4-30s durations (`-1` not supported), `auto` plus 6 explicit aspect ratios (`16:9`, `9:16`, `1:1`, `4:3`, `3:4`, `21:9`), `prompt` required up to 20,000 characters / 60,000 bytes, and up to 50 images, 10 videos, and 10 audio references. Requests without reference videos bill `$0.12/s` base; requests with reference videos pre-authorize up to the 30s input cap and settle against actual usage on completion.
+
+  ### Links
+
+  - [MAGI-2.5 Video Generation Reference](/en/api-reference/video-series/models/magi-2-5)
+
+</Update>
+
 <a id="2026-12-28-flagship-text-models"></a>
 
 <Update label="December 28, 2026" tags={["New models", "Text"]} rss={{ title: "Eight flagship text models now available" }}>
@@ -1109,25 +1129,6 @@ Pages: **Page 1** · [Page 2](/en/updates/page-2) · [Page 3](/en/updates/page-3
   ### Links
 
   - [Reference-video upload rules](/en/api-reference/file-series/upload-stream)
-
-</Update>
-
-<a id="2026-10-18-public-page-search-settings"></a>
-
-<Update label="October 18, 2026" tags={["Platform"]} rss={{ title: "Public page search settings and sitemap scope" }}>
-
-  ## Public page search settings and sitemap scope
-
-  The homepage (`/`), pricing (`/pricing`), and about page (`/about`) each provide their own canonical address, title, and corresponding readable content.
-
-  Application pages, including the character workspace (`/influencer`), use `noindex` and are excluded from the website sitemap. The sitemap contains only `/`, `/pricing`, `/about`, `/privacy`, and `/terms`.
-
-  These page settings do not establish that Google has indexed the pages, selected their canonical addresses, or changed brand-name corrections.
-
-  ### Links
-
-  - [Website](https://omnimux.ai/)
-  - [Product guide](/en)
 
 </Update>
 

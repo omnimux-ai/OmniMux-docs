@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "2026-12-30-magi-2-5",
+  "published_at": "2026-12-30",
+  "rank": 1,
+  "type": "model_launch",
+  "modality": [
+    "video"
+  ],
+  "title": {
+    "en": "Sand AI MAGI-2.5 (magi-2-5) Multimodal Video Model Available",
+    "zh": "Sand AI MAGI-2.5（magi-2-5）多模态视频模型上线"
+  },
+  "summary": {
+    "en": "Sand AI MAGI-2.5 (magi-2-5) is now live on POST /v1/video/generations with native 1080p audio-video synthesis, 4-30s durations, auto aspect ratio, expanded multimodal references (50 images, 10 videos, 10 audio clips), and separate video-reference settlement.",
+    "zh": "Sand AI MAGI-2.5（magi-2-5）现已上线 POST /v1/video/generations，支持原生 1080p 同步音画输出、4 至 30 秒时长、auto 比例、扩展多模态参考（50 图 / 10 视频 / 10 音频）及含视频参考独立结算档位。"
+  },
+  "models": [
+    "magi-2-5"
+  ],
+  "tags": [
+    "video",
+    "sand-ai",
+    "magi-2-5"
+  ],
+  "links": [
+    {
+      "label": {
+        "en": "MAGI-2.5 Video Generation Reference",
+        "zh": "MAGI-2.5 视频生成文档"
+      },
+      "href": {
+        "en": "/en/api-reference/video-series/models/magi-2-5",
+        "zh": "/zh/api-reference/video-series/models/magi-2-5"
+      }
+    }
+  ],
+  "body": {
+    "en": "## MAGI-2.5\n\n**Sand AI MAGI-2.5 (`magi-2-5`)** is now available on OmniMux via `POST /v1/video/generations`.\n\n### New model\n\n- **Model ID:** `magi-2-5`\n- **API:** `POST /v1/video/generations` and `GET /v1/video/generations/{task_id}`\n- **Highlights:** Native 1080p audio-video synthesis, integer 4-30s durations (`-1` not supported), `auto` plus 6 explicit aspect ratios (`16:9`, `9:16`, `1:1`, `4:3`, `3:4`, `21:9`), `prompt` required up to 20,000 characters / 60,000 bytes, and up to 50 images, 10 videos, and 10 audio references. Requests without reference videos bill `$0.12/s` base; requests with reference videos pre-authorize up to the 30s input cap and settle against actual usage on completion.",
+    "zh": "## MAGI-2.5\n\n**Sand AI MAGI-2.5（`magi-2-5`）** 现已正式上线 OmniMux `POST /v1/video/generations`。\n\n### 新模型特性\n\n- **模型标识：** `magi-2-5`\n- **接口路径：** `POST /v1/video/generations` 与 `GET /v1/video/generations/{task_id}`\n- **核心能力：** 原生 1080p 同步音画输出（含音频不另加价），支持 4 至 30 秒整数时长（不支持 `-1`）、`auto` 加 6 种显式比例（`16:9`、`9:16`、`1:1`、`4:3`、`3:4`、`21:9`），提示词必填且上限 20000 字符 / 60000 字节，多模态参考上限提升至 50 张图片、10 段视频、10 段音频。无视频参考基准 `$0.12/秒`；含视频参考按 30 秒输入上限预扣并在终态按实际用量结算退差。"
+  }
+}

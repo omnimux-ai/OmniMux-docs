@@ -282,7 +282,8 @@
                   {
                     "group": "Sand AI",
                     "pages": [
-                      "en/api-reference/video-series/models/magi-2"
+                      "en/api-reference/video-series/models/magi-2",
+                      "en/api-reference/video-series/models/magi-2-5"
                     ],
                     "icon": "video"
                   },
@@ -854,7 +855,8 @@
                   {
                     "group": "Sand AI",
                     "pages": [
-                      "zh/api-reference/video-series/models/magi-2"
+                      "zh/api-reference/video-series/models/magi-2",
+                      "zh/api-reference/video-series/models/magi-2-5"
                     ],
                     "icon": "video"
                   },
