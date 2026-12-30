@@ -1,0 +1,131 @@
+---
+title: "OmniHuman 2.0 Digital Human Video API"
+sidebarTitle: "OmniHuman 2.0 Digital Human"
+description: "Call ByteDance OmniHuman 2.0 (omnihuman-2-0) via POST /v1/video/generations with 1 portrait image and 1 MP3/WAV audio clip (4-300 seconds), plus an optional prompt for gestures, scene, or camera motion."
+api: "POST https://api.omnimux.ai/v1/video/generations"
+---
+
+- Create: `POST /v1/video/generations` with `model` set to `omnihuman-2-0` (alias `omnihuman-2.0` accepted)
+- Async: poll [Video task](/en/api-reference/tasks/video-task) with the returned `task_id`
+- Submit 1 clear front-facing portrait image and 1 MP3/WAV audio clip (4-300 seconds, up to 15 MiB) in a single request
+- Output resolution and framing follow the input image, and duration follows the audio; persist result URLs promptly (upstream links may expire)
+
+## Identity
+
+| Field | Value |
+| --- | --- |
+| Series | Video series |
+| Brand | ByteDance |
+| model | `omnihuman-2-0` |
+
+## Supported Modes
+
+| Mode (`operation`) | Description |
+| --- | --- |
+| `digital_human` | Audio-driven talking avatar (1 portrait image + 1 MP3/WAV audio clip of 4-300s, optional prompt) |
+
+## Endpoint
+
+| Method | Path |
+| --- | --- |
+| `POST` | `/v1/video/generations` |
+| `GET` | `/v1/video/generations/{task_id}` |
+
+Base URL: `https://api.omnimux.ai`
+
+## Authorizations
+
+| Name | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `Authorization` | header | string | yes | `Bearer sk-...` (API key) |
+
+## Body
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Must be `omnihuman-2-0` (alias `omnihuman-2.0` accepted) |
+| `image_urls` | array | yes | Exactly 1 public HTTPS portrait image URL (aliases `images`, `image_url`, and `image` accepted; do not mix aliases) |
+| `audio_url` | string | yes | Exactly 1 public HTTPS MP3 or WAV audio URL (4-300 seconds, up to 15 MiB; alias `audios` also accepted by the console; do not mix aliases) |
+| `prompt` | string | no | Optional text prompt for gestures, scene, or camera motion (supports Chinese, English, Japanese, Korean, Spanish, and Indonesian) |
+| `callback_url` | string | no | Optional HTTPS callback URL (up to 2,048 characters) |
+
+Unsupported fields including `duration`, `seconds`, `resolution`, `quality`, `aspect_ratio`, `size`, `audio_urls`, `mask_url`, `subject_check`, `auto_mask`, `pe_fast_mode`, `model_params`, `video_urls`, `image_with_roles`, `image_start`, `image_end`, `seed`, `generate_audio`, `audio`, `output_format`, and `watermark` are rejected with HTTP `400`.
+
+## Billing
+
+- **Actual output duration billing:** rounded up to the nearest `0.1` second at `$0.11/s` (no resolution or mode tiers).
+- **Pre-authorization and refund settlement:** the gateway probes audio duration before dispatch, reserves `ceil(audio duration) + 1` second at submission, settles against actual generated video duration on completion, and refunds any unused balance. Failed tasks are fully refunded.
+- Final charges reflect account group and membership multipliers. Check [OmniMux Pricing](https://omnimux.ai/pricing) before submission.
+
+## Response
+
+### 200 (create)
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `task_id` | string | Task id for polling |
+| `status` | string | e.g. `pending` / `processing` / `completed` |
+
+See [Video task](/en/api-reference/tasks/video-task). Errors: right rail and [Error codes](/en/faqs/connection-usage).
+
+<Panel>
+
+<RequestExample>
+
+```bash cURL
+curl --request POST \
+  --url https://api.omnimux.ai/v1/video/generations \
+  --header 'Authorization: Bearer <token>' \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "model": "omnihuman-2-0",
+  "image_urls": ["https://example.com/portrait.jpg"],
+  "audio_url": "https://example.com/speech.mp3",
+  "prompt": "The presenter speaks naturally to the camera with subtle hand gestures while the camera slowly pushes in."
+}'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "task_id": "task_01HXYZABCDEF",
+  "status": "queued"
+}
+```
+
+```json 400
+{ "error": { "message": "Invalid request", "type": "invalid_request_error", "code": "bad_request" } }
+```
+
+```json 401
+{ "error": { "message": "Invalid token", "type": "authentication_error", "code": "unauthorized" } }
+```
+
+```json 402
+{
+  "error": {
+    "message": "Insufficient quota. Please top up your account.",
+    "type": "insufficient_quota",
+    "code": "insufficient_quota"
+  }
+}
+```
+
+```json 403
+{ "error": { "message": "Forbidden", "type": "permission_error", "code": "forbidden" } }
+```
+
+```json 429
+{ "error": { "message": "Rate limit exceeded", "type": "rate_limit_error", "code": "rate_limit_exceeded" } }
+```
+
+```json 500
+{ "error": { "message": "Internal server error", "type": "server_error", "code": "internal_error" } }
+```
+
+</ResponseExample>
+
+</Panel>
