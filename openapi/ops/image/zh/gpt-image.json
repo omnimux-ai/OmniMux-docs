@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "GPT Image 图像生成",
-    "version": "2.6.0"
+    "version": "2.6.1"
   },
   "servers": [
     {
@@ -14,7 +14,7 @@
       "post": {
         "summary": "GPT Image 图像生成",
         "operationId": "generateGPTImage",
-        "description": "GPT Image 2.6 异步图像生成与多参考图编辑接口规范及定价说明。",
+        "description": "GPT Image 2.6 系列（gpt-image-2.6、gpt-image-2.6-flare、gpt-image-2.6-sunburst）异步图像生成与多参考图编辑接口规范及定价说明。",
         "security": [
           {
             "BearerAuth": []
@@ -27,7 +27,7 @@
               "schema": {
                 "oneOf": [
                   {
-                    "title": "GPT Image 2.6（标准路线）",
+                    "title": "GPT Image 2.6（统一兼容入口）",
                     "type": "object",
                     "required": [
                       "model",
@@ -48,15 +48,6 @@
                         "maxLength": 32000,
                         "description": "必填，非空图像生成或编辑提示词，不超过 32000 个 Unicode 字符（全空白无效）。"
                       },
-                      "version": {
-                        "type": "string",
-                        "enum": [
-                          "flare",
-                          "sunburst"
-                        ],
-                        "default": "flare",
-                        "description": "模型变体：flare（默认，侧重生成速度）或 sunburst（侧重精细构图与多轮编辑一致性）。两者定价与参数约束一致。"
-                      },
                       "resolution": {
                         "type": "string",
                         "enum": [
@@ -65,7 +56,7 @@
                           "4K"
                         ],
                         "default": "1K",
-                        "description": "输出分辨率档位：1K（默认，$0.011/张）、2K（$0.039/张）或 4K（$0.052/张）；大小写均可。"
+                        "description": "输出分辨率档位：1K（默认，$0.011/张）、2K（$0.039/张）或 4K（$0.052/张）；大小写均可。经济分组 gpt-image-2.6-eco 按 0.65x 计费（1K $0.00715 / 2K $0.02535 / 4K $0.0338）。"
                       },
                       "size": {
                         "type": "string",
@@ -140,6 +131,449 @@
                         ],
                         "default": 1,
                         "description": "单次生成张数：仅支持 1（省略默认 1，n 大于 1 返回 HTTP 400）。"
+                      },
+                      "version": {
+                        "type": "string",
+                        "enum": [
+                          "flare",
+                          "sunburst"
+                        ],
+                        "default": "flare",
+                        "description": "模型变体：flare（默认，侧重生成速度）或 sunburst（侧重精细构图与多轮编辑一致性）。两者定价与参数约束一致。"
+                      },
+                      "image_urls": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "description": "参考图输入：JPEG、PNG 或 WebP，单张最多 20 MiB（20971520 字节）；支持公网 HTTP(S) URL 或纯 Base64 Data URL（data:image/png;base64,...、data:image/jpeg;base64,...、data:image/webp;base64,...）。所有参考图字段合计 0 到 16 张；优先使用 image_urls，兼容 image、images、input_image、input_images、input_reference。暂不接受 GIF / BMP 参考图、文件上传或 multipart 表单。"
+                          },
+                          {
+                            "type": "array",
+                            "maxItems": 16,
+                            "items": {
+                              "type": "string",
+                              "description": "参考图输入：JPEG、PNG 或 WebP，单张最多 20 MiB（20971520 字节）；支持公网 HTTP(S) URL 或纯 Base64 Data URL（data:image/png;base64,...、data:image/jpeg;base64,...、data:image/webp;base64,...）。所有参考图字段合计 0 到 16 张；优先使用 image_urls，兼容 image、images、input_image、input_images、input_reference。暂不接受 GIF / BMP 参考图、文件上传或 multipart 表单。"
+                            }
+                          }
+                        ],
+                        "description": "参考图输入：JPEG、PNG 或 WebP，单张最多 20 MiB（20971520 字节）；支持公网 HTTP(S) URL 或纯 Base64 Data URL（data:image/png;base64,...、data:image/jpeg;base64,...、data:image/webp;base64,...）。所有参考图字段合计 0 到 16 张；优先使用 image_urls，兼容 image、images、input_image、input_images、input_reference。暂不接受 GIF / BMP 参考图、文件上传或 multipart 表单。"
+                      },
+                      "image": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "description": "参考图输入：JPEG、PNG 或 WebP，单张最多 20 MiB（20971520 字节）；支持公网 HTTP(S) URL 或纯 Base64 Data URL（data:image/png;base64,...、data:image/jpeg;base64,...、data:image/webp;base64,...）。所有参考图字段合计 0 到 16 张；优先使用 image_urls，兼容 image、images、input_image、input_images、input_reference。暂不接受 GIF / BMP 参考图、文件上传或 multipart 表单。"
+                          },
+                          {
+                            "type": "array",
+                            "maxItems": 16,
+                            "items": {
+                              "type": "string",
+                              "description": "参考图输入：JPEG、PNG 或 WebP，单张最多 20 MiB（20971520 字节）；支持公网 HTTP(S) URL 或纯 Base64 Data URL（data:image/png;base64,...、data:image/jpeg;base64,...、data:image/webp;base64,...）。所有参考图字段合计 0 到 16 张；优先使用 image_urls，兼容 image、images、input_image、input_images、input_reference。暂不接受 GIF / BMP 参考图、文件上传或 multipart 表单。"
+                            }
+                          }
+                        ],
+                        "description": "参考图输入：JPEG、PNG 或 WebP，单张最多 20 MiB（20971520 字节）；支持公网 HTTP(S) URL 或纯 Base64 Data URL（data:image/png;base64,...、data:image/jpeg;base64,...、data:image/webp;base64,...）。所有参考图字段合计 0 到 16 张；优先使用 image_urls，兼容 image、images、input_image、input_images、input_reference。暂不接受 GIF / BMP 参考图、文件上传或 multipart 表单。"
+                      },
+                      "images": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "description": "参考图输入：JPEG、PNG 或 WebP，单张最多 20 MiB（20971520 字节）；支持公网 HTTP(S) URL 或纯 Base64 Data URL（data:image/png;base64,...、data:image/jpeg;base64,...、data:image/webp;base64,...）。所有参考图字段合计 0 到 16 张；优先使用 image_urls，兼容 image、images、input_image、input_images、input_reference。暂不接受 GIF / BMP 参考图、文件上传或 multipart 表单。"
+                          },
+                          {
+                            "type": "array",
+                            "maxItems": 16,
+                            "items": {
+                              "type": "string",
+                              "description": "参考图输入：JPEG、PNG 或 WebP，单张最多 20 MiB（20971520 字节）；支持公网 HTTP(S) URL 或纯 Base64 Data URL（data:image/png;base64,...、data:image/jpeg;base64,...、data:image/webp;base64,...）。所有参考图字段合计 0 到 16 张；优先使用 image_urls，兼容 image、images、input_image、input_images、input_reference。暂不接受 GIF / BMP 参考图、文件上传或 multipart 表单。"
+                            }
+                          }
+                        ],
+                        "description": "参考图输入：JPEG、PNG 或 WebP，单张最多 20 MiB（20971520 字节）；支持公网 HTTP(S) URL 或纯 Base64 Data URL（data:image/png;base64,...、data:image/jpeg;base64,...、data:image/webp;base64,...）。所有参考图字段合计 0 到 16 张；优先使用 image_urls，兼容 image、images、input_image、input_images、input_reference。暂不接受 GIF / BMP 参考图、文件上传或 multipart 表单。"
+                      },
+                      "input_image": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "description": "参考图输入：JPEG、PNG 或 WebP，单张最多 20 MiB（20971520 字节）；支持公网 HTTP(S) URL 或纯 Base64 Data URL（data:image/png;base64,...、data:image/jpeg;base64,...、data:image/webp;base64,...）。所有参考图字段合计 0 到 16 张；优先使用 image_urls，兼容 image、images、input_image、input_images、input_reference。暂不接受 GIF / BMP 参考图、文件上传或 multipart 表单。"
+                          },
+                          {
+                            "type": "array",
+                            "maxItems": 16,
+                            "items": {
+                              "type": "string",
+                              "description": "参考图输入：JPEG、PNG 或 WebP，单张最多 20 MiB（20971520 字节）；支持公网 HTTP(S) URL 或纯 Base64 Data URL（data:image/png;base64,...、data:image/jpeg;base64,...、data:image/webp;base64,...）。所有参考图字段合计 0 到 16 张；优先使用 image_urls，兼容 image、images、input_image、input_images、input_reference。暂不接受 GIF / BMP 参考图、文件上传或 multipart 表单。"
+                            }
+                          }
+                        ],
+                        "description": "参考图输入：JPEG、PNG 或 WebP，单张最多 20 MiB（20971520 字节）；支持公网 HTTP(S) URL 或纯 Base64 Data URL（data:image/png;base64,...、data:image/jpeg;base64,...、data:image/webp;base64,...）。所有参考图字段合计 0 到 16 张；优先使用 image_urls，兼容 image、images、input_image、input_images、input_reference。暂不接受 GIF / BMP 参考图、文件上传或 multipart 表单。"
+                      },
+                      "input_images": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "description": "参考图输入：JPEG、PNG 或 WebP，单张最多 20 MiB（20971520 字节）；支持公网 HTTP(S) URL 或纯 Base64 Data URL（data:image/png;base64,...、data:image/jpeg;base64,...、data:image/webp;base64,...）。所有参考图字段合计 0 到 16 张；优先使用 image_urls，兼容 image、images、input_image、input_images、input_reference。暂不接受 GIF / BMP 参考图、文件上传或 multipart 表单。"
+                          },
+                          {
+                            "type": "array",
+                            "maxItems": 16,
+                            "items": {
+                              "type": "string",
+                              "description": "参考图输入：JPEG、PNG 或 WebP，单张最多 20 MiB（20971520 字节）；支持公网 HTTP(S) URL 或纯 Base64 Data URL（data:image/png;base64,...、data:image/jpeg;base64,...、data:image/webp;base64,...）。所有参考图字段合计 0 到 16 张；优先使用 image_urls，兼容 image、images、input_image、input_images、input_reference。暂不接受 GIF / BMP 参考图、文件上传或 multipart 表单。"
+                            }
+                          }
+                        ],
+                        "description": "参考图输入：JPEG、PNG 或 WebP，单张最多 20 MiB（20971520 字节）；支持公网 HTTP(S) URL 或纯 Base64 Data URL（data:image/png;base64,...、data:image/jpeg;base64,...、data:image/webp;base64,...）。所有参考图字段合计 0 到 16 张；优先使用 image_urls，兼容 image、images、input_image、input_images、input_reference。暂不接受 GIF / BMP 参考图、文件上传或 multipart 表单。"
+                      },
+                      "input_reference": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "description": "参考图输入：JPEG、PNG 或 WebP，单张最多 20 MiB（20971520 字节）；支持公网 HTTP(S) URL 或纯 Base64 Data URL（data:image/png;base64,...、data:image/jpeg;base64,...、data:image/webp;base64,...）。所有参考图字段合计 0 到 16 张；优先使用 image_urls，兼容 image、images、input_image、input_images、input_reference。暂不接受 GIF / BMP 参考图、文件上传或 multipart 表单。"
+                          },
+                          {
+                            "type": "array",
+                            "maxItems": 16,
+                            "items": {
+                              "type": "string",
+                              "description": "参考图输入：JPEG、PNG 或 WebP，单张最多 20 MiB（20971520 字节）；支持公网 HTTP(S) URL 或纯 Base64 Data URL（data:image/png;base64,...、data:image/jpeg;base64,...、data:image/webp;base64,...）。所有参考图字段合计 0 到 16 张；优先使用 image_urls，兼容 image、images、input_image、input_images、input_reference。暂不接受 GIF / BMP 参考图、文件上传或 multipart 表单。"
+                            }
+                          }
+                        ],
+                        "description": "参考图输入：JPEG、PNG 或 WebP，单张最多 20 MiB（20971520 字节）；支持公网 HTTP(S) URL 或纯 Base64 Data URL（data:image/png;base64,...、data:image/jpeg;base64,...、data:image/webp;base64,...）。所有参考图字段合计 0 到 16 张；优先使用 image_urls，兼容 image、images、input_image、input_images、input_reference。暂不接受 GIF / BMP 参考图、文件上传或 multipart 表单。"
+                      }
+                    }
+                  },
+                  {
+                    "title": "GPT Image 2.6 Flare（独立锁定 Flare）",
+                    "type": "object",
+                    "required": [
+                      "model",
+                      "prompt"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "model": {
+                        "type": "string",
+                        "enum": [
+                          "gpt-image-2.6-flare"
+                        ],
+                        "default": "gpt-image-2.6-flare"
+                      },
+                      "prompt": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 32000,
+                        "description": "必填，非空图像生成或编辑提示词，不超过 32000 个 Unicode 字符（全空白无效）。"
+                      },
+                      "resolution": {
+                        "type": "string",
+                        "enum": [
+                          "1K",
+                          "2K",
+                          "4K"
+                        ],
+                        "default": "1K",
+                        "description": "输出分辨率档位：1K（默认，$0.011/张）、2K（$0.039/张）或 4K（$0.052/张）；大小写均可。经济分组 gpt-image-2.6-eco 按 0.65x 计费（1K $0.00715 / 2K $0.02535 / 4K $0.0338）。"
+                      },
+                      "size": {
+                        "type": "string",
+                        "enum": [
+                          "auto",
+                          "1:1",
+                          "3:2",
+                          "2:3",
+                          "4:3",
+                          "3:4",
+                          "5:4",
+                          "4:5",
+                          "16:9",
+                          "9:16",
+                          "21:9"
+                        ],
+                        "default": "auto",
+                        "description": "输出画幅比例：支持 auto 或 10 种比例（1:1、3:2、2:3、4:3、3:4、5:4、4:5、16:9、9:16、21:9），默认 auto（文生图使用 1:1，参考图编辑匹配首图最近比例）。size 与 aspect_ratio 同时传入时必须一致；不接受像素宽高字符串（如 1024x1024）或 1:2 / 2:1 / 9:21 / 3:1 / 1:3。"
+                      },
+                      "aspect_ratio": {
+                        "type": "string",
+                        "enum": [
+                          "auto",
+                          "1:1",
+                          "3:2",
+                          "2:3",
+                          "4:3",
+                          "3:4",
+                          "5:4",
+                          "4:5",
+                          "16:9",
+                          "9:16",
+                          "21:9"
+                        ],
+                        "description": "输出画幅比例：支持 auto 或 10 种比例（1:1、3:2、2:3、4:3、3:4、5:4、4:5、16:9、9:16、21:9），默认 auto（文生图使用 1:1，参考图编辑匹配首图最近比例）。size 与 aspect_ratio 同时传入时必须一致；不接受像素宽高字符串（如 1024x1024）或 1:2 / 2:1 / 9:21 / 3:1 / 1:3。"
+                      },
+                      "quality": {
+                        "type": "string",
+                        "enum": [
+                          "auto",
+                          "low",
+                          "medium",
+                          "high",
+                          "xhigh",
+                          "max"
+                        ],
+                        "description": "画质档位：auto、low、medium、high、xhigh、max；省略时由模型自动选择。不改变按张单价。"
+                      },
+                      "complexity": {
+                        "type": "string",
+                        "enum": [
+                          "low",
+                          "medium",
+                          "high"
+                        ],
+                        "description": "画面规划复杂度：low、medium、high。不改变按张单价。"
+                      },
+                      "output_format": {
+                        "type": "string",
+                        "enum": [
+                          "png",
+                          "jpeg",
+                          "webp"
+                        ],
+                        "default": "png",
+                        "description": "静图输出格式：png（默认）、jpeg（兼容 jpg 别名）或 webp；不改变单价。暂不支持 gif 与 svg。"
+                      },
+                      "n": {
+                        "type": "integer",
+                        "enum": [
+                          1
+                        ],
+                        "default": 1,
+                        "description": "单次生成张数：仅支持 1（省略默认 1，n 大于 1 返回 HTTP 400）。"
+                      },
+                      "version": {
+                        "type": "string",
+                        "enum": [
+                          "flare"
+                        ],
+                        "description": "可选，仅接受 flare；传入 sunburst 或其他值会在预扣费前返回 HTTP 400。"
+                      },
+                      "image_urls": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "description": "参考图输入：JPEG、PNG 或 WebP，单张最多 20 MiB（20971520 字节）；支持公网 HTTP(S) URL 或纯 Base64 Data URL（data:image/png;base64,...、data:image/jpeg;base64,...、data:image/webp;base64,...）。所有参考图字段合计 0 到 16 张；优先使用 image_urls，兼容 image、images、input_image、input_images、input_reference。暂不接受 GIF / BMP 参考图、文件上传或 multipart 表单。"
+                          },
+                          {
+                            "type": "array",
+                            "maxItems": 16,
+                            "items": {
+                              "type": "string",
+                              "description": "参考图输入：JPEG、PNG 或 WebP，单张最多 20 MiB（20971520 字节）；支持公网 HTTP(S) URL 或纯 Base64 Data URL（data:image/png;base64,...、data:image/jpeg;base64,...、data:image/webp;base64,...）。所有参考图字段合计 0 到 16 张；优先使用 image_urls，兼容 image、images、input_image、input_images、input_reference。暂不接受 GIF / BMP 参考图、文件上传或 multipart 表单。"
+                            }
+                          }
+                        ],
+                        "description": "参考图输入：JPEG、PNG 或 WebP，单张最多 20 MiB（20971520 字节）；支持公网 HTTP(S) URL 或纯 Base64 Data URL（data:image/png;base64,...、data:image/jpeg;base64,...、data:image/webp;base64,...）。所有参考图字段合计 0 到 16 张；优先使用 image_urls，兼容 image、images、input_image、input_images、input_reference。暂不接受 GIF / BMP 参考图、文件上传或 multipart 表单。"
+                      },
+                      "image": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "description": "参考图输入：JPEG、PNG 或 WebP，单张最多 20 MiB（20971520 字节）；支持公网 HTTP(S) URL 或纯 Base64 Data URL（data:image/png;base64,...、data:image/jpeg;base64,...、data:image/webp;base64,...）。所有参考图字段合计 0 到 16 张；优先使用 image_urls，兼容 image、images、input_image、input_images、input_reference。暂不接受 GIF / BMP 参考图、文件上传或 multipart 表单。"
+                          },
+                          {
+                            "type": "array",
+                            "maxItems": 16,
+                            "items": {
+                              "type": "string",
+                              "description": "参考图输入：JPEG、PNG 或 WebP，单张最多 20 MiB（20971520 字节）；支持公网 HTTP(S) URL 或纯 Base64 Data URL（data:image/png;base64,...、data:image/jpeg;base64,...、data:image/webp;base64,...）。所有参考图字段合计 0 到 16 张；优先使用 image_urls，兼容 image、images、input_image、input_images、input_reference。暂不接受 GIF / BMP 参考图、文件上传或 multipart 表单。"
+                            }
+                          }
+                        ],
+                        "description": "参考图输入：JPEG、PNG 或 WebP，单张最多 20 MiB（20971520 字节）；支持公网 HTTP(S) URL 或纯 Base64 Data URL（data:image/png;base64,...、data:image/jpeg;base64,...、data:image/webp;base64,...）。所有参考图字段合计 0 到 16 张；优先使用 image_urls，兼容 image、images、input_image、input_images、input_reference。暂不接受 GIF / BMP 参考图、文件上传或 multipart 表单。"
+                      },
+                      "images": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "description": "参考图输入：JPEG、PNG 或 WebP，单张最多 20 MiB（20971520 字节）；支持公网 HTTP(S) URL 或纯 Base64 Data URL（data:image/png;base64,...、data:image/jpeg;base64,...、data:image/webp;base64,...）。所有参考图字段合计 0 到 16 张；优先使用 image_urls，兼容 image、images、input_image、input_images、input_reference。暂不接受 GIF / BMP 参考图、文件上传或 multipart 表单。"
+                          },
+                          {
+                            "type": "array",
+                            "maxItems": 16,
+                            "items": {
+                              "type": "string",
+                              "description": "参考图输入：JPEG、PNG 或 WebP，单张最多 20 MiB（20971520 字节）；支持公网 HTTP(S) URL 或纯 Base64 Data URL（data:image/png;base64,...、data:image/jpeg;base64,...、data:image/webp;base64,...）。所有参考图字段合计 0 到 16 张；优先使用 image_urls，兼容 image、images、input_image、input_images、input_reference。暂不接受 GIF / BMP 参考图、文件上传或 multipart 表单。"
+                            }
+                          }
+                        ],
+                        "description": "参考图输入：JPEG、PNG 或 WebP，单张最多 20 MiB（20971520 字节）；支持公网 HTTP(S) URL 或纯 Base64 Data URL（data:image/png;base64,...、data:image/jpeg;base64,...、data:image/webp;base64,...）。所有参考图字段合计 0 到 16 张；优先使用 image_urls，兼容 image、images、input_image、input_images、input_reference。暂不接受 GIF / BMP 参考图、文件上传或 multipart 表单。"
+                      },
+                      "input_image": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "description": "参考图输入：JPEG、PNG 或 WebP，单张最多 20 MiB（20971520 字节）；支持公网 HTTP(S) URL 或纯 Base64 Data URL（data:image/png;base64,...、data:image/jpeg;base64,...、data:image/webp;base64,...）。所有参考图字段合计 0 到 16 张；优先使用 image_urls，兼容 image、images、input_image、input_images、input_reference。暂不接受 GIF / BMP 参考图、文件上传或 multipart 表单。"
+                          },
+                          {
+                            "type": "array",
+                            "maxItems": 16,
+                            "items": {
+                              "type": "string",
+                              "description": "参考图输入：JPEG、PNG 或 WebP，单张最多 20 MiB（20971520 字节）；支持公网 HTTP(S) URL 或纯 Base64 Data URL（data:image/png;base64,...、data:image/jpeg;base64,...、data:image/webp;base64,...）。所有参考图字段合计 0 到 16 张；优先使用 image_urls，兼容 image、images、input_image、input_images、input_reference。暂不接受 GIF / BMP 参考图、文件上传或 multipart 表单。"
+                            }
+                          }
+                        ],
+                        "description": "参考图输入：JPEG、PNG 或 WebP，单张最多 20 MiB（20971520 字节）；支持公网 HTTP(S) URL 或纯 Base64 Data URL（data:image/png;base64,...、data:image/jpeg;base64,...、data:image/webp;base64,...）。所有参考图字段合计 0 到 16 张；优先使用 image_urls，兼容 image、images、input_image、input_images、input_reference。暂不接受 GIF / BMP 参考图、文件上传或 multipart 表单。"
+                      },
+                      "input_images": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "description": "参考图输入：JPEG、PNG 或 WebP，单张最多 20 MiB（20971520 字节）；支持公网 HTTP(S) URL 或纯 Base64 Data URL（data:image/png;base64,...、data:image/jpeg;base64,...、data:image/webp;base64,...）。所有参考图字段合计 0 到 16 张；优先使用 image_urls，兼容 image、images、input_image、input_images、input_reference。暂不接受 GIF / BMP 参考图、文件上传或 multipart 表单。"
+                          },
+                          {
+                            "type": "array",
+                            "maxItems": 16,
+                            "items": {
+                              "type": "string",
+                              "description": "参考图输入：JPEG、PNG 或 WebP，单张最多 20 MiB（20971520 字节）；支持公网 HTTP(S) URL 或纯 Base64 Data URL（data:image/png;base64,...、data:image/jpeg;base64,...、data:image/webp;base64,...）。所有参考图字段合计 0 到 16 张；优先使用 image_urls，兼容 image、images、input_image、input_images、input_reference。暂不接受 GIF / BMP 参考图、文件上传或 multipart 表单。"
+                            }
+                          }
+                        ],
+                        "description": "参考图输入：JPEG、PNG 或 WebP，单张最多 20 MiB（20971520 字节）；支持公网 HTTP(S) URL 或纯 Base64 Data URL（data:image/png;base64,...、data:image/jpeg;base64,...、data:image/webp;base64,...）。所有参考图字段合计 0 到 16 张；优先使用 image_urls，兼容 image、images、input_image、input_images、input_reference。暂不接受 GIF / BMP 参考图、文件上传或 multipart 表单。"
+                      },
+                      "input_reference": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "description": "参考图输入：JPEG、PNG 或 WebP，单张最多 20 MiB（20971520 字节）；支持公网 HTTP(S) URL 或纯 Base64 Data URL（data:image/png;base64,...、data:image/jpeg;base64,...、data:image/webp;base64,...）。所有参考图字段合计 0 到 16 张；优先使用 image_urls，兼容 image、images、input_image、input_images、input_reference。暂不接受 GIF / BMP 参考图、文件上传或 multipart 表单。"
+                          },
+                          {
+                            "type": "array",
+                            "maxItems": 16,
+                            "items": {
+                              "type": "string",
+                              "description": "参考图输入：JPEG、PNG 或 WebP，单张最多 20 MiB（20971520 字节）；支持公网 HTTP(S) URL 或纯 Base64 Data URL（data:image/png;base64,...、data:image/jpeg;base64,...、data:image/webp;base64,...）。所有参考图字段合计 0 到 16 张；优先使用 image_urls，兼容 image、images、input_image、input_images、input_reference。暂不接受 GIF / BMP 参考图、文件上传或 multipart 表单。"
+                            }
+                          }
+                        ],
+                        "description": "参考图输入：JPEG、PNG 或 WebP，单张最多 20 MiB（20971520 字节）；支持公网 HTTP(S) URL 或纯 Base64 Data URL（data:image/png;base64,...、data:image/jpeg;base64,...、data:image/webp;base64,...）。所有参考图字段合计 0 到 16 张；优先使用 image_urls，兼容 image、images、input_image、input_images、input_reference。暂不接受 GIF / BMP 参考图、文件上传或 multipart 表单。"
+                      }
+                    }
+                  },
+                  {
+                    "title": "GPT Image 2.6 Sunburst（独立锁定 Sunburst）",
+                    "type": "object",
+                    "required": [
+                      "model",
+                      "prompt"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "model": {
+                        "type": "string",
+                        "enum": [
+                          "gpt-image-2.6-sunburst"
+                        ],
+                        "default": "gpt-image-2.6-sunburst"
+                      },
+                      "prompt": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 32000,
+                        "description": "必填，非空图像生成或编辑提示词，不超过 32000 个 Unicode 字符（全空白无效）。"
+                      },
+                      "resolution": {
+                        "type": "string",
+                        "enum": [
+                          "1K",
+                          "2K",
+                          "4K"
+                        ],
+                        "default": "1K",
+                        "description": "输出分辨率档位：1K（默认，$0.011/张）、2K（$0.039/张）或 4K（$0.052/张）；大小写均可。经济分组 gpt-image-2.6-eco 按 0.65x 计费（1K $0.00715 / 2K $0.02535 / 4K $0.0338）。"
+                      },
+                      "size": {
+                        "type": "string",
+                        "enum": [
+                          "auto",
+                          "1:1",
+                          "3:2",
+                          "2:3",
+                          "4:3",
+                          "3:4",
+                          "5:4",
+                          "4:5",
+                          "16:9",
+                          "9:16",
+                          "21:9"
+                        ],
+                        "default": "auto",
+                        "description": "输出画幅比例：支持 auto 或 10 种比例（1:1、3:2、2:3、4:3、3:4、5:4、4:5、16:9、9:16、21:9），默认 auto（文生图使用 1:1，参考图编辑匹配首图最近比例）。size 与 aspect_ratio 同时传入时必须一致；不接受像素宽高字符串（如 1024x1024）或 1:2 / 2:1 / 9:21 / 3:1 / 1:3。"
+                      },
+                      "aspect_ratio": {
+                        "type": "string",
+                        "enum": [
+                          "auto",
+                          "1:1",
+                          "3:2",
+                          "2:3",
+                          "4:3",
+                          "3:4",
+                          "5:4",
+                          "4:5",
+                          "16:9",
+                          "9:16",
+                          "21:9"
+                        ],
+                        "description": "输出画幅比例：支持 auto 或 10 种比例（1:1、3:2、2:3、4:3、3:4、5:4、4:5、16:9、9:16、21:9），默认 auto（文生图使用 1:1，参考图编辑匹配首图最近比例）。size 与 aspect_ratio 同时传入时必须一致；不接受像素宽高字符串（如 1024x1024）或 1:2 / 2:1 / 9:21 / 3:1 / 1:3。"
+                      },
+                      "quality": {
+                        "type": "string",
+                        "enum": [
+                          "auto",
+                          "low",
+                          "medium",
+                          "high",
+                          "xhigh",
+                          "max"
+                        ],
+                        "description": "画质档位：auto、low、medium、high、xhigh、max；省略时由模型自动选择。不改变按张单价。"
+                      },
+                      "complexity": {
+                        "type": "string",
+                        "enum": [
+                          "low",
+                          "medium",
+                          "high"
+                        ],
+                        "description": "画面规划复杂度：low、medium、high。不改变按张单价。"
+                      },
+                      "output_format": {
+                        "type": "string",
+                        "enum": [
+                          "png",
+                          "jpeg",
+                          "webp"
+                        ],
+                        "default": "png",
+                        "description": "静图输出格式：png（默认）、jpeg（兼容 jpg 别名）或 webp；不改变单价。暂不支持 gif 与 svg。"
+                      },
+                      "n": {
+                        "type": "integer",
+                        "enum": [
+                          1
+                        ],
+                        "default": 1,
+                        "description": "单次生成张数：仅支持 1（省略默认 1，n 大于 1 返回 HTTP 400）。"
+                      },
+                      "version": {
+                        "type": "string",
+                        "enum": [
+                          "sunburst"
+                        ],
+                        "description": "可选，仅接受 sunburst；传入 flare 或其他值会在预扣费前返回 HTTP 400。"
                       },
                       "image_urls": {
                         "oneOf": [
@@ -261,7 +695,7 @@
                       },
                       "prompt": {
                         "type": "string",
-                        "description": "独立型号保留既有独立合同；公开目录中 gpt-image-2.5 与 gpt-image-2.5-flare 已下架，新接入请直接使用 gpt-image-2.6。"
+                        "description": "独立型号保留既有独立合同；公开目录中 gpt-image-2.5 与 gpt-image-2.5-flare 已下架，新接入请直接使用 gpt-image-2.6、gpt-image-2.6-flare 或 gpt-image-2.6-sunburst。"
                       },
                       "n": {
                         "type": "integer"
@@ -277,8 +711,7 @@
                 ]
               },
               "example": {
-                "model": "gpt-image-2.6",
-                "version": "flare",
+                "model": "gpt-image-2.6-flare",
                 "prompt": "一只橘猫趴在阳光窗台上，雨后城市背景，温暖电影光影",
                 "resolution": "1K",
                 "size": "16:9",
@@ -319,7 +752,7 @@
             }
           },
           "400": {
-            "description": "输入参数无效或超出已审核契约范围。"
+            "description": "输入参数无效、变体与固定模型 ID 冲突，或超出已审核契约范围。"
           },
           "401": {
             "description": "需要身份验证。"

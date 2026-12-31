@@ -5,6 +5,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 STANDARD_MODEL = "gpt-image-2.6"
+FLARE_MODEL = "gpt-image-2.6-flare"
+SUNBURST_MODEL = "gpt-image-2.6-sunburst"
+SERIES_MODELS = [STANDARD_MODEL, FLARE_MODEL, SUNBURST_MODEL]
 OTHER_MODELS = ["gpt-image-2.5-sunburst"]
 PATH = "/v1/images/generations"
 
@@ -26,7 +29,7 @@ def localized(zh, chinese, english):
     return chinese if zh else english
 
 
-def standard_schema(zh):
+def series_schema(zh, model_id, title, version_field):
     reference_description = localized(
         zh,
         "参考图输入：JPEG、PNG 或 WebP，单张最多 20 MiB（20971520 字节）；支持公网 HTTP(S) URL 或纯 Base64 Data URL（data:image/png;base64,...、data:image/jpeg;base64,...、data:image/webp;base64,...）。所有参考图字段合计 0 到 16 张；优先使用 image_urls，兼容 image、images、input_image、input_images、input_reference。暂不接受 GIF / BMP 参考图、文件上传或 multipart 表单。",
@@ -50,7 +53,7 @@ def standard_schema(zh):
         "Output aspect ratio: auto or one of 10 supported ratios (1:1, 3:2, 2:3, 4:3, 3:4, 5:4, 4:5, 16:9, 9:16, 21:9), defaulting to auto (1:1 for text-to-image, closest supported ratio to the first reference image for editing). If both size and aspect_ratio are supplied, they must match. Pixel dimensions (such as 1024x1024) and ratios 1:2, 2:1, 9:21, 3:1, 1:3 are rejected.",
     )
     properties = {
-        "model": {"type": "string", "enum": [STANDARD_MODEL], "default": STANDARD_MODEL},
+        "model": {"type": "string", "enum": [model_id], "default": model_id},
         "prompt": {
             "type": "string",
             "minLength": 1,
@@ -61,24 +64,14 @@ def standard_schema(zh):
                 "Required non-empty image generation or editing prompt, up to 32000 Unicode characters (whitespace-only prompts are rejected).",
             ),
         },
-        "version": {
-            "type": "string",
-            "enum": ["flare", "sunburst"],
-            "default": "flare",
-            "description": localized(
-                zh,
-                "模型变体：flare（默认，侧重生成速度）或 sunburst（侧重精细构图与多轮编辑一致性）。两者定价与参数约束一致。",
-                "Model variant: flare (default, built for fast iteration) or sunburst (built for editing precision and multi-round consistency). Both share identical pricing and parameter limits.",
-            ),
-        },
         "resolution": {
             "type": "string",
             "enum": ["1K", "2K", "4K"],
             "default": "1K",
             "description": localized(
                 zh,
-                "输出分辨率档位：1K（默认，$0.011/张）、2K（$0.039/张）或 4K（$0.052/张）；大小写均可。",
-                "Output resolution tier: 1K (default, $0.011 per image), 2K ($0.039 per image), or 4K ($0.052 per image). Case-insensitive.",
+                "输出分辨率档位：1K（默认，$0.011/张）、2K（$0.039/张）或 4K（$0.052/张）；大小写均可。经济分组 gpt-image-2.6-eco 按 0.65x 计费（1K $0.00715 / 2K $0.02535 / 4K $0.0338）。",
+                "Output resolution tier: 1K (default, $0.011 per image), 2K ($0.039 per image), or 4K ($0.052 per image). Case-insensitive. Economy group gpt-image-2.6-eco bills at 0.65x ($0.00715 / $0.02535 / $0.0338).",
             ),
         },
         "size": {"type": "string", "enum": size_values, "default": "auto", "description": size_description},
@@ -122,6 +115,8 @@ def standard_schema(zh):
             ),
         },
     }
+    if version_field is not None:
+        properties["version"] = version_field
     properties.update(
         {
             key: reference_field
@@ -129,12 +124,64 @@ def standard_schema(zh):
         }
     )
     return {
-        "title": localized(zh, "GPT Image 2.6（标准路线）", "GPT Image 2.6 (Standard Route)"),
+        "title": title,
         "type": "object",
         "required": ["model", "prompt"],
         "additionalProperties": False,
         "properties": properties,
     }
+
+
+def standard_schema(zh):
+    return series_schema(
+        zh,
+        STANDARD_MODEL,
+        localized(zh, "GPT Image 2.6（统一兼容入口）", "GPT Image 2.6 (Unified Compatible Entry)"),
+        {
+            "type": "string",
+            "enum": ["flare", "sunburst"],
+            "default": "flare",
+            "description": localized(
+                zh,
+                "模型变体：flare（默认，侧重生成速度）或 sunburst（侧重精细构图与多轮编辑一致性）。两者定价与参数约束一致。",
+                "Model variant: flare (default, built for fast iteration) or sunburst (built for editing precision and multi-round consistency). Both share identical pricing and parameter limits.",
+            ),
+        },
+    )
+
+
+def flare_schema(zh):
+    return series_schema(
+        zh,
+        FLARE_MODEL,
+        localized(zh, "GPT Image 2.6 Flare（独立锁定 Flare）", "GPT Image 2.6 Flare (Dedicated Flare)"),
+        {
+            "type": "string",
+            "enum": ["flare"],
+            "description": localized(
+                zh,
+                "可选，仅接受 flare；传入 sunburst 或其他值会在预扣费前返回 HTTP 400。",
+                "Optional; only flare is accepted. Passing sunburst or any other value returns HTTP 400 before billing.",
+            ),
+        },
+    )
+
+
+def sunburst_schema(zh):
+    return series_schema(
+        zh,
+        SUNBURST_MODEL,
+        localized(zh, "GPT Image 2.6 Sunburst（独立锁定 Sunburst）", "GPT Image 2.6 Sunburst (Dedicated Sunburst)"),
+        {
+            "type": "string",
+            "enum": ["sunburst"],
+            "description": localized(
+                zh,
+                "可选，仅接受 sunburst；传入 flare 或其他值会在预扣费前返回 HTTP 400。",
+                "Optional; only sunburst is accepted. Passing flare or any other value returns HTTP 400 before billing.",
+            ),
+        },
+    )
 
 
 def other_schema(zh):
@@ -148,8 +195,8 @@ def other_schema(zh):
                 "type": "string",
                 "description": localized(
                     zh,
-                    "独立型号保留既有独立合同；公开目录中 gpt-image-2.5 与 gpt-image-2.5-flare 已下架，新接入请直接使用 gpt-image-2.6。",
-                    "Retained separate model with its own standalone contract. gpt-image-2.5 and gpt-image-2.5-flare have been delisted from the public catalog; new integrations should use gpt-image-2.6.",
+                    "独立型号保留既有独立合同；公开目录中 gpt-image-2.5 与 gpt-image-2.5-flare 已下架，新接入请直接使用 gpt-image-2.6、gpt-image-2.6-flare 或 gpt-image-2.6-sunburst。",
+                    "Retained separate model with its own standalone contract. gpt-image-2.5 and gpt-image-2.5-flare have been delisted from the public catalog; new integrations should use gpt-image-2.6, gpt-image-2.6-flare, or gpt-image-2.6-sunburst.",
                 ),
             },
             "n": {"type": "integer"},
@@ -164,12 +211,11 @@ for lang in ("en", "zh"):
     title = localized(zh, "GPT Image 图像生成", "GPT Image Generation")
     description = localized(
         zh,
-        "GPT Image 2.6 异步图像生成与多参考图编辑接口规范及定价说明。",
-        "API contract and pricing for GPT Image 2.6 asynchronous image generation and multi-reference editing.",
+        "GPT Image 2.6 系列（gpt-image-2.6、gpt-image-2.6-flare、gpt-image-2.6-sunburst）异步图像生成与多参考图编辑接口规范及定价说明。",
+        "API contract and pricing for the GPT Image 2.6 series (gpt-image-2.6, gpt-image-2.6-flare, gpt-image-2.6-sunburst) asynchronous image generation and multi-reference editing.",
     )
     example = {
-        "model": STANDARD_MODEL,
-        "version": "flare",
+        "model": FLARE_MODEL,
         "prompt": localized(
             zh,
             "一只橘猫趴在阳光窗台上，雨后城市背景，温暖电影光影",
@@ -179,6 +225,18 @@ for lang in ("en", "zh"):
         "size": "16:9",
         "quality": "high",
         "output_format": "png",
+        "n": 1,
+    }
+    sunburst_example = {
+        "model": SUNBURST_MODEL,
+        "prompt": localized(
+            zh,
+            "保留主体构图与材质细节，将背景替换为黄昏海边露台",
+            "Preserve the subject composition and textures while replacing the background with a coastal terrace at dusk",
+        ),
+        "resolution": "2K",
+        "size": "16:9",
+        "image_urls": ["https://example.com/reference.png"],
         "n": 1,
     }
     response = {
@@ -205,7 +263,14 @@ for lang in ("en", "zh"):
             "required": True,
             "content": {
                 "application/json": {
-                    "schema": {"oneOf": [standard_schema(zh), other_schema(zh)]},
+                    "schema": {
+                        "oneOf": [
+                            standard_schema(zh),
+                            flare_schema(zh),
+                            sunburst_schema(zh),
+                            other_schema(zh),
+                        ]
+                    },
                     "example": example,
                 }
             },
@@ -218,7 +283,7 @@ for lang in ("en", "zh"):
         },
     }
     errors = {
-        "400": ("输入参数无效或超出已审核契约范围。", "Invalid input or parameters outside the reviewed contract."),
+        "400": ("输入参数无效、变体与固定模型 ID 冲突，或超出已审核契约范围。", "Invalid input, version conflicts with the dedicated model ID, or parameters outside the reviewed contract."),
         "401": ("需要身份验证。", "Authentication required."),
         "402": ("额度不足。", "Insufficient quota."),
         "403": ("无权访问。", "Forbidden."),
@@ -229,7 +294,7 @@ for lang in ("en", "zh"):
         op["responses"][status] = {"description": localized(zh, *texts)}
     spec = {
         "openapi": "3.0.3",
-        "info": {"title": title, "version": "2.6.0"},
+        "info": {"title": title, "version": "2.6.1"},
         "servers": [{"url": "https://api.omnimux.ai"}],
         "paths": {PATH: {"post": op}},
         "components": {"securitySchemes": {"BearerAuth": {"type": "http", "scheme": "bearer"}}},
@@ -240,14 +305,23 @@ for lang in ("en", "zh"):
 
     notice = localized(
         zh,
-        "公开目录已完成升级：`gpt-image-2.6` 现为标准公开入口（支持 `version=flare|sunburst`、`1K / 2K / 4K` 与最多 16 张参考图）；`gpt-image-2.5` 与 `gpt-image-2.5-flare` 已从公开目录退市。既有独立型号 `gpt-image-2.5-sunburst` 保留其原有合同与线路。",
-        "Public catalog updated: `gpt-image-2.6` is now the standard public GPT Image model (supporting `version=flare|sunburst`, `1K / 2K / 4K`, and up to 16 reference images). `gpt-image-2.5` and `gpt-image-2.5-flare` have been delisted from the public catalog, while `gpt-image-2.5-sunburst` retains its separate route and contract.",
+        "公开目录已完成升级：除统一兼容入口 `gpt-image-2.6`（支持 `version=flare|sunburst`，默认 `flare`）外，现新增独立锁定型号 `gpt-image-2.6-flare` 与 `gpt-image-2.6-sunburst`，三者定价与参数规格完全一致。`gpt-image-2.5` 与 `gpt-image-2.5-flare` 已从公开目录退市，既有独立型号 `gpt-image-2.5-sunburst` 保留其原有合同与线路。",
+        "Public catalog updated: alongside the unified compatible entry `gpt-image-2.6` (supporting `version=flare|sunburst`, defaulting to `flare`), two dedicated variant models are now available: `gpt-image-2.6-flare` and `gpt-image-2.6-sunburst`. All three share identical pricing and parameter limits. `gpt-image-2.5` and `gpt-image-2.5-flare` have been delisted from the public catalog, while `gpt-image-2.5-sunburst` retains its separate route and contract.",
     )
-    heading = localized(zh, "## 标准规格（`gpt-image-2.6`）", "## Standard Specifications (`gpt-image-2.6`)")
+    heading = localized(
+        zh,
+        "## 标准规格（`gpt-image-2.6` / `gpt-image-2.6-flare` / `gpt-image-2.6-sunburst`）",
+        "## Standard Specifications (`gpt-image-2.6` / `gpt-image-2.6-flare` / `gpt-image-2.6-sunburst`)",
+    )
+    models_table = localized(
+        zh,
+        "| 模型 ID | 变体行为 | 说明 |\n| --- | --- | --- |\n| `gpt-image-2.6` | 接受 `version=flare`（默认）或 `sunburst` | 统一兼容入口，适合希望通过参数切换变体的集成方 |\n| `gpt-image-2.6-flare` | 固定锁定 `flare` | 独立型号；省略 `version` 或传 `flare` 均可用，传 `sunburst` 返回 HTTP 400 |\n| `gpt-image-2.6-sunburst` | 固定锁定 `sunburst` | 独立型号；省略 `version` 或传 `sunburst` 均可用，传 `flare` 返回 HTTP 400 |",
+        "| Model ID | Variant Behavior | Notes |\n| --- | --- | --- |\n| `gpt-image-2.6` | Accepts `version=flare` (default) or `sunburst` | Unified compatible entry for callers switching variants by parameter |\n| `gpt-image-2.6-flare` | Locked to `flare` | Dedicated model; omit `version` or pass `flare` (passing `sunburst` returns HTTP 400) |\n| `gpt-image-2.6-sunburst` | Locked to `sunburst` | Dedicated model; omit `version` or pass `sunburst` (passing `flare` returns HTTP 400) |",
+    )
     introduction = localized(
         zh,
-        "标准路线仅接受 JSON 提交（不支持 multipart 文件上传），通过 `POST /v1/images/generations` 创建异步任务并返回 `task_id`，随后轮询 `GET /v1/images/tasks/{task_id}` 获取生成状态与图片结果，并可通过 `GET /v1/images/{task_id}/content`（或 `GET /v1/tasks/{task_id}/artifacts`）下载成品。每次固定生成 1 张静态图片（`n` 省略或为 `1`），支持 `png`（默认）、`jpeg`（含 `jpg` 别名）或 `webp`。",
-        "Send JSON payloads only (multipart uploads are not accepted) to `POST /v1/images/generations` to submit an asynchronous task and receive a `task_id`, then poll `GET /v1/images/tasks/{task_id}` for completion status and image output, and download via `GET /v1/images/{task_id}/content` (or `GET /v1/tasks/{task_id}/artifacts`). Each request produces 1 static image (`n` omitted or `1`) in `png` (default), `jpeg` (`jpg` alias accepted), or `webp` format.",
+        "三款公开模型共享同一套异步合同，仅接受 JSON 提交（不支持 multipart 文件上传），通过 `POST /v1/images/generations` 创建异步任务并返回 `task_id`，随后轮询 `GET /v1/images/tasks/{task_id}` 获取生成状态与图片结果，并可通过 `GET /v1/images/{task_id}/content`（或 `GET /v1/tasks/{task_id}/artifacts`）下载成品。每次固定生成 1 张静态图片（`n` 省略或为 `1`），支持 `png`（默认）、`jpeg`（含 `jpg` 别名）或 `webp`。",
+        "All three public models share the same asynchronous contract. Send JSON payloads only (multipart uploads are not accepted) to `POST /v1/images/generations` to submit an asynchronous task and receive a `task_id`, then poll `GET /v1/images/tasks/{task_id}` for completion status and image output, and download via `GET /v1/images/{task_id}/content` (or `GET /v1/tasks/{task_id}/artifacts`). Each request produces 1 static image (`n` omitted or `1`) in `png` (default), `jpeg` (`jpg` alias accepted), or `webp` format.",
     )
     res_header = localized(
         zh,
@@ -262,8 +336,8 @@ for lang in ("en", "zh"):
     )
     variants = localized(
         zh,
-        "## 变体、画质与复杂度\n\n- `version`：`flare`（默认，优先生成速度）或 `sunburst`（优先构图细节与多轮编辑一致性）。\n- `quality`：`auto`、`low`、`medium`、`high`、`xhigh`、`max`（可选，省略由模型自动决定）。\n- `complexity`：`low`、`medium`、`high`（可选，控制场景规划精细度）。\n- 提示词 `prompt`：必填且非全空白，不超过 **32000 个 Unicode 字符**。",
-        "## Variants, Quality, and Complexity\n\n- `version`: `flare` (default, optimized for speed) or `sunburst` (optimized for composition detail and editing consistency).\n- `quality`: `auto`, `low`, `medium`, `high`, `xhigh`, or `max` (optional; chosen automatically when omitted).\n- `complexity`: `low`, `medium`, or `high` (optional; controls scene planning detail).\n- `prompt`: required, non-whitespace, up to **32000 Unicode characters**.",
+        "## 变体、画质与复杂度\n\n- `version`：在 `gpt-image-2.6` 上可选 `flare`（默认，优先生成速度）或 `sunburst`（优先构图细节与多轮编辑一致性）；在 `gpt-image-2.6-flare` 与 `gpt-image-2.6-sunburst` 上可省略，若显式传入必须与模型 ID 一致，冲突时会在预扣费前返回 HTTP 400。\n- `quality`：`auto`、`low`、`medium`、`high`、`xhigh`、`max`（可选，省略由模型自动决定）。\n- `complexity`：`low`、`medium`、`high`（可选，控制场景规划精细度）。\n- 提示词 `prompt`：必填且非全空白，不超过 **32000 个 Unicode 字符**。",
+        "## Variants, Quality, and Complexity\n\n- `version`: on `gpt-image-2.6`, choose `flare` (default, optimized for speed) or `sunburst` (optimized for composition detail and editing consistency). On `gpt-image-2.6-flare` and `gpt-image-2.6-sunburst`, `version` is optional and, if provided, must match the model ID (mismatches return HTTP 400 before billing).\n- `quality`: `auto`, `low`, `medium`, `high`, `xhigh`, or `max` (optional; chosen automatically when omitted).\n- `complexity`: `low`, `medium`, or `high` (optional; controls scene planning detail).\n- `prompt`: required, non-whitespace, up to **32000 Unicode characters**.",
     )
     references = localized(
         zh,
@@ -272,13 +346,13 @@ for lang in ("en", "zh"):
     )
     restrictions = localized(
         zh,
-        "## 明确拒绝的参数与能力\n\n为保证定价与契约一致，以下请求会在预扣费前直接返回 HTTP 400：\n\n- 批量生成 `n > 1`\n- 透明背景 `background=transparent`\n- 遮罩编辑（`mask` / `mask_url`）、标记叠加编辑（`markup` / `markup_url`）\n- `output_format` 为 `gif` 或 `svg`\n- 像素宽高尺寸或 multipart 文件上传",
-        "## Unsupported and Rejected Inputs\n\nTo enforce strict contract and billing consistency, the following inputs return HTTP 400 before billing reservation:\n\n- Batch generation `n > 1`\n- Transparent background `background=transparent`\n- Mask editing (`mask`, `mask_url`) or markup editing (`markup`, `markup_url`)\n- `gif` or `svg` output formats\n- Explicit pixel dimensions (`width`, `height`, `1024x1024`) or multipart file uploads",
+        "## 明确拒绝的参数与能力\n\n为保证定价与契约一致，以下请求会在预扣费前直接返回 HTTP 400：\n\n- 批量生成 `n > 1`\n- 透明背景 `background=transparent`\n- 遮罩编辑（`mask` / `mask_url`）、标记叠加编辑（`markup` / `markup_url`）\n- `output_format` 为 `gif` 或 `svg`\n- 独立型号传入冲突的 `version`（例如在 `gpt-image-2.6-flare` 传入 `version=sunburst`）\n- 像素宽高尺寸或 multipart 文件上传",
+        "## Unsupported and Rejected Inputs\n\nTo enforce strict contract and billing consistency, the following inputs return HTTP 400 before billing reservation:\n\n- Batch generation `n > 1`\n- Transparent background `background=transparent`\n- Mask editing (`mask`, `mask_url`) or markup editing (`markup`, `markup_url`)\n- `gif` or `svg` output formats\n- Conflicting `version` on dedicated models (for example, `version=sunburst` on `gpt-image-2.6-flare`)\n- Explicit pixel dimensions (`width`, `height`, `1024x1024`) or multipart file uploads",
     )
     pricing = localized(
         zh,
-        "## 定价规则\n\n按实际输出分辨率分三档固定按张计费，**`flare` 与 `sunburst` 完全同价**；画质（`quality`）、复杂度（`complexity`）、输出格式（`png`/`jpeg`/`webp`）以及最多 16 张参考图均**不额外收费**：\n\n| 分辨率 (`resolution`) | 公开单价（USD / 张） |\n| --- | --- |\n| `1K`（默认） | **$0.011** |\n| `2K` | **$0.039** |\n| `4K` | **$0.052** |\n\n失败任务自动全额退还预扣额度。",
-        "## Billing\n\nFixed per-image pricing tiered strictly by `resolution`, with **`flare` and `sunburst` billed at identical rates**. `quality`, `complexity`, `output_format` (`png`/`jpeg`/`webp`), and up to 16 reference images incur **no surcharge**:\n\n| Resolution (`resolution`) | Public Price (USD / image) |\n| --- | --- |\n| `1K` (default) | **$0.011** |\n| `2K` | **$0.039** |\n| `4K` | **$0.052** |\n\nFailed tasks are refunded in full automatically.",
+        "## 定价规则\n\n三款模型（`gpt-image-2.6`、`gpt-image-2.6-flare`、`gpt-image-2.6-sunburst`）按实际输出分辨率分三档固定按张计费，**`flare` 与 `sunburst` 完全同价**；画质（`quality`）、复杂度（`complexity`）、输出格式（`png`/`jpeg`/`webp`）以及最多 16 张参考图均**不额外收费**：\n\n| 分辨率 (`resolution`) | 标准分组 `default`（1.0x） | 经济分组 `gpt-image-2.6-eco`（0.65x） |\n| --- | --- | --- |\n| `1K`（默认） | **$0.011** | **$0.00715** |\n| `2K` | **$0.039** | **$0.02535** |\n| `4K` | **$0.052** | **$0.0338** |\n\n失败任务自动全额退还预扣额度。",
+        "## Billing\n\nAll three models (`gpt-image-2.6`, `gpt-image-2.6-flare`, `gpt-image-2.6-sunburst`) use fixed per-image pricing tiered strictly by `resolution`, with **`flare` and `sunburst` billed at identical rates**. `quality`, `complexity`, `output_format` (`png`/`jpeg`/`webp`), and up to 16 reference images incur **no surcharge**:\n\n| Resolution (`resolution`) | Standard `default` (1.0x) | Economy `gpt-image-2.6-eco` (0.65x) |\n| --- | --- | --- |\n| `1K` (default) | **$0.011** | **$0.00715** |\n| `2K` | **$0.039** | **$0.02535** |\n| `4K` | **$0.052** | **$0.0338** |\n\nFailed tasks are refunded in full automatically.",
     )
     completion = localized(
         zh,
@@ -289,6 +363,7 @@ for lang in ("en", "zh"):
         (
             f"<Note>\n{notice}\n</Note>",
             heading,
+            models_table,
             introduction,
             table,
             dimensions,
@@ -304,7 +379,7 @@ for lang in ("en", "zh"):
             "id": "task_01EXAMPLE",
             "task_id": "task_01EXAMPLE",
             "status": "queued",
-            "model": STANDARD_MODEL,
+            "model": FLARE_MODEL,
             "created_at": 1796131420,
         },
         ensure_ascii=False,
@@ -337,12 +412,20 @@ openapi: "openapi/ops/image/{lang}/gpt-image.json POST {PATH}"
 <Panel>
 <RequestExample>
 
-```bash curl
+```bash flare
 curl --request POST \\
   --url https://api.omnimux.ai/v1/images/generations \\
   --header 'Authorization: Bearer <token>' \\
   --header 'Content-Type: application/json' \\
   --data '{json.dumps(example, ensure_ascii=False)}'
+```
+
+```bash sunburst
+curl --request POST \\
+  --url https://api.omnimux.ai/v1/images/generations \\
+  --header 'Authorization: Bearer <token>' \\
+  --header 'Content-Type: application/json' \\
+  --data '{json.dumps(sunburst_example, ensure_ascii=False)}'
 ```
 
 ```bash poll
@@ -363,7 +446,7 @@ curl --request GET \\
 ```
 
 ```json 400
-{{"error":{{"message":"gpt-image-2.6 n must be 1","type":"invalid_request_error","code":"invalid_request"}}}}
+{{"error":{{"message":"gpt-image-2.6-flare only supports version=flare","type":"invalid_request_error","code":"invalid_request"}}}}
 ```
 
 ```json 402

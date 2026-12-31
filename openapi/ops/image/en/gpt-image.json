@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "GPT Image Generation",
-    "version": "2.6.0"
+    "version": "2.6.1"
   },
   "servers": [
     {
@@ -14,7 +14,7 @@
       "post": {
         "summary": "GPT Image Generation",
         "operationId": "generateGPTImage",
-        "description": "API contract and pricing for GPT Image 2.6 asynchronous image generation and multi-reference editing.",
+        "description": "API contract and pricing for the GPT Image 2.6 series (gpt-image-2.6, gpt-image-2.6-flare, gpt-image-2.6-sunburst) asynchronous image generation and multi-reference editing.",
         "security": [
           {
             "BearerAuth": []
@@ -27,7 +27,7 @@
               "schema": {
                 "oneOf": [
                   {
-                    "title": "GPT Image 2.6 (Standard Route)",
+                    "title": "GPT Image 2.6 (Unified Compatible Entry)",
                     "type": "object",
                     "required": [
                       "model",
@@ -48,15 +48,6 @@
                         "maxLength": 32000,
                         "description": "Required non-empty image generation or editing prompt, up to 32000 Unicode characters (whitespace-only prompts are rejected)."
                       },
-                      "version": {
-                        "type": "string",
-                        "enum": [
-                          "flare",
-                          "sunburst"
-                        ],
-                        "default": "flare",
-                        "description": "Model variant: flare (default, built for fast iteration) or sunburst (built for editing precision and multi-round consistency). Both share identical pricing and parameter limits."
-                      },
                       "resolution": {
                         "type": "string",
                         "enum": [
@@ -65,7 +56,7 @@
                           "4K"
                         ],
                         "default": "1K",
-                        "description": "Output resolution tier: 1K (default, $0.011 per image), 2K ($0.039 per image), or 4K ($0.052 per image). Case-insensitive."
+                        "description": "Output resolution tier: 1K (default, $0.011 per image), 2K ($0.039 per image), or 4K ($0.052 per image). Case-insensitive. Economy group gpt-image-2.6-eco bills at 0.65x ($0.00715 / $0.02535 / $0.0338)."
                       },
                       "size": {
                         "type": "string",
@@ -140,6 +131,449 @@
                         ],
                         "default": 1,
                         "description": "Number of images per request: only 1 is supported (defaults to 1 when omitted; n > 1 returns HTTP 400)."
+                      },
+                      "version": {
+                        "type": "string",
+                        "enum": [
+                          "flare",
+                          "sunburst"
+                        ],
+                        "default": "flare",
+                        "description": "Model variant: flare (default, built for fast iteration) or sunburst (built for editing precision and multi-round consistency). Both share identical pricing and parameter limits."
+                      },
+                      "image_urls": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "description": "Reference image input in JPEG, PNG, or WebP format, up to 20 MiB (20971520 bytes) per image. Accepts public HTTP(S) URLs or image Base64 Data URLs (data:image/png;base64,..., data:image/jpeg;base64,..., data:image/webp;base64,...). Supports 0 to 16 images in total across aliases; prefer image_urls (also accepts image, images, input_image, input_images, and input_reference). GIF/BMP references, file uploads, and multipart form submissions are not supported."
+                          },
+                          {
+                            "type": "array",
+                            "maxItems": 16,
+                            "items": {
+                              "type": "string",
+                              "description": "Reference image input in JPEG, PNG, or WebP format, up to 20 MiB (20971520 bytes) per image. Accepts public HTTP(S) URLs or image Base64 Data URLs (data:image/png;base64,..., data:image/jpeg;base64,..., data:image/webp;base64,...). Supports 0 to 16 images in total across aliases; prefer image_urls (also accepts image, images, input_image, input_images, and input_reference). GIF/BMP references, file uploads, and multipart form submissions are not supported."
+                            }
+                          }
+                        ],
+                        "description": "Reference image input in JPEG, PNG, or WebP format, up to 20 MiB (20971520 bytes) per image. Accepts public HTTP(S) URLs or image Base64 Data URLs (data:image/png;base64,..., data:image/jpeg;base64,..., data:image/webp;base64,...). Supports 0 to 16 images in total across aliases; prefer image_urls (also accepts image, images, input_image, input_images, and input_reference). GIF/BMP references, file uploads, and multipart form submissions are not supported."
+                      },
+                      "image": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "description": "Reference image input in JPEG, PNG, or WebP format, up to 20 MiB (20971520 bytes) per image. Accepts public HTTP(S) URLs or image Base64 Data URLs (data:image/png;base64,..., data:image/jpeg;base64,..., data:image/webp;base64,...). Supports 0 to 16 images in total across aliases; prefer image_urls (also accepts image, images, input_image, input_images, and input_reference). GIF/BMP references, file uploads, and multipart form submissions are not supported."
+                          },
+                          {
+                            "type": "array",
+                            "maxItems": 16,
+                            "items": {
+                              "type": "string",
+                              "description": "Reference image input in JPEG, PNG, or WebP format, up to 20 MiB (20971520 bytes) per image. Accepts public HTTP(S) URLs or image Base64 Data URLs (data:image/png;base64,..., data:image/jpeg;base64,..., data:image/webp;base64,...). Supports 0 to 16 images in total across aliases; prefer image_urls (also accepts image, images, input_image, input_images, and input_reference). GIF/BMP references, file uploads, and multipart form submissions are not supported."
+                            }
+                          }
+                        ],
+                        "description": "Reference image input in JPEG, PNG, or WebP format, up to 20 MiB (20971520 bytes) per image. Accepts public HTTP(S) URLs or image Base64 Data URLs (data:image/png;base64,..., data:image/jpeg;base64,..., data:image/webp;base64,...). Supports 0 to 16 images in total across aliases; prefer image_urls (also accepts image, images, input_image, input_images, and input_reference). GIF/BMP references, file uploads, and multipart form submissions are not supported."
+                      },
+                      "images": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "description": "Reference image input in JPEG, PNG, or WebP format, up to 20 MiB (20971520 bytes) per image. Accepts public HTTP(S) URLs or image Base64 Data URLs (data:image/png;base64,..., data:image/jpeg;base64,..., data:image/webp;base64,...). Supports 0 to 16 images in total across aliases; prefer image_urls (also accepts image, images, input_image, input_images, and input_reference). GIF/BMP references, file uploads, and multipart form submissions are not supported."
+                          },
+                          {
+                            "type": "array",
+                            "maxItems": 16,
+                            "items": {
+                              "type": "string",
+                              "description": "Reference image input in JPEG, PNG, or WebP format, up to 20 MiB (20971520 bytes) per image. Accepts public HTTP(S) URLs or image Base64 Data URLs (data:image/png;base64,..., data:image/jpeg;base64,..., data:image/webp;base64,...). Supports 0 to 16 images in total across aliases; prefer image_urls (also accepts image, images, input_image, input_images, and input_reference). GIF/BMP references, file uploads, and multipart form submissions are not supported."
+                            }
+                          }
+                        ],
+                        "description": "Reference image input in JPEG, PNG, or WebP format, up to 20 MiB (20971520 bytes) per image. Accepts public HTTP(S) URLs or image Base64 Data URLs (data:image/png;base64,..., data:image/jpeg;base64,..., data:image/webp;base64,...). Supports 0 to 16 images in total across aliases; prefer image_urls (also accepts image, images, input_image, input_images, and input_reference). GIF/BMP references, file uploads, and multipart form submissions are not supported."
+                      },
+                      "input_image": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "description": "Reference image input in JPEG, PNG, or WebP format, up to 20 MiB (20971520 bytes) per image. Accepts public HTTP(S) URLs or image Base64 Data URLs (data:image/png;base64,..., data:image/jpeg;base64,..., data:image/webp;base64,...). Supports 0 to 16 images in total across aliases; prefer image_urls (also accepts image, images, input_image, input_images, and input_reference). GIF/BMP references, file uploads, and multipart form submissions are not supported."
+                          },
+                          {
+                            "type": "array",
+                            "maxItems": 16,
+                            "items": {
+                              "type": "string",
+                              "description": "Reference image input in JPEG, PNG, or WebP format, up to 20 MiB (20971520 bytes) per image. Accepts public HTTP(S) URLs or image Base64 Data URLs (data:image/png;base64,..., data:image/jpeg;base64,..., data:image/webp;base64,...). Supports 0 to 16 images in total across aliases; prefer image_urls (also accepts image, images, input_image, input_images, and input_reference). GIF/BMP references, file uploads, and multipart form submissions are not supported."
+                            }
+                          }
+                        ],
+                        "description": "Reference image input in JPEG, PNG, or WebP format, up to 20 MiB (20971520 bytes) per image. Accepts public HTTP(S) URLs or image Base64 Data URLs (data:image/png;base64,..., data:image/jpeg;base64,..., data:image/webp;base64,...). Supports 0 to 16 images in total across aliases; prefer image_urls (also accepts image, images, input_image, input_images, and input_reference). GIF/BMP references, file uploads, and multipart form submissions are not supported."
+                      },
+                      "input_images": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "description": "Reference image input in JPEG, PNG, or WebP format, up to 20 MiB (20971520 bytes) per image. Accepts public HTTP(S) URLs or image Base64 Data URLs (data:image/png;base64,..., data:image/jpeg;base64,..., data:image/webp;base64,...). Supports 0 to 16 images in total across aliases; prefer image_urls (also accepts image, images, input_image, input_images, and input_reference). GIF/BMP references, file uploads, and multipart form submissions are not supported."
+                          },
+                          {
+                            "type": "array",
+                            "maxItems": 16,
+                            "items": {
+                              "type": "string",
+                              "description": "Reference image input in JPEG, PNG, or WebP format, up to 20 MiB (20971520 bytes) per image. Accepts public HTTP(S) URLs or image Base64 Data URLs (data:image/png;base64,..., data:image/jpeg;base64,..., data:image/webp;base64,...). Supports 0 to 16 images in total across aliases; prefer image_urls (also accepts image, images, input_image, input_images, and input_reference). GIF/BMP references, file uploads, and multipart form submissions are not supported."
+                            }
+                          }
+                        ],
+                        "description": "Reference image input in JPEG, PNG, or WebP format, up to 20 MiB (20971520 bytes) per image. Accepts public HTTP(S) URLs or image Base64 Data URLs (data:image/png;base64,..., data:image/jpeg;base64,..., data:image/webp;base64,...). Supports 0 to 16 images in total across aliases; prefer image_urls (also accepts image, images, input_image, input_images, and input_reference). GIF/BMP references, file uploads, and multipart form submissions are not supported."
+                      },
+                      "input_reference": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "description": "Reference image input in JPEG, PNG, or WebP format, up to 20 MiB (20971520 bytes) per image. Accepts public HTTP(S) URLs or image Base64 Data URLs (data:image/png;base64,..., data:image/jpeg;base64,..., data:image/webp;base64,...). Supports 0 to 16 images in total across aliases; prefer image_urls (also accepts image, images, input_image, input_images, and input_reference). GIF/BMP references, file uploads, and multipart form submissions are not supported."
+                          },
+                          {
+                            "type": "array",
+                            "maxItems": 16,
+                            "items": {
+                              "type": "string",
+                              "description": "Reference image input in JPEG, PNG, or WebP format, up to 20 MiB (20971520 bytes) per image. Accepts public HTTP(S) URLs or image Base64 Data URLs (data:image/png;base64,..., data:image/jpeg;base64,..., data:image/webp;base64,...). Supports 0 to 16 images in total across aliases; prefer image_urls (also accepts image, images, input_image, input_images, and input_reference). GIF/BMP references, file uploads, and multipart form submissions are not supported."
+                            }
+                          }
+                        ],
+                        "description": "Reference image input in JPEG, PNG, or WebP format, up to 20 MiB (20971520 bytes) per image. Accepts public HTTP(S) URLs or image Base64 Data URLs (data:image/png;base64,..., data:image/jpeg;base64,..., data:image/webp;base64,...). Supports 0 to 16 images in total across aliases; prefer image_urls (also accepts image, images, input_image, input_images, and input_reference). GIF/BMP references, file uploads, and multipart form submissions are not supported."
+                      }
+                    }
+                  },
+                  {
+                    "title": "GPT Image 2.6 Flare (Dedicated Flare)",
+                    "type": "object",
+                    "required": [
+                      "model",
+                      "prompt"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "model": {
+                        "type": "string",
+                        "enum": [
+                          "gpt-image-2.6-flare"
+                        ],
+                        "default": "gpt-image-2.6-flare"
+                      },
+                      "prompt": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 32000,
+                        "description": "Required non-empty image generation or editing prompt, up to 32000 Unicode characters (whitespace-only prompts are rejected)."
+                      },
+                      "resolution": {
+                        "type": "string",
+                        "enum": [
+                          "1K",
+                          "2K",
+                          "4K"
+                        ],
+                        "default": "1K",
+                        "description": "Output resolution tier: 1K (default, $0.011 per image), 2K ($0.039 per image), or 4K ($0.052 per image). Case-insensitive. Economy group gpt-image-2.6-eco bills at 0.65x ($0.00715 / $0.02535 / $0.0338)."
+                      },
+                      "size": {
+                        "type": "string",
+                        "enum": [
+                          "auto",
+                          "1:1",
+                          "3:2",
+                          "2:3",
+                          "4:3",
+                          "3:4",
+                          "5:4",
+                          "4:5",
+                          "16:9",
+                          "9:16",
+                          "21:9"
+                        ],
+                        "default": "auto",
+                        "description": "Output aspect ratio: auto or one of 10 supported ratios (1:1, 3:2, 2:3, 4:3, 3:4, 5:4, 4:5, 16:9, 9:16, 21:9), defaulting to auto (1:1 for text-to-image, closest supported ratio to the first reference image for editing). If both size and aspect_ratio are supplied, they must match. Pixel dimensions (such as 1024x1024) and ratios 1:2, 2:1, 9:21, 3:1, 1:3 are rejected."
+                      },
+                      "aspect_ratio": {
+                        "type": "string",
+                        "enum": [
+                          "auto",
+                          "1:1",
+                          "3:2",
+                          "2:3",
+                          "4:3",
+                          "3:4",
+                          "5:4",
+                          "4:5",
+                          "16:9",
+                          "9:16",
+                          "21:9"
+                        ],
+                        "description": "Output aspect ratio: auto or one of 10 supported ratios (1:1, 3:2, 2:3, 4:3, 3:4, 5:4, 4:5, 16:9, 9:16, 21:9), defaulting to auto (1:1 for text-to-image, closest supported ratio to the first reference image for editing). If both size and aspect_ratio are supplied, they must match. Pixel dimensions (such as 1024x1024) and ratios 1:2, 2:1, 9:21, 3:1, 1:3 are rejected."
+                      },
+                      "quality": {
+                        "type": "string",
+                        "enum": [
+                          "auto",
+                          "low",
+                          "medium",
+                          "high",
+                          "xhigh",
+                          "max"
+                        ],
+                        "description": "Quality level: auto, low, medium, high, xhigh, or max. Chosen automatically when omitted. Does not change per-image price."
+                      },
+                      "complexity": {
+                        "type": "string",
+                        "enum": [
+                          "low",
+                          "medium",
+                          "high"
+                        ],
+                        "description": "Scene planning complexity: low, medium, or high. Does not change per-image price."
+                      },
+                      "output_format": {
+                        "type": "string",
+                        "enum": [
+                          "png",
+                          "jpeg",
+                          "webp"
+                        ],
+                        "default": "png",
+                        "description": "Static output image format: png (default), jpeg (jpg alias accepted), or webp. Does not change price. GIF and SVG are not supported."
+                      },
+                      "n": {
+                        "type": "integer",
+                        "enum": [
+                          1
+                        ],
+                        "default": 1,
+                        "description": "Number of images per request: only 1 is supported (defaults to 1 when omitted; n > 1 returns HTTP 400)."
+                      },
+                      "version": {
+                        "type": "string",
+                        "enum": [
+                          "flare"
+                        ],
+                        "description": "Optional; only flare is accepted. Passing sunburst or any other value returns HTTP 400 before billing."
+                      },
+                      "image_urls": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "description": "Reference image input in JPEG, PNG, or WebP format, up to 20 MiB (20971520 bytes) per image. Accepts public HTTP(S) URLs or image Base64 Data URLs (data:image/png;base64,..., data:image/jpeg;base64,..., data:image/webp;base64,...). Supports 0 to 16 images in total across aliases; prefer image_urls (also accepts image, images, input_image, input_images, and input_reference). GIF/BMP references, file uploads, and multipart form submissions are not supported."
+                          },
+                          {
+                            "type": "array",
+                            "maxItems": 16,
+                            "items": {
+                              "type": "string",
+                              "description": "Reference image input in JPEG, PNG, or WebP format, up to 20 MiB (20971520 bytes) per image. Accepts public HTTP(S) URLs or image Base64 Data URLs (data:image/png;base64,..., data:image/jpeg;base64,..., data:image/webp;base64,...). Supports 0 to 16 images in total across aliases; prefer image_urls (also accepts image, images, input_image, input_images, and input_reference). GIF/BMP references, file uploads, and multipart form submissions are not supported."
+                            }
+                          }
+                        ],
+                        "description": "Reference image input in JPEG, PNG, or WebP format, up to 20 MiB (20971520 bytes) per image. Accepts public HTTP(S) URLs or image Base64 Data URLs (data:image/png;base64,..., data:image/jpeg;base64,..., data:image/webp;base64,...). Supports 0 to 16 images in total across aliases; prefer image_urls (also accepts image, images, input_image, input_images, and input_reference). GIF/BMP references, file uploads, and multipart form submissions are not supported."
+                      },
+                      "image": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "description": "Reference image input in JPEG, PNG, or WebP format, up to 20 MiB (20971520 bytes) per image. Accepts public HTTP(S) URLs or image Base64 Data URLs (data:image/png;base64,..., data:image/jpeg;base64,..., data:image/webp;base64,...). Supports 0 to 16 images in total across aliases; prefer image_urls (also accepts image, images, input_image, input_images, and input_reference). GIF/BMP references, file uploads, and multipart form submissions are not supported."
+                          },
+                          {
+                            "type": "array",
+                            "maxItems": 16,
+                            "items": {
+                              "type": "string",
+                              "description": "Reference image input in JPEG, PNG, or WebP format, up to 20 MiB (20971520 bytes) per image. Accepts public HTTP(S) URLs or image Base64 Data URLs (data:image/png;base64,..., data:image/jpeg;base64,..., data:image/webp;base64,...). Supports 0 to 16 images in total across aliases; prefer image_urls (also accepts image, images, input_image, input_images, and input_reference). GIF/BMP references, file uploads, and multipart form submissions are not supported."
+                            }
+                          }
+                        ],
+                        "description": "Reference image input in JPEG, PNG, or WebP format, up to 20 MiB (20971520 bytes) per image. Accepts public HTTP(S) URLs or image Base64 Data URLs (data:image/png;base64,..., data:image/jpeg;base64,..., data:image/webp;base64,...). Supports 0 to 16 images in total across aliases; prefer image_urls (also accepts image, images, input_image, input_images, and input_reference). GIF/BMP references, file uploads, and multipart form submissions are not supported."
+                      },
+                      "images": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "description": "Reference image input in JPEG, PNG, or WebP format, up to 20 MiB (20971520 bytes) per image. Accepts public HTTP(S) URLs or image Base64 Data URLs (data:image/png;base64,..., data:image/jpeg;base64,..., data:image/webp;base64,...). Supports 0 to 16 images in total across aliases; prefer image_urls (also accepts image, images, input_image, input_images, and input_reference). GIF/BMP references, file uploads, and multipart form submissions are not supported."
+                          },
+                          {
+                            "type": "array",
+                            "maxItems": 16,
+                            "items": {
+                              "type": "string",
+                              "description": "Reference image input in JPEG, PNG, or WebP format, up to 20 MiB (20971520 bytes) per image. Accepts public HTTP(S) URLs or image Base64 Data URLs (data:image/png;base64,..., data:image/jpeg;base64,..., data:image/webp;base64,...). Supports 0 to 16 images in total across aliases; prefer image_urls (also accepts image, images, input_image, input_images, and input_reference). GIF/BMP references, file uploads, and multipart form submissions are not supported."
+                            }
+                          }
+                        ],
+                        "description": "Reference image input in JPEG, PNG, or WebP format, up to 20 MiB (20971520 bytes) per image. Accepts public HTTP(S) URLs or image Base64 Data URLs (data:image/png;base64,..., data:image/jpeg;base64,..., data:image/webp;base64,...). Supports 0 to 16 images in total across aliases; prefer image_urls (also accepts image, images, input_image, input_images, and input_reference). GIF/BMP references, file uploads, and multipart form submissions are not supported."
+                      },
+                      "input_image": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "description": "Reference image input in JPEG, PNG, or WebP format, up to 20 MiB (20971520 bytes) per image. Accepts public HTTP(S) URLs or image Base64 Data URLs (data:image/png;base64,..., data:image/jpeg;base64,..., data:image/webp;base64,...). Supports 0 to 16 images in total across aliases; prefer image_urls (also accepts image, images, input_image, input_images, and input_reference). GIF/BMP references, file uploads, and multipart form submissions are not supported."
+                          },
+                          {
+                            "type": "array",
+                            "maxItems": 16,
+                            "items": {
+                              "type": "string",
+                              "description": "Reference image input in JPEG, PNG, or WebP format, up to 20 MiB (20971520 bytes) per image. Accepts public HTTP(S) URLs or image Base64 Data URLs (data:image/png;base64,..., data:image/jpeg;base64,..., data:image/webp;base64,...). Supports 0 to 16 images in total across aliases; prefer image_urls (also accepts image, images, input_image, input_images, and input_reference). GIF/BMP references, file uploads, and multipart form submissions are not supported."
+                            }
+                          }
+                        ],
+                        "description": "Reference image input in JPEG, PNG, or WebP format, up to 20 MiB (20971520 bytes) per image. Accepts public HTTP(S) URLs or image Base64 Data URLs (data:image/png;base64,..., data:image/jpeg;base64,..., data:image/webp;base64,...). Supports 0 to 16 images in total across aliases; prefer image_urls (also accepts image, images, input_image, input_images, and input_reference). GIF/BMP references, file uploads, and multipart form submissions are not supported."
+                      },
+                      "input_images": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "description": "Reference image input in JPEG, PNG, or WebP format, up to 20 MiB (20971520 bytes) per image. Accepts public HTTP(S) URLs or image Base64 Data URLs (data:image/png;base64,..., data:image/jpeg;base64,..., data:image/webp;base64,...). Supports 0 to 16 images in total across aliases; prefer image_urls (also accepts image, images, input_image, input_images, and input_reference). GIF/BMP references, file uploads, and multipart form submissions are not supported."
+                          },
+                          {
+                            "type": "array",
+                            "maxItems": 16,
+                            "items": {
+                              "type": "string",
+                              "description": "Reference image input in JPEG, PNG, or WebP format, up to 20 MiB (20971520 bytes) per image. Accepts public HTTP(S) URLs or image Base64 Data URLs (data:image/png;base64,..., data:image/jpeg;base64,..., data:image/webp;base64,...). Supports 0 to 16 images in total across aliases; prefer image_urls (also accepts image, images, input_image, input_images, and input_reference). GIF/BMP references, file uploads, and multipart form submissions are not supported."
+                            }
+                          }
+                        ],
+                        "description": "Reference image input in JPEG, PNG, or WebP format, up to 20 MiB (20971520 bytes) per image. Accepts public HTTP(S) URLs or image Base64 Data URLs (data:image/png;base64,..., data:image/jpeg;base64,..., data:image/webp;base64,...). Supports 0 to 16 images in total across aliases; prefer image_urls (also accepts image, images, input_image, input_images, and input_reference). GIF/BMP references, file uploads, and multipart form submissions are not supported."
+                      },
+                      "input_reference": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "description": "Reference image input in JPEG, PNG, or WebP format, up to 20 MiB (20971520 bytes) per image. Accepts public HTTP(S) URLs or image Base64 Data URLs (data:image/png;base64,..., data:image/jpeg;base64,..., data:image/webp;base64,...). Supports 0 to 16 images in total across aliases; prefer image_urls (also accepts image, images, input_image, input_images, and input_reference). GIF/BMP references, file uploads, and multipart form submissions are not supported."
+                          },
+                          {
+                            "type": "array",
+                            "maxItems": 16,
+                            "items": {
+                              "type": "string",
+                              "description": "Reference image input in JPEG, PNG, or WebP format, up to 20 MiB (20971520 bytes) per image. Accepts public HTTP(S) URLs or image Base64 Data URLs (data:image/png;base64,..., data:image/jpeg;base64,..., data:image/webp;base64,...). Supports 0 to 16 images in total across aliases; prefer image_urls (also accepts image, images, input_image, input_images, and input_reference). GIF/BMP references, file uploads, and multipart form submissions are not supported."
+                            }
+                          }
+                        ],
+                        "description": "Reference image input in JPEG, PNG, or WebP format, up to 20 MiB (20971520 bytes) per image. Accepts public HTTP(S) URLs or image Base64 Data URLs (data:image/png;base64,..., data:image/jpeg;base64,..., data:image/webp;base64,...). Supports 0 to 16 images in total across aliases; prefer image_urls (also accepts image, images, input_image, input_images, and input_reference). GIF/BMP references, file uploads, and multipart form submissions are not supported."
+                      }
+                    }
+                  },
+                  {
+                    "title": "GPT Image 2.6 Sunburst (Dedicated Sunburst)",
+                    "type": "object",
+                    "required": [
+                      "model",
+                      "prompt"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "model": {
+                        "type": "string",
+                        "enum": [
+                          "gpt-image-2.6-sunburst"
+                        ],
+                        "default": "gpt-image-2.6-sunburst"
+                      },
+                      "prompt": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 32000,
+                        "description": "Required non-empty image generation or editing prompt, up to 32000 Unicode characters (whitespace-only prompts are rejected)."
+                      },
+                      "resolution": {
+                        "type": "string",
+                        "enum": [
+                          "1K",
+                          "2K",
+                          "4K"
+                        ],
+                        "default": "1K",
+                        "description": "Output resolution tier: 1K (default, $0.011 per image), 2K ($0.039 per image), or 4K ($0.052 per image). Case-insensitive. Economy group gpt-image-2.6-eco bills at 0.65x ($0.00715 / $0.02535 / $0.0338)."
+                      },
+                      "size": {
+                        "type": "string",
+                        "enum": [
+                          "auto",
+                          "1:1",
+                          "3:2",
+                          "2:3",
+                          "4:3",
+                          "3:4",
+                          "5:4",
+                          "4:5",
+                          "16:9",
+                          "9:16",
+                          "21:9"
+                        ],
+                        "default": "auto",
+                        "description": "Output aspect ratio: auto or one of 10 supported ratios (1:1, 3:2, 2:3, 4:3, 3:4, 5:4, 4:5, 16:9, 9:16, 21:9), defaulting to auto (1:1 for text-to-image, closest supported ratio to the first reference image for editing). If both size and aspect_ratio are supplied, they must match. Pixel dimensions (such as 1024x1024) and ratios 1:2, 2:1, 9:21, 3:1, 1:3 are rejected."
+                      },
+                      "aspect_ratio": {
+                        "type": "string",
+                        "enum": [
+                          "auto",
+                          "1:1",
+                          "3:2",
+                          "2:3",
+                          "4:3",
+                          "3:4",
+                          "5:4",
+                          "4:5",
+                          "16:9",
+                          "9:16",
+                          "21:9"
+                        ],
+                        "description": "Output aspect ratio: auto or one of 10 supported ratios (1:1, 3:2, 2:3, 4:3, 3:4, 5:4, 4:5, 16:9, 9:16, 21:9), defaulting to auto (1:1 for text-to-image, closest supported ratio to the first reference image for editing). If both size and aspect_ratio are supplied, they must match. Pixel dimensions (such as 1024x1024) and ratios 1:2, 2:1, 9:21, 3:1, 1:3 are rejected."
+                      },
+                      "quality": {
+                        "type": "string",
+                        "enum": [
+                          "auto",
+                          "low",
+                          "medium",
+                          "high",
+                          "xhigh",
+                          "max"
+                        ],
+                        "description": "Quality level: auto, low, medium, high, xhigh, or max. Chosen automatically when omitted. Does not change per-image price."
+                      },
+                      "complexity": {
+                        "type": "string",
+                        "enum": [
+                          "low",
+                          "medium",
+                          "high"
+                        ],
+                        "description": "Scene planning complexity: low, medium, or high. Does not change per-image price."
+                      },
+                      "output_format": {
+                        "type": "string",
+                        "enum": [
+                          "png",
+                          "jpeg",
+                          "webp"
+                        ],
+                        "default": "png",
+                        "description": "Static output image format: png (default), jpeg (jpg alias accepted), or webp. Does not change price. GIF and SVG are not supported."
+                      },
+                      "n": {
+                        "type": "integer",
+                        "enum": [
+                          1
+                        ],
+                        "default": 1,
+                        "description": "Number of images per request: only 1 is supported (defaults to 1 when omitted; n > 1 returns HTTP 400)."
+                      },
+                      "version": {
+                        "type": "string",
+                        "enum": [
+                          "sunburst"
+                        ],
+                        "description": "Optional; only sunburst is accepted. Passing flare or any other value returns HTTP 400 before billing."
                       },
                       "image_urls": {
                         "oneOf": [
@@ -261,7 +695,7 @@
                       },
                       "prompt": {
                         "type": "string",
-                        "description": "Retained separate model with its own standalone contract. gpt-image-2.5 and gpt-image-2.5-flare have been delisted from the public catalog; new integrations should use gpt-image-2.6."
+                        "description": "Retained separate model with its own standalone contract. gpt-image-2.5 and gpt-image-2.5-flare have been delisted from the public catalog; new integrations should use gpt-image-2.6, gpt-image-2.6-flare, or gpt-image-2.6-sunburst."
                       },
                       "n": {
                         "type": "integer"
@@ -277,8 +711,7 @@
                 ]
               },
               "example": {
-                "model": "gpt-image-2.6",
-                "version": "flare",
+                "model": "gpt-image-2.6-flare",
                 "prompt": "An orange cat resting on a sunny windowsill overlooking a city after rain, warm cinematic lighting",
                 "resolution": "1K",
                 "size": "16:9",
@@ -319,7 +752,7 @@
             }
           },
           "400": {
-            "description": "Invalid input or parameters outside the reviewed contract."
+            "description": "Invalid input, version conflicts with the dedicated model ID, or parameters outside the reviewed contract."
           },
           "401": {
             "description": "Authentication required."

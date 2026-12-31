@@ -1,17 +1,23 @@
 ---
 title: "GPT Image Generation"
 sidebarTitle: "GPT Image Generation"
-description: "API contract and pricing for GPT Image 2.6 asynchronous image generation and multi-reference editing."
+description: "API contract and pricing for the GPT Image 2.6 series (gpt-image-2.6, gpt-image-2.6-flare, gpt-image-2.6-sunburst) asynchronous image generation and multi-reference editing."
 openapi: "openapi/ops/image/en/gpt-image.json POST /v1/images/generations"
 ---
 
 <Note>
-Public catalog updated: `gpt-image-2.6` is now the standard public GPT Image model (supporting `version=flare|sunburst`, `1K / 2K / 4K`, and up to 16 reference images). `gpt-image-2.5` and `gpt-image-2.5-flare` have been delisted from the public catalog, while `gpt-image-2.5-sunburst` retains its separate route and contract.
+Public catalog updated: alongside the unified compatible entry `gpt-image-2.6` (supporting `version=flare|sunburst`, defaulting to `flare`), two dedicated variant models are now available: `gpt-image-2.6-flare` and `gpt-image-2.6-sunburst`. All three share identical pricing and parameter limits. `gpt-image-2.5` and `gpt-image-2.5-flare` have been delisted from the public catalog, while `gpt-image-2.5-sunburst` retains its separate route and contract.
 </Note>
 
-## Standard Specifications (`gpt-image-2.6`)
+## Standard Specifications (`gpt-image-2.6` / `gpt-image-2.6-flare` / `gpt-image-2.6-sunburst`)
 
-Send JSON payloads only (multipart uploads are not accepted) to `POST /v1/images/generations` to submit an asynchronous task and receive a `task_id`, then poll `GET /v1/images/tasks/{task_id}` for completion status and image output, and download via `GET /v1/images/{task_id}/content` (or `GET /v1/tasks/{task_id}/artifacts`). Each request produces 1 static image (`n` omitted or `1`) in `png` (default), `jpeg` (`jpg` alias accepted), or `webp` format.
+| Model ID | Variant Behavior | Notes |
+| --- | --- | --- |
+| `gpt-image-2.6` | Accepts `version=flare` (default) or `sunburst` | Unified compatible entry for callers switching variants by parameter |
+| `gpt-image-2.6-flare` | Locked to `flare` | Dedicated model; omit `version` or pass `flare` (passing `sunburst` returns HTTP 400) |
+| `gpt-image-2.6-sunburst` | Locked to `sunburst` | Dedicated model; omit `version` or pass `sunburst` (passing `flare` returns HTTP 400) |
+
+All three public models share the same asynchronous contract. Send JSON payloads only (multipart uploads are not accepted) to `POST /v1/images/generations` to submit an asynchronous task and receive a `task_id`, then poll `GET /v1/images/tasks/{task_id}` for completion status and image output, and download via `GET /v1/images/{task_id}/content` (or `GET /v1/tasks/{task_id}/artifacts`). Each request produces 1 static image (`n` omitted or `1`) in `png` (default), `jpeg` (`jpg` alias accepted), or `webp` format.
 
 | Ratio (`size` / `aspect_ratio`) | 1K Pixels | 2K Pixels | 4K Pixels |
 | --- | --- | --- | --- |
@@ -30,7 +36,7 @@ Set `resolution` to `1K` (default), `2K`, or `4K` (case-insensitive), and `size`
 
 ## Variants, Quality, and Complexity
 
-- `version`: `flare` (default, optimized for speed) or `sunburst` (optimized for composition detail and editing consistency).
+- `version`: on `gpt-image-2.6`, choose `flare` (default, optimized for speed) or `sunburst` (optimized for composition detail and editing consistency). On `gpt-image-2.6-flare` and `gpt-image-2.6-sunburst`, `version` is optional and, if provided, must match the model ID (mismatches return HTTP 400 before billing).
 - `quality`: `auto`, `low`, `medium`, `high`, `xhigh`, or `max` (optional; chosen automatically when omitted).
 - `complexity`: `low`, `medium`, or `high` (optional; controls scene planning detail).
 - `prompt`: required, non-whitespace, up to **32000 Unicode characters**.
@@ -52,17 +58,18 @@ To enforce strict contract and billing consistency, the following inputs return 
 - Transparent background `background=transparent`
 - Mask editing (`mask`, `mask_url`) or markup editing (`markup`, `markup_url`)
 - `gif` or `svg` output formats
+- Conflicting `version` on dedicated models (for example, `version=sunburst` on `gpt-image-2.6-flare`)
 - Explicit pixel dimensions (`width`, `height`, `1024x1024`) or multipart file uploads
 
 ## Billing
 
-Fixed per-image pricing tiered strictly by `resolution`, with **`flare` and `sunburst` billed at identical rates**. `quality`, `complexity`, `output_format` (`png`/`jpeg`/`webp`), and up to 16 reference images incur **no surcharge**:
+All three models (`gpt-image-2.6`, `gpt-image-2.6-flare`, `gpt-image-2.6-sunburst`) use fixed per-image pricing tiered strictly by `resolution`, with **`flare` and `sunburst` billed at identical rates**. `quality`, `complexity`, `output_format` (`png`/`jpeg`/`webp`), and up to 16 reference images incur **no surcharge**:
 
-| Resolution (`resolution`) | Public Price (USD / image) |
-| --- | --- |
-| `1K` (default) | **$0.011** |
-| `2K` | **$0.039** |
-| `4K` | **$0.052** |
+| Resolution (`resolution`) | Standard `default` (1.0x) | Economy `gpt-image-2.6-eco` (0.65x) |
+| --- | --- | --- |
+| `1K` (default) | **$0.011** | **$0.00715** |
+| `2K` | **$0.039** | **$0.02535** |
+| `4K` | **$0.052** | **$0.0338** |
 
 Failed tasks are refunded in full automatically.
 
@@ -73,12 +80,20 @@ HTTP `200` with a `task_id` indicates task acceptance, not immediate image compl
 <Panel>
 <RequestExample>
 
-```bash curl
+```bash flare
 curl --request POST \
   --url https://api.omnimux.ai/v1/images/generations \
   --header 'Authorization: Bearer <token>' \
   --header 'Content-Type: application/json' \
-  --data '{"model": "gpt-image-2.6", "version": "flare", "prompt": "An orange cat resting on a sunny windowsill overlooking a city after rain, warm cinematic lighting", "resolution": "1K", "size": "16:9", "quality": "high", "output_format": "png", "n": 1}'
+  --data '{"model": "gpt-image-2.6-flare", "prompt": "An orange cat resting on a sunny windowsill overlooking a city after rain, warm cinematic lighting", "resolution": "1K", "size": "16:9", "quality": "high", "output_format": "png", "n": 1}'
+```
+
+```bash sunburst
+curl --request POST \
+  --url https://api.omnimux.ai/v1/images/generations \
+  --header 'Authorization: Bearer <token>' \
+  --header 'Content-Type: application/json' \
+  --data '{"model": "gpt-image-2.6-sunburst", "prompt": "Preserve the subject composition and textures while replacing the background with a coastal terrace at dusk", "resolution": "2K", "size": "16:9", "image_urls": ["https://example.com/reference.png"], "n": 1}'
 ```
 
 ```bash poll
@@ -91,7 +106,7 @@ curl --request GET \
 <ResponseExample>
 
 ```json 200 — task accepted
-{"id": "task_01EXAMPLE", "task_id": "task_01EXAMPLE", "status": "queued", "model": "gpt-image-2.6", "created_at": 1796131420}
+{"id": "task_01EXAMPLE", "task_id": "task_01EXAMPLE", "status": "queued", "model": "gpt-image-2.6-flare", "created_at": 1796131420}
 ```
 
 ```json 200 — task completed
@@ -99,7 +114,7 @@ curl --request GET \
 ```
 
 ```json 400
-{"error":{"message":"gpt-image-2.6 n must be 1","type":"invalid_request_error","code":"invalid_request"}}
+{"error":{"message":"gpt-image-2.6-flare only supports version=flare","type":"invalid_request_error","code":"invalid_request"}}
 ```
 
 ```json 402

@@ -9,6 +9,27 @@ Stay up to date with OmniMux gateway model launches and platform changes. The fu
 
 Pages: **Page 1** · [Page 2](/en/updates/page-2) · [Page 3](/en/updates/page-3)
 
+<a id="2026-12-31-gpt-image-2-6-flare-sunburst"></a>
+
+<Update label="December 31, 2026" tags={["New models", "Image"]} rss={{ title: "Launched Dedicated GPT Image 2.6 Flare and Sunburst Models" }}>
+
+  ## Dedicated Models with Identical Pricing
+
+  Alongside the unified compatible entry `gpt-image-2.6` (supporting `version=flare|sunburst`, defaulting to `flare`), two dedicated model IDs are now available for direct routing:
+
+  - **`gpt-image-2.6-flare`**: locked to `flare` (built for fast iteration). Omit `version` or pass `flare`; passing `sunburst` or any other value returns HTTP 400 before billing.
+  - **`gpt-image-2.6-sunburst`**: locked to `sunburst` (built for editing precision and multi-round consistency). Omit `version` or pass `sunburst`; passing `flare` or any other value returns HTTP 400 before billing.
+  - **Shared Contract and Pricing (USD / image)**: all three submit asynchronous tasks via `POST /v1/images/generations` (JSON only; multipart is rejected) with `1K` / `2K` / `4K` tiers and up to 16 reference images. Standard group `default` (1.0x) is priced at `1K $0.011`, `2K $0.039`, and `4K $0.052`; economy group `gpt-image-2.6-eco` (0.65x) is priced at `1K $0.00715`, `2K $0.02535`, and `4K $0.0338`.
+
+  See the [GPT Image Generation Reference](/en/api-reference/image-series/gpt-image/generate) for full parameter limits and examples.
+
+  ### Links
+
+  - [GPT Image Generation Reference](/en/api-reference/image-series/gpt-image/generate)
+  - [Public Pricing and Contracts API](/en/api-reference/account/pricing)
+
+</Update>
+
 <a id="2026-12-31-seedance-2-6-flash-480p"></a>
 
 <Update label="December 31, 2026" tags={["Improvements", "Video"]} rss={{ title: "Seedance 2.6 Flash adds 480p, auto duration, adaptive aspect ratio, and 5-video edit/extend" }}>
@@ -1101,40 +1122,6 @@ Pages: **Page 1** · [Page 2](/en/updates/page-2) · [Page 3](/en/updates/page-3
 
   - [GPT Image API Reference](/en/api-reference/image-series/gpt-image/generate)
   - [Seedance 2.5 API Reference](/en/api-reference/video-series/models/seedance-2-5)
-
-</Update>
-
-<a id="2026-10-20-viral-recreate"></a>
-
-<Update label="October 20, 2026" tags={["Improvements", "Video"]} rss={{ title: "Viral recreation: analyze a reference clip, then generate from the compiled prompt" }}>
-
-  Viral recreation adds a reference-video analysis step to the account creation API. The reference clip is **decomposition material only**: it never enters a generation model, so the later generation request carries images and one compiled prompt and no video or audio reference.
-
-  ## New endpoints
-
-  - `POST /api/influencer/v1/recreations/analyze` (`influencer_creation:write`) accepts a 4-15 second public HTTPS clip (MP4/MOV, at most 64 MiB), 1-9 reference images and an optional creative intent of up to 1200 characters. It answers HTTP 202 with `{task_id, status: "waiting", progress: "0%"}`.
-  - `GET /api/influencer/v1/recreations/{task_id}` (`influencer_creation:read`) reports `running`, `success` or `failed`. Success carries one compiled prompt, a `viral-recreate.analysis/1` structured breakdown, one reading per reference image, and `meta` with the derived `duration_sec`, `reference_duration_sec`, `aspect_ratio: "9:16"` and `pricing`.
-
-  ## Generation
-
-  `POST /api/influencer/v1/videos` accepts `mode: "recreate"`. It takes no reference video, requires `prompt` plus `image_urls`, requires `duration_sec` equal to the analyzed `meta.duration_sec` (whole seconds, 4-15), fixes framing to `9:16`, and accepts `resolution` `480p` or `720p`.
-
-  ## Billing and limits
-
-  - Analysis is not billed separately; its cost is included in the generation price.
-  - `meta.pricing` reports the exact credits per selectable quality at the derived duration, so the generate control can show the amount the pre-charge takes instead of an estimate. Recreation is the only video mode with a precise upfront quote.
-  - Each account has 20 analyses per day by default (server-configurable). Excess returns 429 `recreate_analysis_limit` with `Retry-After`.
-  - An unparseable clip, a clip outside 4-15 seconds, or a failed prompt gate ends the analysis job as `failed` with a public `message`; the analysis itself bills nothing.
-
-  ## Documentation
-
-  - [Recreation analysis API](/en/api-reference/account/influencer/recreate-analyze)
-  - [Create Character Video](/en/api-reference/account/influencer/create-video)
-
-  ### Links
-
-  - [Recreation analysis API](/en/api-reference/account/influencer/recreate-analyze)
-  - [Create Character Video](/en/api-reference/account/influencer/create-video)
 
 </Update>
 
