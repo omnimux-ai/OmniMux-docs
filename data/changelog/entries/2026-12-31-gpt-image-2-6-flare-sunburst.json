@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "2026-12-31-gpt-image-2-6-flare-sunburst",
+  "published_at": "2026-12-31",
+  "rank": 2,
+  "type": "model_launch",
+  "modality": [
+    "image"
+  ],
+  "models": [
+    "gpt-image-2.6",
+    "gpt-image-2.6-flare",
+    "gpt-image-2.6-sunburst"
+  ],
+  "links": [
+    {
+      "label": {
+        "zh": "GPT Image 图像生成文档",
+        "en": "GPT Image Generation Reference"
+      },
+      "href": {
+        "zh": "/zh/api-reference/image-series/gpt-image/generate",
+        "en": "/en/api-reference/image-series/gpt-image/generate"
+      }
+    },
+    {
+      "label": {
+        "zh": "价格与能力目录接口",
+        "en": "Public Pricing and Contracts API"
+      },
+      "href": {
+        "zh": "/zh/api-reference/account/pricing",
+        "en": "/en/api-reference/account/pricing"
+      }
+    }
+  ],
+  "body": {
+    "zh": "## 新增独立型号与统一定价\n\n在保留统一兼容入口 `gpt-image-2.6`（支持 `version=flare|sunburst`，默认 `flare`）的基础上，新增两个独立锁定型号，方便客户端按模型 ID 直接路由与鉴权：\n\n- **`gpt-image-2.6-flare`**：固定锁定 `flare`（侧重生成速度）。省略 `version` 或传入 `flare` 均可；传入 `sunburst` 或其他值将在预扣费前返回 HTTP 400。\n- **`gpt-image-2.6-sunburst`**：固定锁定 `sunburst`（侧重精细构图与多轮编辑一致性）。省略 `version` 或传入 `sunburst` 均可；传入 `flare` 或其他值将在预扣费前返回 HTTP 400。\n- **共享合同与定价（USD / 张）**：三款模型均通过 `POST /v1/images/generations` 提交异步任务（仅 JSON，不支持 multipart），支持 `1K` / `2K` / `4K` 与最多 16 张参考图。标准分组 `default`（1.0x）定价 `1K $0.011`、`2K $0.039`、`4K $0.052`；经济分组 `gpt-image-2.6-eco`（0.65x）定价 `1K $0.00715`、`2K $0.02535`、`4K $0.0338`。\n\n完整参数约束与示例请查阅 [GPT Image 图像生成文档](/zh/api-reference/image-series/gpt-image/generate)。",
+    "en": "## Dedicated Models with Identical Pricing\n\nAlongside the unified compatible entry `gpt-image-2.6` (supporting `version=flare|sunburst`, defaulting to `flare`), two dedicated model IDs are now available for direct routing:\n\n- **`gpt-image-2.6-flare`**: locked to `flare` (built for fast iteration). Omit `version` or pass `flare`; passing `sunburst` or any other value returns HTTP 400 before billing.\n- **`gpt-image-2.6-sunburst`**: locked to `sunburst` (built for editing precision and multi-round consistency). Omit `version` or pass `sunburst`; passing `flare` or any other value returns HTTP 400 before billing.\n- **Shared Contract and Pricing (USD / image)**: all three submit asynchronous tasks via `POST /v1/images/generations` (JSON only; multipart is rejected) with `1K` / `2K` / `4K` tiers and up to 16 reference images. Standard group `default` (1.0x) is priced at `1K $0.011`, `2K $0.039`, and `4K $0.052`; economy group `gpt-image-2.6-eco` (0.65x) is priced at `1K $0.00715`, `2K $0.02535`, and `4K $0.0338`.\n\nSee the [GPT Image Generation Reference](/en/api-reference/image-series/gpt-image/generate) for full parameter limits and examples."
+  },
+  "title": {
+    "zh": "新增 GPT Image 2.6 Flare 与 Sunburst 独立型号",
+    "en": "Launched Dedicated GPT Image 2.6 Flare and Sunburst Models"
+  },
+  "summary": {
+    "zh": "新增独立锁定型号 gpt-image-2.6-flare 与 gpt-image-2.6-sunburst，保留统一入口 gpt-image-2.6；三款定价一致（default 1K $0.011 / eco 0.65x）。",
+    "en": "Added dedicated models gpt-image-2.6-flare and gpt-image-2.6-sunburst alongside unified entry gpt-image-2.6, all sharing identical pricing (default 1K $0.011, eco 0.65x)."
+  },
+  "tags": [
+    "gpt-image",
+    "openai",
+    "image"
+  ]
+}

@@ -2,9 +2,62 @@
   "schema_version": 1,
   "page": 1,
   "page_size": 50,
-  "total": 116,
+  "total": 117,
   "total_pages": 3,
   "items": [
+    {
+      "id": "2026-12-31-gpt-image-2-6-flare-sunburst",
+      "published_at": "2026-12-31",
+      "type": "model_launch",
+      "modality": [
+        "image"
+      ],
+      "title": {
+        "zh": "新增 GPT Image 2.6 Flare 与 Sunburst 独立型号",
+        "en": "Launched Dedicated GPT Image 2.6 Flare and Sunburst Models"
+      },
+      "summary": {
+        "zh": "新增独立锁定型号 gpt-image-2.6-flare 与 gpt-image-2.6-sunburst，保留统一入口 gpt-image-2.6；三款定价一致（default 1K $0.011 / eco 0.65x）。",
+        "en": "Added dedicated models gpt-image-2.6-flare and gpt-image-2.6-sunburst alongside unified entry gpt-image-2.6, all sharing identical pricing (default 1K $0.011, eco 0.65x)."
+      },
+      "models": [
+        "gpt-image-2.6",
+        "gpt-image-2.6-flare",
+        "gpt-image-2.6-sunburst"
+      ],
+      "tags": [
+        "gpt-image",
+        "openai",
+        "image"
+      ],
+      "links": [
+        {
+          "label": {
+            "zh": "GPT Image 图像生成文档",
+            "en": "GPT Image Generation Reference"
+          },
+          "href": {
+            "zh": "/zh/api-reference/image-series/gpt-image/generate",
+            "en": "/en/api-reference/image-series/gpt-image/generate"
+          }
+        },
+        {
+          "label": {
+            "zh": "价格与能力目录接口",
+            "en": "Public Pricing and Contracts API"
+          },
+          "href": {
+            "zh": "/zh/api-reference/account/pricing",
+            "en": "/en/api-reference/account/pricing"
+          }
+        }
+      ],
+      "body": {
+        "zh": "## 新增独立型号与统一定价\n\n在保留统一兼容入口 `gpt-image-2.6`（支持 `version=flare|sunburst`，默认 `flare`）的基础上，新增两个独立锁定型号，方便客户端按模型 ID 直接路由与鉴权：\n\n- **`gpt-image-2.6-flare`**：固定锁定 `flare`（侧重生成速度）。省略 `version` 或传入 `flare` 均可；传入 `sunburst` 或其他值将在预扣费前返回 HTTP 400。\n- **`gpt-image-2.6-sunburst`**：固定锁定 `sunburst`（侧重精细构图与多轮编辑一致性）。省略 `version` 或传入 `sunburst` 均可；传入 `flare` 或其他值将在预扣费前返回 HTTP 400。\n- **共享合同与定价（USD / 张）**：三款模型均通过 `POST /v1/images/generations` 提交异步任务（仅 JSON，不支持 multipart），支持 `1K` / `2K` / `4K` 与最多 16 张参考图。标准分组 `default`（1.0x）定价 `1K $0.011`、`2K $0.039`、`4K $0.052`；经济分组 `gpt-image-2.6-eco`（0.65x）定价 `1K $0.00715`、`2K $0.02535`、`4K $0.0338`。\n\n完整参数约束与示例请查阅 [GPT Image 图像生成文档](/zh/api-reference/image-series/gpt-image/generate)。",
+        "en": "## Dedicated Models with Identical Pricing\n\nAlongside the unified compatible entry `gpt-image-2.6` (supporting `version=flare|sunburst`, defaulting to `flare`), two dedicated model IDs are now available for direct routing:\n\n- **`gpt-image-2.6-flare`**: locked to `flare` (built for fast iteration). Omit `version` or pass `flare`; passing `sunburst` or any other value returns HTTP 400 before billing.\n- **`gpt-image-2.6-sunburst`**: locked to `sunburst` (built for editing precision and multi-round consistency). Omit `version` or pass `sunburst`; passing `flare` or any other value returns HTTP 400 before billing.\n- **Shared Contract and Pricing (USD / image)**: all three submit asynchronous tasks via `POST /v1/images/generations` (JSON only; multipart is rejected) with `1K` / `2K` / `4K` tiers and up to 16 reference images. Standard group `default` (1.0x) is priced at `1K $0.011`, `2K $0.039`, and `4K $0.052`; economy group `gpt-image-2.6-eco` (0.65x) is priced at `1K $0.00715`, `2K $0.02535`, and `4K $0.0338`.\n\nSee the [GPT Image Generation Reference](/en/api-reference/image-series/gpt-image/generate) for full parameter limits and examples."
+      },
+      "schema_version": 1
+    },
     {
       "id": "2026-12-31-seedance-2-6-flash-480p",
       "published_at": "2026-12-31",
@@ -2274,56 +2327,6 @@
       "body": {
         "en": "## Pricing alignment\n\nTwo public model prices now match the amount actually charged by the gateway.\n\n### GPT Image 2.5 (`gpt-image-2.5`)\n\n- Standard output is **3 OmniMux points per image** (USD 0.30 service base).\n- The dedicated economy image group remains **¥0.01 per image** and is unchanged.\n- Billing stays per generated image; the platform quote before submission remains the source of truth.\n\n### Seedance 2.5 (`seedance-2-5`)\n\n- Per-second tier prices are now published as **¥2.85/second (480p)** and **¥3.92/second (720p)**.\n- Billing remains by requested video duration; the fixed-duration per-task ID `seedance-2-5-task` is unaffected.\n\nThe public pricing endpoint and the model quote shown before submission are the authoritative price for any individual request.",
         "zh": "## 计费口径对齐\n\n以下两个公开模型的价格现与网关实际扣费一致。\n\n### GPT Image 2.5（`gpt-image-2.5`）\n\n- 标准生图统一为 **3 积分/张**（服务基准价 USD 0.30）。\n- 生图特惠档维持 **¥0.01/张**，价格不变。\n- 仍按实际输出张数计费；提交前平台报价为最终依据。\n\n### Seedance 2.5（`seedance-2-5`）\n\n- 按秒档位价现公示为实际计费价：**480p ¥2.85/秒**、**720p ¥3.92/秒**。\n- 仍按请求的视频时长计费；固定时长的按次任务 ID `seedance-2-5-task` 不受影响。\n\n任何单次请求的价格以公开 pricing 接口和提交前报价为准。"
-      },
-      "schema_version": 1
-    },
-    {
-      "id": "2026-10-20-viral-recreate",
-      "published_at": "2026-10-20",
-      "type": "capability",
-      "modality": [
-        "video"
-      ],
-      "title": {
-        "en": "Viral recreation: analyze a reference clip, then generate from the compiled prompt",
-        "zh": "爆款复刻：拆解参考视频，再用编译提示词生成"
-      },
-      "summary": {
-        "en": "Two account-API endpoints decompose a 4-15 second reference clip into one compiled prompt plus a structured breakdown, and return an exact credit price per quality. Generation adds mode=recreate on POST /api/influencer/v1/videos.",
-        "zh": "两个账号接口把 4–15 秒参考视频拆解成一条编译提示词与结构化拆解，并返回各清晰度的精确积分报价；生成侧在 POST /api/influencer/v1/videos 新增 mode=recreate。"
-      },
-      "models": [],
-      "tags": [
-        "recreation",
-        "async-task",
-        "pricing",
-        "influencer"
-      ],
-      "links": [
-        {
-          "label": {
-            "en": "Recreation analysis API",
-            "zh": "复刻拆解接口"
-          },
-          "href": {
-            "en": "/en/api-reference/account/influencer/recreate-analyze",
-            "zh": "/zh/api-reference/account/influencer/recreate-analyze"
-          }
-        },
-        {
-          "label": {
-            "en": "Create Character Video",
-            "zh": "创建角色视频"
-          },
-          "href": {
-            "en": "/en/api-reference/account/influencer/create-video",
-            "zh": "/zh/api-reference/account/influencer/create-video"
-          }
-        }
-      ],
-      "body": {
-        "en": "Viral recreation adds a reference-video analysis step to the account creation API. The reference clip is **decomposition material only**: it never enters a generation model, so the later generation request carries images and one compiled prompt and no video or audio reference.\n\n## New endpoints\n\n- `POST /api/influencer/v1/recreations/analyze` (`influencer_creation:write`) accepts a 4-15 second public HTTPS clip (MP4/MOV, at most 64 MiB), 1-9 reference images and an optional creative intent of up to 1200 characters. It answers HTTP 202 with `{task_id, status: \"waiting\", progress: \"0%\"}`.\n- `GET /api/influencer/v1/recreations/{task_id}` (`influencer_creation:read`) reports `running`, `success` or `failed`. Success carries one compiled prompt, a `viral-recreate.analysis/1` structured breakdown, one reading per reference image, and `meta` with the derived `duration_sec`, `reference_duration_sec`, `aspect_ratio: \"9:16\"` and `pricing`.\n\n## Generation\n\n`POST /api/influencer/v1/videos` accepts `mode: \"recreate\"`. It takes no reference video, requires `prompt` plus `image_urls`, requires `duration_sec` equal to the analyzed `meta.duration_sec` (whole seconds, 4-15), fixes framing to `9:16`, and accepts `resolution` `480p` or `720p`.\n\n## Billing and limits\n\n- Analysis is not billed separately; its cost is included in the generation price.\n- `meta.pricing` reports the exact credits per selectable quality at the derived duration, so the generate control can show the amount the pre-charge takes instead of an estimate. Recreation is the only video mode with a precise upfront quote.\n- Each account has 20 analyses per day by default (server-configurable). Excess returns 429 `recreate_analysis_limit` with `Retry-After`.\n- An unparseable clip, a clip outside 4-15 seconds, or a failed prompt gate ends the analysis job as `failed` with a public `message`; the analysis itself bills nothing.\n\n## Documentation\n\n- [Recreation analysis API](/en/api-reference/account/influencer/recreate-analyze)\n- [Create Character Video](/en/api-reference/account/influencer/create-video)",
-        "zh": "爆款复刻在账号创作接口中新增「参考视频拆解」这一步。参考视频只作**拆解素材**：不进入生成模型，后续生成请求只带图片和一条编译好的提示词，不带视频或音频参考。\n\n## 新增接口\n\n- `POST /api/influencer/v1/recreations/analyze`（`influencer_creation:write`）接受 4–15 秒公网 HTTPS 参考视频（MP4/MOV，最大 64 MiB）、1–9 张参考图与最多 1200 字符的可选创作意图，返回 HTTP 202 与 `{task_id, status: \"waiting\", progress: \"0%\"}`。\n- `GET /api/influencer/v1/recreations/{task_id}`（`influencer_creation:read`）返回 `running`、`success` 或 `failed`。成功时带一条编译提示词、`viral-recreate.analysis/1` 结构化拆解、每张参考图一条解读，以及包含推导 `duration_sec`、`reference_duration_sec`、`aspect_ratio: \"9:16\"` 与 `pricing` 的 `meta`。\n\n## 生成\n\n`POST /api/influencer/v1/videos` 新增 `mode: \"recreate\"`：不带参考视频，必须提供 `prompt` 与 `image_urls`，`duration_sec` 需等于拆解返回的 `meta.duration_sec`（整秒，4–15），画幅固定 `9:16`，`resolution` 为 `480p` 或 `720p`。\n\n## 计费与限制\n\n- 拆解不单独计费，成本含在生成价格内。\n- `meta.pricing` 返回该推导时长下各清晰度的精确积分，生成按钮可直接展示预扣金额，不需要自行估算。爆款复刻是唯一提供生成前精确报价的视频模式。\n- 每个账号默认每日 20 次拆解（服务端可配置），超出返回 429 `recreate_analysis_limit` 与 `Retry-After`。\n- 参考视频无法解析、时长不在 4–15 秒、或提示词未通过门禁时，拆解任务以 `failed` 结束并带公开 `message`；拆解本身不计费。\n\n## 文档\n\n- [复刻拆解接口](/zh/api-reference/account/influencer/recreate-analyze)\n- [创建角色视频](/zh/api-reference/account/influencer/create-video)"
       },
       "schema_version": 1
     }

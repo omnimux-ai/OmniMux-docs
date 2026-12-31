@@ -1,17 +1,23 @@
 ---
 title: "GPT Image 图像生成"
 sidebarTitle: "GPT Image 图像生成"
-description: "GPT Image 2.6 异步图像生成与多参考图编辑接口规范及定价说明。"
+description: "GPT Image 2.6 系列（gpt-image-2.6、gpt-image-2.6-flare、gpt-image-2.6-sunburst）异步图像生成与多参考图编辑接口规范及定价说明。"
 openapi: "openapi/ops/image/zh/gpt-image.json POST /v1/images/generations"
 ---
 
 <Note>
-公开目录已完成升级：`gpt-image-2.6` 现为标准公开入口（支持 `version=flare|sunburst`、`1K / 2K / 4K` 与最多 16 张参考图）；`gpt-image-2.5` 与 `gpt-image-2.5-flare` 已从公开目录退市。既有独立型号 `gpt-image-2.5-sunburst` 保留其原有合同与线路。
+公开目录已完成升级：除统一兼容入口 `gpt-image-2.6`（支持 `version=flare|sunburst`，默认 `flare`）外，现新增独立锁定型号 `gpt-image-2.6-flare` 与 `gpt-image-2.6-sunburst`，三者定价与参数规格完全一致。`gpt-image-2.5` 与 `gpt-image-2.5-flare` 已从公开目录退市，既有独立型号 `gpt-image-2.5-sunburst` 保留其原有合同与线路。
 </Note>
 
-## 标准规格（`gpt-image-2.6`）
+## 标准规格（`gpt-image-2.6` / `gpt-image-2.6-flare` / `gpt-image-2.6-sunburst`）
 
-标准路线仅接受 JSON 提交（不支持 multipart 文件上传），通过 `POST /v1/images/generations` 创建异步任务并返回 `task_id`，随后轮询 `GET /v1/images/tasks/{task_id}` 获取生成状态与图片结果，并可通过 `GET /v1/images/{task_id}/content`（或 `GET /v1/tasks/{task_id}/artifacts`）下载成品。每次固定生成 1 张静态图片（`n` 省略或为 `1`），支持 `png`（默认）、`jpeg`（含 `jpg` 别名）或 `webp`。
+| 模型 ID | 变体行为 | 说明 |
+| --- | --- | --- |
+| `gpt-image-2.6` | 接受 `version=flare`（默认）或 `sunburst` | 统一兼容入口，适合希望通过参数切换变体的集成方 |
+| `gpt-image-2.6-flare` | 固定锁定 `flare` | 独立型号；省略 `version` 或传 `flare` 均可用，传 `sunburst` 返回 HTTP 400 |
+| `gpt-image-2.6-sunburst` | 固定锁定 `sunburst` | 独立型号；省略 `version` 或传 `sunburst` 均可用，传 `flare` 返回 HTTP 400 |
+
+三款公开模型共享同一套异步合同，仅接受 JSON 提交（不支持 multipart 文件上传），通过 `POST /v1/images/generations` 创建异步任务并返回 `task_id`，随后轮询 `GET /v1/images/tasks/{task_id}` 获取生成状态与图片结果，并可通过 `GET /v1/images/{task_id}/content`（或 `GET /v1/tasks/{task_id}/artifacts`）下载成品。每次固定生成 1 张静态图片（`n` 省略或为 `1`），支持 `png`（默认）、`jpeg`（含 `jpg` 别名）或 `webp`。
 
 | 比例 (`size` / `aspect_ratio`) | 1K 输出像素 | 2K 输出像素 | 4K 输出像素 |
 | --- | --- | --- | --- |
@@ -30,7 +36,7 @@ openapi: "openapi/ops/image/zh/gpt-image.json POST /v1/images/generations"
 
 ## 变体、画质与复杂度
 
-- `version`：`flare`（默认，优先生成速度）或 `sunburst`（优先构图细节与多轮编辑一致性）。
+- `version`：在 `gpt-image-2.6` 上可选 `flare`（默认，优先生成速度）或 `sunburst`（优先构图细节与多轮编辑一致性）；在 `gpt-image-2.6-flare` 与 `gpt-image-2.6-sunburst` 上可省略，若显式传入必须与模型 ID 一致，冲突时会在预扣费前返回 HTTP 400。
 - `quality`：`auto`、`low`、`medium`、`high`、`xhigh`、`max`（可选，省略由模型自动决定）。
 - `complexity`：`low`、`medium`、`high`（可选，控制场景规划精细度）。
 - 提示词 `prompt`：必填且非全空白，不超过 **32000 个 Unicode 字符**。
@@ -52,17 +58,18 @@ openapi: "openapi/ops/image/zh/gpt-image.json POST /v1/images/generations"
 - 透明背景 `background=transparent`
 - 遮罩编辑（`mask` / `mask_url`）、标记叠加编辑（`markup` / `markup_url`）
 - `output_format` 为 `gif` 或 `svg`
+- 独立型号传入冲突的 `version`（例如在 `gpt-image-2.6-flare` 传入 `version=sunburst`）
 - 像素宽高尺寸或 multipart 文件上传
 
 ## 定价规则
 
-按实际输出分辨率分三档固定按张计费，**`flare` 与 `sunburst` 完全同价**；画质（`quality`）、复杂度（`complexity`）、输出格式（`png`/`jpeg`/`webp`）以及最多 16 张参考图均**不额外收费**：
+三款模型（`gpt-image-2.6`、`gpt-image-2.6-flare`、`gpt-image-2.6-sunburst`）按实际输出分辨率分三档固定按张计费，**`flare` 与 `sunburst` 完全同价**；画质（`quality`）、复杂度（`complexity`）、输出格式（`png`/`jpeg`/`webp`）以及最多 16 张参考图均**不额外收费**：
 
-| 分辨率 (`resolution`) | 公开单价（USD / 张） |
-| --- | --- |
-| `1K`（默认） | **$0.011** |
-| `2K` | **$0.039** |
-| `4K` | **$0.052** |
+| 分辨率 (`resolution`) | 标准分组 `default`（1.0x） | 经济分组 `gpt-image-2.6-eco`（0.65x） |
+| --- | --- | --- |
+| `1K`（默认） | **$0.011** | **$0.00715** |
+| `2K` | **$0.039** | **$0.02535** |
+| `4K` | **$0.052** | **$0.0338** |
 
 失败任务自动全额退还预扣额度。
 
@@ -73,12 +80,20 @@ openapi: "openapi/ops/image/zh/gpt-image.json POST /v1/images/generations"
 <Panel>
 <RequestExample>
 
-```bash curl
+```bash flare
 curl --request POST \
   --url https://api.omnimux.ai/v1/images/generations \
   --header 'Authorization: Bearer <token>' \
   --header 'Content-Type: application/json' \
-  --data '{"model": "gpt-image-2.6", "version": "flare", "prompt": "一只橘猫趴在阳光窗台上，雨后城市背景，温暖电影光影", "resolution": "1K", "size": "16:9", "quality": "high", "output_format": "png", "n": 1}'
+  --data '{"model": "gpt-image-2.6-flare", "prompt": "一只橘猫趴在阳光窗台上，雨后城市背景，温暖电影光影", "resolution": "1K", "size": "16:9", "quality": "high", "output_format": "png", "n": 1}'
+```
+
+```bash sunburst
+curl --request POST \
+  --url https://api.omnimux.ai/v1/images/generations \
+  --header 'Authorization: Bearer <token>' \
+  --header 'Content-Type: application/json' \
+  --data '{"model": "gpt-image-2.6-sunburst", "prompt": "保留主体构图与材质细节，将背景替换为黄昏海边露台", "resolution": "2K", "size": "16:9", "image_urls": ["https://example.com/reference.png"], "n": 1}'
 ```
 
 ```bash poll
@@ -91,7 +106,7 @@ curl --request GET \
 <ResponseExample>
 
 ```json 200 — task accepted
-{"id": "task_01EXAMPLE", "task_id": "task_01EXAMPLE", "status": "queued", "model": "gpt-image-2.6", "created_at": 1796131420}
+{"id": "task_01EXAMPLE", "task_id": "task_01EXAMPLE", "status": "queued", "model": "gpt-image-2.6-flare", "created_at": 1796131420}
 ```
 
 ```json 200 — task completed
@@ -99,7 +114,7 @@ curl --request GET \
 ```
 
 ```json 400
-{"error":{"message":"gpt-image-2.6 n must be 1","type":"invalid_request_error","code":"invalid_request"}}
+{"error":{"message":"gpt-image-2.6-flare only supports version=flare","type":"invalid_request_error","code":"invalid_request"}}
 ```
 
 ```json 402

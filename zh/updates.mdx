@@ -9,6 +9,27 @@ rss: true
 
 分页：**第 1 页** · [第 2 页](/zh/updates/page-2) · [第 3 页](/zh/updates/page-3)
 
+<a id="2026-12-31-gpt-image-2-6-flare-sunburst"></a>
+
+<Update label="2026 年 12 月 31 日" tags={["新模型", "图像"]} rss={{ title: "新增 GPT Image 2.6 Flare 与 Sunburst 独立型号" }}>
+
+  ## 新增独立型号与统一定价
+
+  在保留统一兼容入口 `gpt-image-2.6`（支持 `version=flare|sunburst`，默认 `flare`）的基础上，新增两个独立锁定型号，方便客户端按模型 ID 直接路由与鉴权：
+
+  - **`gpt-image-2.6-flare`**：固定锁定 `flare`（侧重生成速度）。省略 `version` 或传入 `flare` 均可；传入 `sunburst` 或其他值将在预扣费前返回 HTTP 400。
+  - **`gpt-image-2.6-sunburst`**：固定锁定 `sunburst`（侧重精细构图与多轮编辑一致性）。省略 `version` 或传入 `sunburst` 均可；传入 `flare` 或其他值将在预扣费前返回 HTTP 400。
+  - **共享合同与定价（USD / 张）**：三款模型均通过 `POST /v1/images/generations` 提交异步任务（仅 JSON，不支持 multipart），支持 `1K` / `2K` / `4K` 与最多 16 张参考图。标准分组 `default`（1.0x）定价 `1K $0.011`、`2K $0.039`、`4K $0.052`；经济分组 `gpt-image-2.6-eco`（0.65x）定价 `1K $0.00715`、`2K $0.02535`、`4K $0.0338`。
+
+  完整参数约束与示例请查阅 [GPT Image 图像生成文档](/zh/api-reference/image-series/gpt-image/generate)。
+
+  ### 链接
+
+  - [GPT Image 图像生成文档](/zh/api-reference/image-series/gpt-image/generate)
+  - [价格与能力目录接口](/zh/api-reference/account/pricing)
+
+</Update>
+
 <a id="2026-12-31-seedance-2-6-flash-480p"></a>
 
 <Update label="2026 年 12 月 31 日" tags={["能力更新", "视频"]} rss={{ title: "Seedance 2.6 Flash 新增 480p、自动时长、自适应画幅与 5 段视频编辑/延长" }}>
@@ -1101,40 +1122,6 @@ rss: true
 
   - [GPT Image 接口文档](/zh/api-reference/image-series/gpt-image/generate)
   - [Seedance 2.5 接口文档](/zh/api-reference/video-series/models/seedance-2-5)
-
-</Update>
-
-<a id="2026-10-20-viral-recreate"></a>
-
-<Update label="2026 年 10 月 20 日" tags={["能力更新", "视频"]} rss={{ title: "爆款复刻：拆解参考视频，再用编译提示词生成" }}>
-
-  爆款复刻在账号创作接口中新增「参考视频拆解」这一步。参考视频只作**拆解素材**：不进入生成模型，后续生成请求只带图片和一条编译好的提示词，不带视频或音频参考。
-
-  ## 新增接口
-
-  - `POST /api/influencer/v1/recreations/analyze`（`influencer_creation:write`）接受 4–15 秒公网 HTTPS 参考视频（MP4/MOV，最大 64 MiB）、1–9 张参考图与最多 1200 字符的可选创作意图，返回 HTTP 202 与 `{task_id, status: "waiting", progress: "0%"}`。
-  - `GET /api/influencer/v1/recreations/{task_id}`（`influencer_creation:read`）返回 `running`、`success` 或 `failed`。成功时带一条编译提示词、`viral-recreate.analysis/1` 结构化拆解、每张参考图一条解读，以及包含推导 `duration_sec`、`reference_duration_sec`、`aspect_ratio: "9:16"` 与 `pricing` 的 `meta`。
-
-  ## 生成
-
-  `POST /api/influencer/v1/videos` 新增 `mode: "recreate"`：不带参考视频，必须提供 `prompt` 与 `image_urls`，`duration_sec` 需等于拆解返回的 `meta.duration_sec`（整秒，4–15），画幅固定 `9:16`，`resolution` 为 `480p` 或 `720p`。
-
-  ## 计费与限制
-
-  - 拆解不单独计费，成本含在生成价格内。
-  - `meta.pricing` 返回该推导时长下各清晰度的精确积分，生成按钮可直接展示预扣金额，不需要自行估算。爆款复刻是唯一提供生成前精确报价的视频模式。
-  - 每个账号默认每日 20 次拆解（服务端可配置），超出返回 429 `recreate_analysis_limit` 与 `Retry-After`。
-  - 参考视频无法解析、时长不在 4–15 秒、或提示词未通过门禁时，拆解任务以 `failed` 结束并带公开 `message`；拆解本身不计费。
-
-  ## 文档
-
-  - [复刻拆解接口](/zh/api-reference/account/influencer/recreate-analyze)
-  - [创建角色视频](/zh/api-reference/account/influencer/create-video)
-
-  ### 链接
-
-  - [复刻拆解接口](/zh/api-reference/account/influencer/recreate-analyze)
-  - [创建角色视频](/zh/api-reference/account/influencer/create-video)
 
 </Update>
 
