@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "2027-01-01-app-outfit-weighted-browse",
+  "published_at": "2027-01-01",
+  "rank": 0,
+  "type": "capability",
+  "modality": [
+    "platform"
+  ],
+  "title": {
+    "en": "Weighted Outfit Browsing",
+    "zh": "App 服饰加权随机"
+  },
+  "summary": {
+    "en": "Eligible outfits can appear earlier in seeded App browsing while pages keep a stable order.",
+    "zh": "部分服饰在 App 随机浏览时更容易靠前，同一轮浏览的翻页顺序保持稳定。"
+  },
+  "models": [],
+  "links": [
+    {
+      "label": {
+        "en": "List Public Assets",
+        "zh": "查询公共素材"
+      },
+      "href": {
+        "en": "/en/api-reference/account/assets/items",
+        "zh": "/zh/api-reference/account/assets/items"
+      }
+    }
+  ],
+  "body": {
+    "en": "On gateway versions that support weighted outfit browsing, `GET /api/assets/v1/items` uses catalog weights for `surface=app&usage=costume` with `shuffle_seed` and no search term or collection. Eligible outfits have three times the selection weight of standard outfits at each draw. The order can vary with the seed, and each outfit appears at most once. Keep the same seed, filters, page size and catalog version to page through one ordering.",
+    "zh": "在支持服饰加权随机的网关版本上，`GET /api/assets/v1/items` 会对带有 `shuffle_seed` 的 App 服饰浏览请求应用目录权重。请求需包含 `surface=app` 和 `usage=costume`，且不指定搜索词或精选集合。每次抽取时，符合条件的服饰权重为普通服饰的三倍。更换种子可得到不同顺序，每套服饰最多出现一次。沿用种子、筛选条件、每页条数和目录版本即可继续翻页。"
+  }
+}

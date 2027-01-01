@@ -9,6 +9,18 @@ Stay up to date with OmniMux gateway model launches and platform changes. The fu
 
 Pages: **Page 1** · [Page 2](/en/updates/page-2) · [Page 3](/en/updates/page-3)
 
+<a id="2027-01-01-app-outfit-weighted-browse"></a>
+
+<Update label="January 1, 2027" tags={["Improvements", "Platform"]} rss={{ title: "Weighted Outfit Browsing" }}>
+
+  On gateway versions that support weighted outfit browsing, `GET /api/assets/v1/items` uses catalog weights for `surface=app&usage=costume` with `shuffle_seed` and no search term or collection. Eligible outfits have three times the selection weight of standard outfits at each draw. The order can vary with the seed, and each outfit appears at most once. Keep the same seed, filters, page size and catalog version to page through one ordering.
+
+  ### Links
+
+  - [List Public Assets](/en/api-reference/account/assets/items)
+
+</Update>
+
 <a id="2026-12-31-gpt-image-2-6-flare-sunburst"></a>
 
 <Update label="December 31, 2026" tags={["New models", "Image"]} rss={{ title: "Launched Dedicated GPT Image 2.6 Flare and Sunburst Models" }}>
@@ -1093,34 +1105,6 @@ Pages: **Page 1** · [Page 2](/en/updates/page-2) · [Page 3](/en/updates/page-3
 
   ### Links
 
-  - [Seedance 2.5 API Reference](/en/api-reference/video-series/models/seedance-2-5)
-
-</Update>
-
-<a id="2026-10-21-gpt-image-seedance-pricing"></a>
-
-<Update label="October 21, 2026" tags={["Pricing", "Image", "Video"]} rss={{ title: "GPT Image 2.5 and Seedance 2.5 pricing alignment" }}>
-
-  ## Pricing alignment
-
-  Two public model prices now match the amount actually charged by the gateway.
-
-  ### GPT Image 2.5 (`gpt-image-2.5`)
-
-  - Standard output is **3 OmniMux points per image** (USD 0.30 service base).
-  - The dedicated economy image group remains **¥0.01 per image** and is unchanged.
-  - Billing stays per generated image; the platform quote before submission remains the source of truth.
-
-  ### Seedance 2.5 (`seedance-2-5`)
-
-  - Per-second tier prices are now published as **¥2.85/second (480p)** and **¥3.92/second (720p)**.
-  - Billing remains by requested video duration; the fixed-duration per-task ID `seedance-2-5-task` is unaffected.
-
-  The public pricing endpoint and the model quote shown before submission are the authoritative price for any individual request.
-
-  ### Links
-
-  - [GPT Image API Reference](/en/api-reference/image-series/gpt-image/generate)
   - [Seedance 2.5 API Reference](/en/api-reference/video-series/models/seedance-2-5)
 
 </Update>

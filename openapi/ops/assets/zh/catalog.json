@@ -263,7 +263,7 @@
             "name": "facet.gender",
             "in": "query",
             "required": false,
-            "description": "主体属性。其他属性同样使用 facet.<key> 形式。",
+            "description": "主体属性。其他公开属性同样使用 facet.<key> 形式。",
             "schema": {
               "type": "string"
             }
@@ -299,7 +299,7 @@
             "name": "shuffle_seed",
             "in": "query",
             "required": false,
-            "description": "分页前随机排列所有符合条件素材的种子。后续页沿用相同种子、筛选条件、每页条数和目录版本。省略时按目录顺序展示。关键词搜索和精选集合沿用各自的顺序。",
+            "description": "分页前随机排列所有符合条件素材的种子。在支持服饰加权随机的网关版本上，App 服饰浏览在带种子且无关键词或精选集合时使用目录权重。后续页沿用相同种子、筛选条件、每页条数和目录版本。省略种子时按目录顺序展示。关键词搜索和精选集合沿用各自的顺序。",
             "schema": {
               "type": "string",
               "minLength": 1,

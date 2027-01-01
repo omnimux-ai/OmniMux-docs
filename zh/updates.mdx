@@ -9,6 +9,18 @@ rss: true
 
 分页：**第 1 页** · [第 2 页](/zh/updates/page-2) · [第 3 页](/zh/updates/page-3)
 
+<a id="2027-01-01-app-outfit-weighted-browse"></a>
+
+<Update label="2027 年 1 月 1 日" tags={["能力更新", "平台"]} rss={{ title: "App 服饰加权随机" }}>
+
+  在支持服饰加权随机的网关版本上，`GET /api/assets/v1/items` 会对带有 `shuffle_seed` 的 App 服饰浏览请求应用目录权重。请求需包含 `surface=app` 和 `usage=costume`，且不指定搜索词或精选集合。每次抽取时，符合条件的服饰权重为普通服饰的三倍。更换种子可得到不同顺序，每套服饰最多出现一次。沿用种子、筛选条件、每页条数和目录版本即可继续翻页。
+
+  ### 链接
+
+  - [查询公共素材](/zh/api-reference/account/assets/items)
+
+</Update>
+
 <a id="2026-12-31-gpt-image-2-6-flare-sunburst"></a>
 
 <Update label="2026 年 12 月 31 日" tags={["新模型", "图像"]} rss={{ title: "新增 GPT Image 2.6 Flare 与 Sunburst 独立型号" }}>
@@ -1093,34 +1105,6 @@ rss: true
 
   ### 链接
 
-  - [Seedance 2.5 接口文档](/zh/api-reference/video-series/models/seedance-2-5)
-
-</Update>
-
-<a id="2026-10-21-gpt-image-seedance-pricing"></a>
-
-<Update label="2026 年 10 月 21 日" tags={["价格调整", "图像", "视频"]} rss={{ title: "GPT Image 2.5 与 Seedance 2.5 计费口径对齐" }}>
-
-  ## 计费口径对齐
-
-  以下两个公开模型的价格现与网关实际扣费一致。
-
-  ### GPT Image 2.5（`gpt-image-2.5`）
-
-  - 标准生图统一为 **3 积分/张**（服务基准价 USD 0.30）。
-  - 生图特惠档维持 **¥0.01/张**，价格不变。
-  - 仍按实际输出张数计费；提交前平台报价为最终依据。
-
-  ### Seedance 2.5（`seedance-2-5`）
-
-  - 按秒档位价现公示为实际计费价：**480p ¥2.85/秒**、**720p ¥3.92/秒**。
-  - 仍按请求的视频时长计费；固定时长的按次任务 ID `seedance-2-5-task` 不受影响。
-
-  任何单次请求的价格以公开 pricing 接口和提交前报价为准。
-
-  ### 链接
-
-  - [GPT Image 接口文档](/zh/api-reference/image-series/gpt-image/generate)
   - [Seedance 2.5 接口文档](/zh/api-reference/video-series/models/seedance-2-5)
 
 </Update>
