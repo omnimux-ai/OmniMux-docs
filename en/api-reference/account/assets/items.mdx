@@ -13,6 +13,8 @@ Filters can be combined. Use `usage` for a creative reference slot and `media_ty
 
 For browsing, pass `shuffle_seed` to shuffle all matching assets before pagination. Use a single value of 1–64 ASCII letters, digits, underscores or hyphens. Empty, invalid or repeated values return HTTP 400. Omit the parameter to use the catalog order. Keyword searches and curated collections keep their existing order.
 
+Gateway versions with weighted outfit browsing apply it to seeded requests with `surface=app` and `usage=costume` when there is no search term or collection. The gateway reads the weight from the catalog record. On each draw, an outfit with the string `"3"` in `facets.app_browse_weight` has three times the selection weight of a standard outfit still in the pool. Each outfit appears at most once. With the same seed and catalog version, filtering keeps the relative order of the remaining outfits.
+
 Start at page 1. Reuse the same seed, filters, page size and the first response's `data.version` on subsequent pages. Choose a new seed to reshuffle when starting a new browsing session. On `409`, discard the accumulated pages and restart at page 1 without the stale `version`. `has_more` indicates whether another page is available.
 
 The default page size is 24. Values outside 1–60 return `400`. The `modality=all` filter includes all modalities.

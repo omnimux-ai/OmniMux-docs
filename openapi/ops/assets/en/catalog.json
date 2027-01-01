@@ -299,7 +299,7 @@
             "name": "shuffle_seed",
             "in": "query",
             "required": false,
-            "description": "Seed for shuffling all matching assets before pagination. Reuse it with the same filters, page size and version across pages. Omit it for catalog order. Keyword searches and curated collections retain their existing order.",
+            "description": "Seed for shuffling all matching assets before pagination. On gateway versions with weighted outfit browsing, seeded App costume requests without a keyword or collection use catalog weights. Reuse the seed, filters, page size and version across pages. Omit the seed for catalog order. Keyword searches and curated collections retain their existing order.",
             "schema": {
               "type": "string",
               "minLength": 1,

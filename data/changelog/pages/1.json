@@ -2,9 +2,44 @@
   "schema_version": 1,
   "page": 1,
   "page_size": 50,
-  "total": 117,
+  "total": 118,
   "total_pages": 3,
   "items": [
+    {
+      "id": "2027-01-01-app-outfit-weighted-browse",
+      "published_at": "2027-01-01",
+      "type": "capability",
+      "modality": [
+        "platform"
+      ],
+      "title": {
+        "en": "Weighted Outfit Browsing",
+        "zh": "App 服饰加权随机"
+      },
+      "summary": {
+        "en": "Eligible outfits can appear earlier in seeded App browsing while pages keep a stable order.",
+        "zh": "部分服饰在 App 随机浏览时更容易靠前，同一轮浏览的翻页顺序保持稳定。"
+      },
+      "models": [],
+      "tags": [],
+      "links": [
+        {
+          "label": {
+            "en": "List Public Assets",
+            "zh": "查询公共素材"
+          },
+          "href": {
+            "en": "/en/api-reference/account/assets/items",
+            "zh": "/zh/api-reference/account/assets/items"
+          }
+        }
+      ],
+      "body": {
+        "en": "On gateway versions that support weighted outfit browsing, `GET /api/assets/v1/items` uses catalog weights for `surface=app&usage=costume` with `shuffle_seed` and no search term or collection. Eligible outfits have three times the selection weight of standard outfits at each draw. The order can vary with the seed, and each outfit appears at most once. Keep the same seed, filters, page size and catalog version to page through one ordering.",
+        "zh": "在支持服饰加权随机的网关版本上，`GET /api/assets/v1/items` 会对带有 `shuffle_seed` 的 App 服饰浏览请求应用目录权重。请求需包含 `surface=app` 和 `usage=costume`，且不指定搜索词或精选集合。每次抽取时，符合条件的服饰权重为普通服饰的三倍。更换种子可得到不同顺序，每套服饰最多出现一次。沿用种子、筛选条件、每页条数和目录版本即可继续翻页。"
+      },
+      "schema_version": 1
+    },
     {
       "id": "2026-12-31-gpt-image-2-6-flare-sunburst",
       "published_at": "2026-12-31",
@@ -2274,59 +2309,6 @@
       "body": {
         "en": "## Desktop surface pricing\n\n`seedance-2-5` keeps one public model ID and one base price. The desktop surface adds two model-specific groups on top of it:\n\n| Group | Effective price |\n| --- | --- |\n| `desktop-480p` | **¥0.92/second** |\n| `desktop-720p` | **¥1.31/second** |\n\n- The Web groups `seedance-2-5-480p` (¥2.85/second) and `seedance-2-5-720p` (¥3.92/second) are unchanged.\n- Billing remains per requested second; resolution is still fixed per tier.\n- The model ID, base price and upstream channels are unchanged; only the group tier differs.\n\nThe public pricing endpoint and the model quote shown before submission remain the authoritative price for any individual request.",
         "zh": "## 桌面端计费分组\n\n`seedance-2-5` 仍只保留一个公开模型 ID 与一个基准价。桌面端在此基础上新增两个模型专属分组：\n\n| 分组 | 实际计费价 |\n| --- | --- |\n| `desktop-480p` | **¥0.92/秒** |\n| `desktop-720p` | **¥1.31/秒** |\n\n- Web 端分组 `seedance-2-5-480p`（¥2.85/秒）与 `seedance-2-5-720p`（¥3.92/秒）不变。\n- 仍按请求时长按秒计费；每档分辨率固定。\n- 模型 ID、基准价与上游渠道均未改变，仅分组档位不同。\n\n任何单次请求的价格以公开 pricing 接口和提交前报价为准。"
-      },
-      "schema_version": 1
-    },
-    {
-      "id": "2026-10-21-gpt-image-seedance-pricing",
-      "published_at": "2026-10-21",
-      "type": "pricing",
-      "modality": [
-        "image",
-        "video"
-      ],
-      "title": {
-        "en": "GPT Image 2.5 and Seedance 2.5 pricing alignment",
-        "zh": "GPT Image 2.5 与 Seedance 2.5 计费口径对齐"
-      },
-      "summary": {
-        "en": "GPT Image 2.5 standard output is now 3 OmniMux points per image; the Seedance 2.5 tier labels now show the actual per-second prices. The economy image tier remains ¥0.01 per image.",
-        "zh": "GPT Image 2.5 标准生图统一为 3 积分/张；Seedance 2.5 两个档位标签改为实际按秒价；生图特惠档仍为 ¥0.01/张。"
-      },
-      "models": [
-        "gpt-image-2.5",
-        "seedance-2-5"
-      ],
-      "tags": [
-        "pricing",
-        "image",
-        "video"
-      ],
-      "links": [
-        {
-          "label": {
-            "en": "GPT Image API Reference",
-            "zh": "GPT Image 接口文档"
-          },
-          "href": {
-            "en": "/en/api-reference/image-series/gpt-image/generate",
-            "zh": "/zh/api-reference/image-series/gpt-image/generate"
-          }
-        },
-        {
-          "label": {
-            "en": "Seedance 2.5 API Reference",
-            "zh": "Seedance 2.5 接口文档"
-          },
-          "href": {
-            "en": "/en/api-reference/video-series/models/seedance-2-5",
-            "zh": "/zh/api-reference/video-series/models/seedance-2-5"
-          }
-        }
-      ],
-      "body": {
-        "en": "## Pricing alignment\n\nTwo public model prices now match the amount actually charged by the gateway.\n\n### GPT Image 2.5 (`gpt-image-2.5`)\n\n- Standard output is **3 OmniMux points per image** (USD 0.30 service base).\n- The dedicated economy image group remains **¥0.01 per image** and is unchanged.\n- Billing stays per generated image; the platform quote before submission remains the source of truth.\n\n### Seedance 2.5 (`seedance-2-5`)\n\n- Per-second tier prices are now published as **¥2.85/second (480p)** and **¥3.92/second (720p)**.\n- Billing remains by requested video duration; the fixed-duration per-task ID `seedance-2-5-task` is unaffected.\n\nThe public pricing endpoint and the model quote shown before submission are the authoritative price for any individual request.",
-        "zh": "## 计费口径对齐\n\n以下两个公开模型的价格现与网关实际扣费一致。\n\n### GPT Image 2.5（`gpt-image-2.5`）\n\n- 标准生图统一为 **3 积分/张**（服务基准价 USD 0.30）。\n- 生图特惠档维持 **¥0.01/张**，价格不变。\n- 仍按实际输出张数计费；提交前平台报价为最终依据。\n\n### Seedance 2.5（`seedance-2-5`）\n\n- 按秒档位价现公示为实际计费价：**480p ¥2.85/秒**、**720p ¥3.92/秒**。\n- 仍按请求的视频时长计费；固定时长的按次任务 ID `seedance-2-5-task` 不受影响。\n\n任何单次请求的价格以公开 pricing 接口和提交前报价为准。"
       },
       "schema_version": 1
     }

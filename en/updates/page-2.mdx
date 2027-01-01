@@ -9,6 +9,34 @@ Stay up to date with OmniMux gateway model launches and platform changes. The fu
 
 Pages: [Page 1](/en/updates) · **Page 2** · [Page 3](/en/updates/page-3)
 
+<a id="2026-10-21-gpt-image-seedance-pricing"></a>
+
+<Update label="October 21, 2026" tags={["Pricing", "Image", "Video"]} rss={{ title: "GPT Image 2.5 and Seedance 2.5 pricing alignment" }}>
+
+  ## Pricing alignment
+
+  Two public model prices now match the amount actually charged by the gateway.
+
+  ### GPT Image 2.5 (`gpt-image-2.5`)
+
+  - Standard output is **3 OmniMux points per image** (USD 0.30 service base).
+  - The dedicated economy image group remains **¥0.01 per image** and is unchanged.
+  - Billing stays per generated image; the platform quote before submission remains the source of truth.
+
+  ### Seedance 2.5 (`seedance-2-5`)
+
+  - Per-second tier prices are now published as **¥2.85/second (480p)** and **¥3.92/second (720p)**.
+  - Billing remains by requested video duration; the fixed-duration per-task ID `seedance-2-5-task` is unaffected.
+
+  The public pricing endpoint and the model quote shown before submission are the authoritative price for any individual request.
+
+  ### Links
+
+  - [GPT Image API Reference](/en/api-reference/image-series/gpt-image/generate)
+  - [Seedance 2.5 API Reference](/en/api-reference/video-series/models/seedance-2-5)
+
+</Update>
+
 <a id="2026-10-20-viral-recreate"></a>
 
 <Update label="October 20, 2026" tags={["Improvements", "Video"]} rss={{ title: "Viral recreation: analyze a reference clip, then generate from the compiled prompt" }}>
@@ -1182,39 +1210,6 @@ Pages: [Page 1](/en/updates) · **Page 2** · [Page 3](/en/updates/page-3)
 
   - [Video task poll](/en/api-reference/tasks/video-task)
   - [Pricing](/en/api-reference/account/pricing)
-
-</Update>
-
-<a id="2026-07-30-minimax-h3"></a>
-
-<Update label="July 30, 2026" tags={["New models", "Video"]} rss={{ title: "MiniMax H3 — text-to-video and frame variants" }}>
-
-  ## MiniMax H3
-
-  **MiniMax H3** video models are now available on OmniMux.
-
-  ### New models
-
-  | Model ID | Role |
-  | --- | --- |
-  | `minimax-h3` | Standard text/image-to-video |
-  | `minimax-h3-t2v` | Text-to-video |
-  | `minimax-h3-flf` | First/last-frame style I2V |
-  | `minimax-h3-fl2va` | FL2VA-oriented path |
-  | `minimax-h3-endframe` | End-frame reference I2V |
-
-  ### API
-
-  - **Create:** `POST /v1/video/generations`
-  - **Poll:** `GET /v1/video/generations/{task_id}`
-
-  Async only — submit once, then poll task status.
-
-  ### Links
-
-  - [MiniMax H3 Video](/en/api-reference/video-series/models/minimax-h3)
-  - [MiniMax H3 T2V](/en/api-reference/video-series/models/minimax-h3-t2v)
-  - [Video task poll](/en/api-reference/tasks/video-task)
 
 </Update>
 
