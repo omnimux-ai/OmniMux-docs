@@ -263,7 +263,7 @@
             "name": "facet.gender",
             "in": "query",
             "required": false,
-            "description": "主体属性。其他属性同样使用 facet.<key> 形式。",
+            "description": "主体属性。其他公开属性同样使用 facet.<key> 形式。",
             "schema": {
               "type": "string"
             }

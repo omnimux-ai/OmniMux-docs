@@ -263,7 +263,7 @@
             "name": "facet.gender",
             "in": "query",
             "required": false,
-            "description": "Gender facet. Other facet keys use the same facet.<key> syntax.",
+            "description": "Gender facet. Other public facets use the same facet.<key> syntax.",
             "schema": {
               "type": "string"
             }

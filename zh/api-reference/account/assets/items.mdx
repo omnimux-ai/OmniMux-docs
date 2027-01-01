@@ -9,11 +9,13 @@ openapi: "openapi/ops/assets/zh/catalog.json GET /api/assets/v1/items"
 
 使用 `market=cn` 或 `market=non-cn` 按语言分组筛选。App 即使省略 `market` 也只返回 `cn` 素材。App 请求 `non-cn` 时返回 HTTP 400。
 
-支持组合筛选。`usage` 指定创作用途，如编辑器只接受图片，再传 `media_type=image`。`facet.<key>` 按属性值精确筛选，例如 `facet.gender=female`。列表预览使用 `thumb_url`。
+支持组合筛选。`usage` 指定创作用途，如编辑器只接受图片，再传 `media_type=image`。`facet.<key>` 按公开属性值精确筛选，例如 `facet.gender=female`。列表预览使用 `thumb_url`。
 
 浏览时可传入 `shuffle_seed`，在分页前随机排列所有符合筛选条件的素材。请传入一个由 1–64 个 ASCII 英文字母、数字、下划线或连字符组成的值。空值、非法值或重复传参返回 HTTP 400。省略该参数时按目录顺序展示。关键词搜索和精选集合沿用各自的顺序。
 
 支持服饰加权随机的网关版本会在 App 服饰浏览时应用目录权重。请求需包含 `shuffle_seed`、`surface=app` 和 `usage=costume`，且不指定搜索词或精选集合。每次抽取时，`facets.app_browse_weight` 为字符串 `"3"` 的服饰，抽取权重是池中普通服饰的三倍。每套服饰最多出现一次。种子和目录版本相同时，筛选后保留剩余服饰的相对顺序。
+
+目录权重仅用于排序。关键词搜索排除该属性，按 `facet.app_browse_weight=3` 筛选时返回 HTTP 200 和空列表。
 
 从第 1 页开始。后续页沿用同一个种子、筛选条件、每页条数和首次响应的 `data.version`。开始新一轮浏览时可以更换种子，重新随机排序。若收到 `409`，清除已累积的分页结果，去掉旧 `version` 重新取第 1 页。可通过 `has_more` 判断是否有下一页。
 
