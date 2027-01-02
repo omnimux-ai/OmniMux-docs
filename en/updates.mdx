@@ -9,6 +9,72 @@ Stay up to date with OmniMux gateway model launches and platform changes. The fu
 
 Pages: **Page 1** · [Page 2](/en/updates/page-2) · [Page 3](/en/updates/page-3)
 
+<a id="2027-01-02-extended-social-ecommerce-data-apis"></a>
+
+<Update label="January 2, 2027" tags={["New models", "Social data"]} rss={{ title: "11 new social and e-commerce data models (Facebook, Reddit, Threads, Pinterest, Amazon, Shopify, WeChat OA)" }}>
+
+  ## New social & e-commerce data APIs
+
+  Eleven managed read-only data models are now available on `POST /v1/chat/completions` with `Authorization: Bearer sk-...` and optional header `X-Omnimux-Group: data-social` (auto-routed when omitted). Pass business fields at the top level alongside a dummy `messages` array.
+
+  ### Models & base pricing (per successful request)
+
+  | Platform | Model ID | Base price |
+  | --- | --- | --- |
+  | Facebook | `facebook-page-posts` | `$0.001` |
+  | Facebook | `facebook-reel` | `$0.001` |
+  | Reddit | `reddit-search` | `$0.001` |
+  | Reddit | `reddit-post` | `$0.0015` |
+  | Threads | `threads-profile` | `$0.002` |
+  | Pinterest | `pinterest-search` | `$0.0015` |
+  | Pinterest | `pinterest-pin` | `$0.002` |
+  | Amazon | `amazon-product` | `$0.001` |
+  | Amazon | `amazon-search` | `$0.001` |
+  | Shopify | `shopify-products` | `$0.0015` |
+  | WeChat Official Account | `wechat-oa-search` | `$0.015` |
+
+  ### Highlights
+
+  - **Response envelope:** returns `{ "code": 200, "data": { ... } }` on success; validation errors, empty responses, and missing resources return non-200 HTTP statuses without charging.
+  - **Shopify normalization:** `shopify-products` accepts store slugs, `.myshopify.com`, custom domains, or full URLs and strips common suffixes automatically.
+  - **Pinterest detail constraint:** `pinterest-pin` requires a numeric pin ID or numeric pin URL (encoded `e1_...` search URLs return HTTP 400 and are not charged).
+  - **Amazon marketplaces:** supports 20 regional domains (`amazon.com`, `amazon.co.uk`, `amazon.de`, `amazon.co.jp`, and more).
+
+  ### Links
+
+  - [Facebook Page Posts](/en/api-reference/social-data/facebook/page-posts)
+  - [Reddit Post Detail](/en/api-reference/social-data/reddit/post-detail)
+  - [Amazon Product Detail](/en/api-reference/social-data/amazon/product-detail)
+  - [Shopify Store Products](/en/api-reference/social-data/shopify/store-products)
+  - [WeChat OA Article Search](/en/api-reference/social-data/wechat-oa/article-search)
+
+</Update>
+
+<a id="2027-01-02-web-reader-per-request-pricing"></a>
+
+<Update label="January 2, 2027" tags={["Pricing", "Platform"]} rss={{ title: "Web Reader moves to flat $0.002/request billing with web-reader-v1" }}>
+
+  ## Web Reader flat per-request billing
+
+  `POST /v1/reader` now uses flat per-request billing instead of variable output-token billing, making costs predictable regardless of page length.
+
+  ### Changes
+
+  - **Canonical Model ID:** `web-reader-v1` (recommended for all new integrations).
+  - **Legacy Alias:** `jina-reader-v1` continues to work with identical fields, output format, and pricing.
+  - **Pricing:** flat **`$0.002` per successful request** (independent of returned markdown length; failed requests, empty responses, and 4xx/5xx errors are not charged).
+  - **Formats:** `markdown` (default `text/markdown`) and `json` (`code`, `status`, `data.title`, `data.url`, `data.content`).
+  - **Routing:** optional header `X-Omnimux-Group: data-reader` (auto-routed when omitted).
+
+  Final billing includes applicable group and membership multipliers on the live pricing page.
+
+  ### Links
+
+  - [Web Reader API Reference](/en/api-reference/reader-series/models/web-reader-v1)
+  - [Legacy Alias Reference](/en/api-reference/reader-series/models/jina-reader-v1)
+
+</Update>
+
 <a id="2027-01-02-economy-tier-price-reduction"></a>
 
 <Update label="January 2, 2027" tags={["Pricing", "Text", "Video"]} rss={{ title: "Price cuts for DeepSeek Flash and Muse Video 2.0 economy groups" }}>
@@ -1050,64 +1116,6 @@ Pages: **Page 1** · [Page 2](/en/updates/page-2) · [Page 3](/en/updates/page-3
   ### Links
 
   - [Wan 3.0 video generation](/en/api-reference/video-series/models/wan-3.0)
-
-</Update>
-
-<a id="2026-10-23-h3-unoffered-resolution-rejected"></a>
-
-<Update label="October 23, 2026" tags={["Improvements", "Video"]} rss={{ title: "H3 video: unoffered resolution tiers are rejected explicitly" }}>
-
-  ## Change
-
-  `minimax-h3-video` supports three billing tiers: `480p`, `736p` and `768p`. The upstream-only `1088p` and `1440p` tiers were wrongly reachable through the public enum; they are removed now, so a request carrying one returns `400` (`plugin_usage_invalid`).
-
-  ## Impact
-
-  - The model bills per second and has no resolution dimension, so `1088p` / `1440p` cannot be priced on their own. Before this change such a request was accepted and precharged at the base rate (measured: 12500 raw_quota), the upstream run ended in `FAILED`, and the quota was refunded in full — the tier had neither a price nor a reliable run.
-  - Unoffered tiers now fail closed: the request is rejected instead of being silently downgraded to `768p` or billed as `768p`.
-  - The published `480p` / `736p` / `768p` contract and prices are unchanged.
-
-  ## Documentation
-
-  - [MiniMax H3 video line](/en/api-reference/video-series/models/minimax-h3-video)
-
-  ### Links
-
-  - [MiniMax H3 video line](/en/api-reference/video-series/models/minimax-h3-video)
-
-</Update>
-
-<a id="2026-10-23-autodl-h3-video-restore"></a>
-
-<Update label="October 23, 2026" tags={["New models", "Video"]} rss={{ title: "MiniMax H3 video line restored with tier groups" }}>
-
-  **MiniMax H3 video line** (`minimax-h3-video`) is available again, served by AutoDL ComfyUI workflows.
-
-  ## Restored
-
-  - **Model ID:** `minimax-h3-video`
-  - **Contract:** `POST /v1/videos`, polled through `GET /v1/videos/{task_id}` (plugin line: the path differs from the other video series models, and `/v1/video/generations` returns 503)
-  - **Tiers:** standard (default, 1.0×), `minimax-h3-video-fast` (0.9×), `minimax-h3-video-pro` (1.15×)
-  - **Billing:** 0.025 USD/second (¥0.17/second at FX 6.8); `raw_quota = 0.025 × 500000 × seconds × GroupRatio`
-
-  ## Capabilities and limits
-
-  - One ID selects its endpoint from the request shape: text-to-video, image reference, image + audio, lip sync and first-last frame. When nothing matches it returns 400 instead of silently falling back.
-  - The fast and higher-quality tiers serve image reference and image + audio only, capped at 768p.
-  - Offered resolutions are 480p / 736p / 768p. 1080p and the higher upstream tiers have no published price and are not offered.
-  - Duration is 1–15 seconds (default 5); some shapes cap at 10 or 12 seconds.
-
-  ## New parameter
-
-  - `mode` (`高速模式` / `高质模式`, default `高质模式`): accepted by the nine-image and nine-image-three-audio endpoints added on 2026-10-23.
-
-  ## Documentation
-
-  - [MiniMax H3 video line](/en/api-reference/video-series/models/minimax-h3-video)
-
-  ### Links
-
-  - [MiniMax H3 video line](/en/api-reference/video-series/models/minimax-h3-video)
 
 </Update>
 

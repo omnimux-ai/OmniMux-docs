@@ -1,0 +1,198 @@
+---
+title: "Product Detail"
+sidebarTitle: "Product Detail"
+description: "Social data · Amazon · `amazon-product` ($0.001 per request)"
+api: "POST https://api.omnimux.ai/v1/chat/completions"
+---
+
+- Social **data read** via OpenAI Chat Completions shape; auth `sk-`
+- `model` is `amazon-product`; `messages` may be a dummy (e.g. `"."`)
+- Business params are **top-level** body fields (do not place them inside `messages`)
+- Optional header `X-Omnimux-Group: data-social` (resolved automatically when omitted)
+- Billing: **flat `$0.001` per successful request** (errors and empty responses are not charged)
+
+## Identity
+
+| Field | Value |
+| --- | --- |
+| Series | Social data |
+| Platform | Amazon |
+| Capability | Product detail |
+| model | `amazon-product` |
+| Base price | `$0.001` / request |
+
+## Endpoint
+
+| Method | Path |
+| --- | --- |
+| `POST` | `/v1/chat/completions` |
+
+Base URL: `https://api.omnimux.ai`
+
+## Authorizations
+
+| Name | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `Authorization` | header | string | yes | `Bearer sk-...` (API key) |
+| `X-Omnimux-Group` | header | string | no | Optional routing group (`data-social`); resolved automatically when omitted |
+
+## Body
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Must be `amazon-product` |
+| `messages` | array | yes | Dummy user message allowed |
+| `asin` | string | yes | 10-character Amazon ASIN or product URL (aliases: `url`, `id`) |
+| `amazon_domain` | string | no | Marketplace domain (alias: `domain`; inferred from URL or defaults to `amazon.com`). Supported: amazon.com, amazon.co.uk, amazon.de, amazon.fr, amazon.it, amazon.es, amazon.co.jp, amazon.ca, amazon.com.au, amazon.com.mx, amazon.com.br, amazon.in, amazon.sg, amazon.nl, amazon.se, amazon.pl, amazon.ae, amazon.sa, amazon.com.be, amazon.com.tr |
+| `language` | string | no | Optional response language code |
+
+## Response
+
+### 200
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `code` | integer | Status code (`200`) |
+| `data.search_metadata` | object | Request status and timing metadata |
+| `data.search_parameters` | object | Echoed ASIN and marketplace domain |
+| `data.product_results` | object | Core product details (title, price, rating, images) |
+| `data.about_item` | array | Product feature bullet points |
+| `data.product_details` | object | Structured specification table |
+| `data.related_products` | array | Related product items |
+
+Errors: right rail and [Error codes](/en/faqs/connection-usage).
+
+Check live per-request rates on [OmniMux Pricing](https://omnimux.ai/pricing).
+
+<Panel>
+
+<RequestExample>
+
+```bash cURL
+curl --request POST \
+  --url https://api.omnimux.ai/v1/chat/completions \
+  --header 'Authorization: Bearer <token>' \
+  --header 'Content-Type: application/json' \
+  --header 'X-Omnimux-Group: data-social' \
+  --data '{
+  "model": "amazon-product",
+  "messages": [
+    {
+      "role": "user",
+      "content": "."
+    }
+  ],
+  "asin": "B0CHWRXH8B",
+  "amazon_domain": "amazon.com"
+}'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 200,
+  "data": {
+    "search_metadata": {
+      "status": "Success"
+    },
+    "search_parameters": {
+      "asin": "B0CHWRXH8B",
+      "amazon_domain": "amazon.com"
+    },
+    "product_results": {
+      "title": "Example Amazon Product",
+      "asin": "B0CHWRXH8B"
+    },
+    "about_item": [],
+    "product_details": {},
+    "related_products": []
+  }
+}
+```
+
+```json 400
+{
+  "error": {
+    "message": "a valid 10-character amazon ASIN or product url is required",
+    "type": "invalid_request_error",
+    "code": "invalid_request"
+  }
+}
+```
+
+```json 401
+{
+  "error": {
+    "message": "Invalid token or authentication failed",
+    "type": "authentication_error",
+    "code": "unauthorized"
+  }
+}
+```
+
+```json 402
+{
+  "error": {
+    "message": "Insufficient quota. Please top up your account.",
+    "type": "insufficient_quota",
+    "code": "insufficient_quota"
+  }
+}
+```
+
+```json 403
+{
+  "error": {
+    "message": "Model not allowed for this token",
+    "type": "permission_error",
+    "code": "forbidden"
+  }
+}
+```
+
+```json 404
+{
+  "error": {
+    "message": "requested resource not found",
+    "type": "not_found_error",
+    "code": "not_found"
+  }
+}
+```
+
+```json 429
+{
+  "error": {
+    "message": "Rate limit exceeded",
+    "type": "rate_limit_error",
+    "code": "rate_limit_exceeded"
+  }
+}
+```
+
+```json 500
+{
+  "error": {
+    "message": "Internal server error",
+    "type": "server_error",
+    "code": "internal_error"
+  }
+}
+```
+
+```json 502
+{
+  "error": {
+    "message": "Upstream provider error",
+    "type": "server_error",
+    "code": "bad_gateway"
+  }
+}
+```
+
+</ResponseExample>
+
+</Panel>

@@ -1,0 +1,191 @@
+---
+title: "图钉搜索"
+sidebarTitle: "图钉搜索"
+description: "社交数据 · Pinterest · `pinterest-search`（$0.0015/次）"
+api: "POST https://api.omnimux.ai/v1/chat/completions"
+---
+
+- 社交数据 **读取** 能力：OpenAI Chat Completions 形态，鉴权 `sk-`
+- `model` 为 `pinterest-search`；`messages` 可传 dummy（如 `"."`）
+- 业务参数放在请求体 **top-level**，不要塞进 `messages`
+- 可选请求头 `X-Omnimux-Group: data-social`（省略时默认自动匹配）
+- 计费方式：**按成功请求次数固定计费，基准价 `$0.0015`/次**（失败与空响应不扣费）
+
+## 身份
+
+| 字段 | 值 |
+| --- | --- |
+| 系列 | 社交数据 |
+| 平台 | Pinterest |
+| 能力 | 图钉搜索 |
+| 模型 | `pinterest-search` |
+| 基准单价 | `$0.0015` / 次 |
+
+## 接口
+
+| 方法 | 路径 |
+| --- | --- |
+| `POST` | `/v1/chat/completions` |
+
+Base URL：`https://api.omnimux.ai`
+
+## 鉴权
+
+| 名称 | 位置 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- | --- |
+| `Authorization` | header | string | 是 | `Bearer sk-...`（API Key） |
+| `X-Omnimux-Group` | header | string | 否 | 可选分组头（`data-social`）；省略时自动匹配 |
+
+## 请求体
+
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `model` | string | 是 | 固定为 `pinterest-search` |
+| `messages` | array | 是 | 可传 dummy user message |
+| `query` | string | 是 | 搜索关键词（别名：`keyword`、`q`） |
+| `limit` | integer | 否 | 返回条数，范围 `1`–`20`（默认 `10`） |
+
+## 响应
+
+### 200
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `code` | integer | 状态码（`200`） |
+| `data.found` | boolean | 是否命中搜索结果（`true`） |
+| `data.data.items` | array | 图钉条目数组（含 `id`、`url`、`title`、`image`、`author`、`authorName`） |
+| `data.data.nextCursor` | string | 下一页游标（存在更多结果时返回） |
+
+错误形态见右栏示例与 [错误码](/zh/faqs/connection-usage)。
+
+实时按次费率见 [OmniMux 定价目录](https://omnimux.ai/pricing)。
+
+<Panel>
+
+<RequestExample>
+
+```bash cURL
+curl --request POST \
+  --url https://api.omnimux.ai/v1/chat/completions \
+  --header 'Authorization: Bearer <token>' \
+  --header 'Content-Type: application/json' \
+  --header 'X-Omnimux-Group: data-social' \
+  --data '{
+  "model": "pinterest-search",
+  "messages": [
+    {
+      "role": "user",
+      "content": "."
+    }
+  ],
+  "query": "minimalist desk",
+  "limit": 10
+}'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 200,
+  "data": {
+    "found": true,
+    "data": {
+      "items": [
+        {
+          "id": "e1_example_pin_id",
+          "url": "https://www.pinterest.com/pin/e1_example_pin_id/",
+          "title": "A Desk That Keeps It Simple"
+        }
+      ],
+      "nextCursor": null
+    }
+  }
+}
+```
+
+```json 400
+{
+  "error": {
+    "message": "query is required for pinterest-search",
+    "type": "invalid_request_error",
+    "code": "invalid_request"
+  }
+}
+```
+
+```json 401
+{
+  "error": {
+    "message": "Invalid token or authentication failed",
+    "type": "authentication_error",
+    "code": "unauthorized"
+  }
+}
+```
+
+```json 402
+{
+  "error": {
+    "message": "Insufficient quota. Please top up your account.",
+    "type": "insufficient_quota",
+    "code": "insufficient_quota"
+  }
+}
+```
+
+```json 403
+{
+  "error": {
+    "message": "Model not allowed for this token",
+    "type": "permission_error",
+    "code": "forbidden"
+  }
+}
+```
+
+```json 404
+{
+  "error": {
+    "message": "requested resource not found",
+    "type": "not_found_error",
+    "code": "not_found"
+  }
+}
+```
+
+```json 429
+{
+  "error": {
+    "message": "Rate limit exceeded",
+    "type": "rate_limit_error",
+    "code": "rate_limit_exceeded"
+  }
+}
+```
+
+```json 500
+{
+  "error": {
+    "message": "Internal server error",
+    "type": "server_error",
+    "code": "internal_error"
+  }
+}
+```
+
+```json 502
+{
+  "error": {
+    "message": "Upstream provider error",
+    "type": "server_error",
+    "code": "bad_gateway"
+  }
+}
+```
+
+</ResponseExample>
+
+</Panel>

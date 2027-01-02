@@ -2,9 +2,130 @@
   "schema_version": 1,
   "page": 3,
   "page_size": 50,
-  "total": 119,
+  "total": 121,
   "total_pages": 3,
   "items": [
+    {
+      "id": "2026-08-09-platform-api-updates",
+      "published_at": "2026-08-09",
+      "type": "platform",
+      "modality": [
+        "platform"
+      ],
+      "title": {
+        "en": "API Updates timeline opens",
+        "zh": "API 更新时间线上线"
+      },
+      "summary": {
+        "en": "Public developer changelog for model launches and platform changes.",
+        "zh": "面向开发者的公开更新时间线：模型上新与平台变更。"
+      },
+      "models": [],
+      "tags": [
+        "platform"
+      ],
+      "links": [
+        {
+          "label": {
+            "en": "Quickstart",
+            "zh": "快速开始"
+          },
+          "href": {
+            "en": "/en/quickstart",
+            "zh": "/zh/quickstart"
+          }
+        },
+        {
+          "label": {
+            "en": "Pricing",
+            "zh": "定价与账户"
+          },
+          "href": {
+            "en": "/en/api-reference/account/pricing",
+            "zh": "/zh/api-reference/account/pricing"
+          }
+        }
+      ],
+      "body": {
+        "en": "## API Updates\n\nOmniMux now publishes a dated **API Updates** feed so you can track gateway model launches and platform changes in one place.\n\n### What we log\n\n- **New models** — callable model IDs on live pricing\n- **Model updates** — modes, durations, resolutions, parameters\n- **Pricing** — material rate changes\n- **Platform** — auth, domains, public HTTP surfaces\n\n### How to call OmniMux\n\n| Surface | URL |\n| --- | --- |\n| Console | `https://omnimux.ai` |\n| OpenAI-compatible API | `https://api.omnimux.ai/v1` |\n| Docs | `https://docs.omnimux.ai` |\n| Status | `https://status.omnimux.ai` |\n\nAuth for relay: Bearer `sk-…` from the console. Full catalog always lives on console pricing — this page is the **change timeline**.",
+        "zh": "## API 更新\n\nOmniMux 现提供按日期排列的 **API 更新** 时间线，便于跟踪网关模型上新与平台变更。\n\n### 记录范围\n\n- **新模型** — 线上定价可调用的模型 ID\n- **模型更新** — 模式、时长、分辨率、参数\n- **价格调整** — 实质费率变化\n- **平台** — 鉴权、域名、公开 HTTP 面\n\n### 使用入口\n\n| 面 | URL |\n| --- | --- |\n| 控制台 | `https://omnimux.ai` |\n| OpenAI 兼容 API | `https://api.omnimux.ai/v1` |\n| 文档 | `https://docs.omnimux.ai` |\n| 状态页 | `https://status.omnimux.ai` |\n\nRelay 鉴权：控制台签发的 Bearer `sk-…`。完整目录以控制台定价为准——本页是 **变更时间线**。"
+      },
+      "schema_version": 1
+    },
+    {
+      "id": "2026-08-09-social-data",
+      "published_at": "2026-08-09",
+      "type": "model_launch",
+      "modality": [
+        "social-data"
+      ],
+      "title": {
+        "en": "Social data models — TikTok, Instagram, X, YouTube",
+        "zh": "社交数据模型 — TikTok / Instagram / X / YouTube"
+      },
+      "summary": {
+        "en": "Read-only social data via Chat Completions-style model IDs.",
+        "zh": "只读社交数据：Chat Completions 形态的模型 ID。"
+      },
+      "models": [
+        "tiktok-user",
+        "tiktok-posts",
+        "tiktok-video",
+        "tiktok-search",
+        "instagram-user",
+        "instagram-posts",
+        "instagram-post",
+        "instagram-search",
+        "x-user",
+        "x-posts",
+        "x-tweet",
+        "x-search",
+        "youtube-user",
+        "youtube-posts",
+        "youtube-video",
+        "youtube-search"
+      ],
+      "tags": [
+        "social-data"
+      ],
+      "links": [
+        {
+          "label": {
+            "en": "TikTok user profile",
+            "zh": "TikTok 用户资料"
+          },
+          "href": {
+            "en": "/en/api-reference/social-data/tiktok/user-profile",
+            "zh": "/zh/api-reference/social-data/tiktok/user-profile"
+          }
+        },
+        {
+          "label": {
+            "en": "X tweet detail",
+            "zh": "X 推文详情"
+          },
+          "href": {
+            "en": "/en/api-reference/social-data/x/tweet-detail",
+            "zh": "/zh/api-reference/social-data/x/tweet-detail"
+          }
+        },
+        {
+          "label": {
+            "en": "Create post (publishing)",
+            "zh": "创建帖子（社媒发布）"
+          },
+          "href": {
+            "en": "/en/api-reference/publishing/create-post",
+            "zh": "/zh/api-reference/publishing/create-post"
+          }
+        }
+      ],
+      "body": {
+        "en": "## Social data (read-only)\n\n**Social data** model IDs are available on OmniMux for read-only public profile and content style access. This is **not** social publishing.\n\n### Model IDs\n\n| Platform | IDs |\n| --- | --- |\n| TikTok | `tiktok-user`, `tiktok-posts`, `tiktok-video`, `tiktok-search` |\n| Instagram | `instagram-user`, `instagram-posts`, `instagram-post`, `instagram-search` |\n| X | `x-user`, `x-posts`, `x-tweet`, `x-search` |\n| YouTube | `youtube-user`, `youtube-posts`, `youtube-video`, `youtube-search` |\n\n### Publishing (different surface)\n\nConnect accounts and create posts use **`/api/social/v1/*`** with access token + `New-Api-User`. Do not mix that auth with gateway `sk-` Chat Completions.",
+        "zh": "## 社交数据（只读）\n\n**社交数据** 模型 ID 已在 OmniMux 可调用，用于只读的公开资料/内容类访问。**不是** 社媒发布。\n\n### 模型 ID\n\n| 平台 | ID |\n| --- | --- |\n| TikTok | `tiktok-user`、`tiktok-posts`、`tiktok-video`、`tiktok-search` |\n| Instagram | `instagram-user`、`instagram-posts`、`instagram-post`、`instagram-search` |\n| X | `x-user`、`x-posts`、`x-tweet`、`x-search` |\n| YouTube | `youtube-user`、`youtube-posts`、`youtube-video`、`youtube-search` |\n\n### 社媒发布（另一套面）\n\n连接账户与发帖走 **`/api/social/v1/*`**，鉴权为 access token + `New-Api-User`。勿与网关 `sk-` Chat Completions 混用。"
+      },
+      "schema_version": 1
+    },
     {
       "id": "2026-08-07-seedance-2-5",
       "published_at": "2026-08-07",

@@ -1,0 +1,205 @@
+---
+title: "Product Search"
+sidebarTitle: "Product Search"
+description: "Social data · Amazon · `amazon-search` ($0.001 per request)"
+api: "POST https://api.omnimux.ai/v1/chat/completions"
+---
+
+- Social **data read** via OpenAI Chat Completions shape; auth `sk-`
+- `model` is `amazon-search`; `messages` may be a dummy (e.g. `"."`)
+- Business params are **top-level** body fields (do not place them inside `messages`)
+- Optional header `X-Omnimux-Group: data-social` (resolved automatically when omitted)
+- Billing: **flat `$0.001` per successful request** (errors and empty responses are not charged)
+
+## Identity
+
+| Field | Value |
+| --- | --- |
+| Series | Social data |
+| Platform | Amazon |
+| Capability | Product search |
+| model | `amazon-search` |
+| Base price | `$0.001` / request |
+
+## Endpoint
+
+| Method | Path |
+| --- | --- |
+| `POST` | `/v1/chat/completions` |
+
+Base URL: `https://api.omnimux.ai`
+
+## Authorizations
+
+| Name | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `Authorization` | header | string | yes | `Bearer sk-...` (API key) |
+| `X-Omnimux-Group` | header | string | no | Optional routing group (`data-social`); resolved automatically when omitted |
+
+## Body
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Must be `amazon-search` |
+| `messages` | array | yes | Dummy user message allowed |
+| `query` | string | yes | Search keyword (aliases: `keyword`, `k`) |
+| `amazon_domain` | string | no | Marketplace domain (alias: `domain`; default `amazon.com`). Supported: amazon.com, amazon.co.uk, amazon.de, amazon.fr, amazon.it, amazon.es, amazon.co.jp, amazon.ca, amazon.com.au, amazon.com.mx, amazon.com.br, amazon.in, amazon.sg, amazon.nl, amazon.se, amazon.pl, amazon.ae, amazon.sa, amazon.com.be, amazon.com.tr |
+| `page` | integer | no | Optional positive page number |
+| `sort` | string | no | Optional sort parameter (alias: `s`) |
+
+## Response
+
+### 200
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `code` | integer | Status code (`200`) |
+| `data.search_metadata` | object | Request status metadata |
+| `data.search_parameters` | object | Echoed search query and marketplace domain |
+| `data.search_information` | object | Total results and search summary |
+| `data.organic_results` | array | Array of organic product listings |
+| `data.product_ads` | array | Array of sponsored product listings |
+| `data.pagination` | object | Pagination details |
+
+Errors: right rail and [Error codes](/en/faqs/connection-usage).
+
+Check live per-request rates on [OmniMux Pricing](https://omnimux.ai/pricing).
+
+<Panel>
+
+<RequestExample>
+
+```bash cURL
+curl --request POST \
+  --url https://api.omnimux.ai/v1/chat/completions \
+  --header 'Authorization: Bearer <token>' \
+  --header 'Content-Type: application/json' \
+  --header 'X-Omnimux-Group: data-social' \
+  --data '{
+  "model": "amazon-search",
+  "messages": [
+    {
+      "role": "user",
+      "content": "."
+    }
+  ],
+  "query": "mechanical keyboard",
+  "amazon_domain": "amazon.com"
+}'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 200,
+  "data": {
+    "search_metadata": {
+      "status": "Success"
+    },
+    "search_parameters": {
+      "k": "mechanical keyboard",
+      "amazon_domain": "amazon.com"
+    },
+    "search_information": {
+      "total_results": 1000
+    },
+    "organic_results": [
+      {
+        "asin": "B0EXAMPLE01",
+        "title": "Example Mechanical Keyboard"
+      }
+    ],
+    "product_ads": [],
+    "pagination": {
+      "current_page": 1
+    }
+  }
+}
+```
+
+```json 400
+{
+  "error": {
+    "message": "query is required for amazon-search",
+    "type": "invalid_request_error",
+    "code": "invalid_request"
+  }
+}
+```
+
+```json 401
+{
+  "error": {
+    "message": "Invalid token or authentication failed",
+    "type": "authentication_error",
+    "code": "unauthorized"
+  }
+}
+```
+
+```json 402
+{
+  "error": {
+    "message": "Insufficient quota. Please top up your account.",
+    "type": "insufficient_quota",
+    "code": "insufficient_quota"
+  }
+}
+```
+
+```json 403
+{
+  "error": {
+    "message": "Model not allowed for this token",
+    "type": "permission_error",
+    "code": "forbidden"
+  }
+}
+```
+
+```json 404
+{
+  "error": {
+    "message": "requested resource not found",
+    "type": "not_found_error",
+    "code": "not_found"
+  }
+}
+```
+
+```json 429
+{
+  "error": {
+    "message": "Rate limit exceeded",
+    "type": "rate_limit_error",
+    "code": "rate_limit_exceeded"
+  }
+}
+```
+
+```json 500
+{
+  "error": {
+    "message": "Internal server error",
+    "type": "server_error",
+    "code": "internal_error"
+  }
+}
+```
+
+```json 502
+{
+  "error": {
+    "message": "Upstream provider error",
+    "type": "server_error",
+    "code": "bad_gateway"
+  }
+}
+```
+
+</ResponseExample>
+
+</Panel>

@@ -1,0 +1,200 @@
+---
+title: "Web Reader API (web-reader-v1): URL to Markdown"
+sidebarTitle: "Web Reader"
+description: "Convert any public URL to LLM-ready Markdown or JSON via POST /v1/reader (model web-reader-v1) at a flat $0.002 per successful request."
+api: "POST https://api.omnimux.ai/v1/reader"
+---
+
+- Dedicated endpoint: `POST /v1/reader` with canonical `model` `web-reader-v1` (legacy alias `jina-reader-v1` remains supported with identical behavior and pricing)
+- Auth: Gateway Bearer (`Authorization: Bearer sk-...`); optional `X-Omnimux-Group: data-reader` (default auto-routing also resolves `data-reader`)
+- Converts any public `http://` or `https://` URL into clean Markdown or JSON for LLM prompts
+- Billing: **flat `$0.002` per successful request**, independent of returned page length (failed requests, empty responses, and 4xx/5xx errors are not charged; final billing reflects group and membership multipliers on [OmniMux Pricing](https://omnimux.ai/pricing))
+
+## Identity
+
+| Field | Value |
+| --- | --- |
+| Series | Reader series |
+| Brand | Web Reader |
+| model | `web-reader-v1` |
+| Legacy alias | `jina-reader-v1` |
+| Base price | `$0.002` / request |
+
+## Endpoint
+
+| Method | Path |
+| --- | --- |
+| `POST` | `/v1/reader` |
+
+Base URL: `https://api.omnimux.ai`
+
+## Authorizations
+
+| Name | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `Authorization` | header | string | yes | `Bearer sk-...` (OmniMux Gateway API key) |
+| `X-Omnimux-Group` | header | string | no | Optional routing group (`data-reader`); resolved automatically when omitted |
+
+## Body
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | **yes** | `web-reader-v1` (recommended) or legacy alias `jina-reader-v1` |
+| `url` | string | **yes** | Target public webpage URL (`http://` or `https://`) |
+| `return_format` | string | no | Response format: `markdown` (default) or `json` |
+| `target_selector` | string | no | CSS selector or tag to focus extraction on (e.g. `article`, `main`) |
+| `remove_selector` | string | no | CSS selector or tag to exclude from extraction (e.g. `header`, `footer`) |
+| `no_cache` | boolean | no | Set `true` to bypass cache and fetch a fresh copy when supported |
+
+## Response
+
+### 200 (Markdown default)
+
+Returns `text/markdown; charset=utf-8` with `Title:` (when available), `URL Source:`, and `Markdown Content:`.
+
+### 200 (JSON format)
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `code` | integer | Status code (`200`) |
+| `status` | integer | Extended status code (`20000`) |
+| `data` | object | Extracted content object |
+| `data.title` | string | Extracted page title |
+| `data.url` | string | Final canonical page URL |
+| `data.content` | string | Extracted page content in Markdown format |
+
+Errors: right rail and [Error codes](/en/faqs/connection-usage).
+
+Check live per-request rates on [OmniMux Pricing](https://omnimux.ai/pricing).
+
+<Panel>
+
+<RequestExample>
+
+```bash cURL (Markdown)
+curl --request POST \
+  --url https://api.omnimux.ai/v1/reader \
+  --header 'Authorization: Bearer <token>' \
+  --header 'Content-Type: application/json' \
+  --header 'X-Omnimux-Group: data-reader' \
+  --data '{
+  "model": "web-reader-v1",
+  "url": "https://example.com/article",
+  "return_format": "markdown"
+}'
+```
+
+```bash cURL (JSON with selectors)
+curl --request POST \
+  --url https://api.omnimux.ai/v1/reader \
+  --header 'Authorization: Bearer <token>' \
+  --header 'Content-Type: application/json' \
+  --header 'X-Omnimux-Group: data-reader' \
+  --data '{
+  "model": "web-reader-v1",
+  "url": "https://example.com/article",
+  "return_format": "json",
+  "target_selector": "article",
+  "remove_selector": "footer",
+  "no_cache": true
+}'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```markdown 200 (Markdown)
+Title: Example Article Title
+URL Source: https://example.com/article
+Markdown Content:
+# Example Article Title
+
+Here is the clean extracted text content of the target webpage...
+```
+
+```json 200 (JSON)
+{
+  "code": 200,
+  "status": 20000,
+  "data": {
+    "title": "Example Article Title",
+    "url": "https://example.com/article",
+    "content": "# Example Article Title\n\nExtracted content..."
+  }
+}
+```
+
+```json 400
+{
+  "error": {
+    "message": "a valid http(s) url is required",
+    "type": "invalid_request_error",
+    "code": "invalid_request"
+  }
+}
+```
+
+```json 401
+{
+  "error": {
+    "message": "Invalid API key",
+    "type": "authentication_error",
+    "code": "invalid_api_key"
+  }
+}
+```
+
+```json 402
+{
+  "error": {
+    "message": "Insufficient quota. Please top up your account.",
+    "type": "insufficient_quota",
+    "code": "insufficient_quota"
+  }
+}
+```
+
+```json 404
+{
+  "error": {
+    "message": "requested resource not found",
+    "type": "not_found_error",
+    "code": "not_found"
+  }
+}
+```
+
+```json 429
+{
+  "error": {
+    "message": "Rate limit exceeded",
+    "type": "rate_limit_error",
+    "code": "rate_limit_exceeded"
+  }
+}
+```
+
+```json 502
+{
+  "error": {
+    "message": "upstream reader returned empty markdown",
+    "type": "server_error",
+    "code": "empty_response"
+  }
+}
+```
+
+```json 503
+{
+  "error": {
+    "message": "Service temporarily unavailable",
+    "type": "server_error",
+    "code": "service_unavailable"
+  }
+}
+```
+
+</ResponseExample>
+
+</Panel>

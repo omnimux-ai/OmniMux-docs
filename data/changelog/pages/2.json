@@ -2,9 +2,91 @@
   "schema_version": 1,
   "page": 2,
   "page_size": 50,
-  "total": 119,
+  "total": 121,
   "total_pages": 3,
   "items": [
+    {
+      "id": "2026-10-23-h3-unoffered-resolution-rejected",
+      "published_at": "2026-10-23",
+      "type": "capability",
+      "modality": [
+        "video"
+      ],
+      "title": {
+        "en": "H3 video: unoffered resolution tiers are rejected explicitly",
+        "zh": "H3 视频：未开放分辨率档位改为显式拒绝"
+      },
+      "summary": {
+        "en": "`minimax-h3-video` keeps the three published tiers `480p` / `736p` / `768p`. The upstream-only `1088p` / `1440p` tiers were wrongly reachable and are now removed from the public enum: sending one returns `400` (`plugin_usage_invalid`) instead of being accepted at another tier's price.",
+        "zh": "`minimax-h3-video` 只保留已发布的 `480p` / `736p` / `768p` 三档。上游存在但未开放的 `1088p` / `1440p` 此前可被误用，现已从公开枚举移除：传入会返回 `400`（`plugin_usage_invalid`），不再被按其它档位的价格受理。"
+      },
+      "models": [
+        "minimax-h3-video"
+      ],
+      "tags": [
+        "video",
+        "resolution",
+        "fail-closed"
+      ],
+      "links": [
+        {
+          "label": {
+            "en": "MiniMax H3 video line",
+            "zh": "MiniMax H3 视频专线"
+          },
+          "href": {
+            "en": "/en/api-reference/video-series/models/minimax-h3-video",
+            "zh": "/zh/api-reference/video-series/models/minimax-h3-video"
+          }
+        }
+      ],
+      "body": {
+        "en": "## Change\n\n`minimax-h3-video` supports three billing tiers: `480p`, `736p` and `768p`. The upstream-only `1088p` and `1440p` tiers were wrongly reachable through the public enum; they are removed now, so a request carrying one returns `400` (`plugin_usage_invalid`).\n\n## Impact\n\n- The model bills per second and has no resolution dimension, so `1088p` / `1440p` cannot be priced on their own. Before this change such a request was accepted and precharged at the base rate (measured: 12500 raw_quota), the upstream run ended in `FAILED`, and the quota was refunded in full — the tier had neither a price nor a reliable run.\n- Unoffered tiers now fail closed: the request is rejected instead of being silently downgraded to `768p` or billed as `768p`.\n- The published `480p` / `736p` / `768p` contract and prices are unchanged.\n\n## Documentation\n\n- [MiniMax H3 video line](/en/api-reference/video-series/models/minimax-h3-video)",
+        "zh": "## 变更\n\n`minimax-h3-video` 只支持 `480p`、`736p`、`768p` 三个计费档位。上游存在但未开放的 `1088p` / `1440p` 此前可从公开枚举误用，现已移除：传入会返回 `400`（`plugin_usage_invalid`）。\n\n## 影响\n\n- 该模型按秒计费、没有分辨率维度，`1088p` / `1440p` 无法单独定价。改动前这类请求会被受理并按基准价预扣（实测 12500 raw_quota），上游最终 `FAILED`、配额全额退还 —— 即该档位既没有价格，实测也不可靠。\n- 未开放档位现在一律显式拒绝（fail-closed）：请求被拒，不会静默降级到 `768p`，也不会按 `768p` 计价。\n- 已发布的 `480p` / `736p` / `768p` 契约与价格不变。\n\n## 文档\n\n- [MiniMax H3 视频专线](/zh/api-reference/video-series/models/minimax-h3-video)"
+      },
+      "schema_version": 1
+    },
+    {
+      "id": "2026-10-23-autodl-h3-video-restore",
+      "published_at": "2026-10-23",
+      "type": "model_launch",
+      "modality": [
+        "video"
+      ],
+      "title": {
+        "en": "MiniMax H3 video line restored with tier groups",
+        "zh": "MiniMax H3 视频专线恢复上架并新增档位分组"
+      },
+      "summary": {
+        "en": "`minimax-h3-video` is available again on the AutoDL H3 line. One public ID now serves three tiers through request-scoped groups: standard (1.0×), `minimax-h3-video-fast` (0.9×) and `minimax-h3-video-pro` (1.15×). Billing stays per requested second at 0.025 USD/second, and the newest endpoints accept a `mode` parameter.",
+        "zh": "`minimax-h3-video` 在 AutoDL H3 线路恢复上架。同一个公开 ID 通过请求级分组提供三个档位：标准档 1.0×、`minimax-h3-video-fast` 0.9×、`minimax-h3-video-pro` 1.15×。计费仍按请求时长 0.025 USD/秒，最新端点新增 `mode` 参数。"
+      },
+      "models": [
+        "minimax-h3-video"
+      ],
+      "tags": [
+        "video",
+        "groups",
+        "pricing"
+      ],
+      "links": [
+        {
+          "label": {
+            "en": "MiniMax H3 video line",
+            "zh": "MiniMax H3 视频专线"
+          },
+          "href": {
+            "en": "/en/api-reference/video-series/models/minimax-h3-video",
+            "zh": "/zh/api-reference/video-series/models/minimax-h3-video"
+          }
+        }
+      ],
+      "body": {
+        "en": "**MiniMax H3 video line** (`minimax-h3-video`) is available again, served by AutoDL ComfyUI workflows.\n\n## Restored\n\n- **Model ID:** `minimax-h3-video`\n- **Contract:** `POST /v1/videos`, polled through `GET /v1/videos/{task_id}` (plugin line: the path differs from the other video series models, and `/v1/video/generations` returns 503)\n- **Tiers:** standard (default, 1.0×), `minimax-h3-video-fast` (0.9×), `minimax-h3-video-pro` (1.15×)\n- **Billing:** 0.025 USD/second (¥0.17/second at FX 6.8); `raw_quota = 0.025 × 500000 × seconds × GroupRatio`\n\n## Capabilities and limits\n\n- One ID selects its endpoint from the request shape: text-to-video, image reference, image + audio, lip sync and first-last frame. When nothing matches it returns 400 instead of silently falling back.\n- The fast and higher-quality tiers serve image reference and image + audio only, capped at 768p.\n- Offered resolutions are 480p / 736p / 768p. 1080p and the higher upstream tiers have no published price and are not offered.\n- Duration is 1–15 seconds (default 5); some shapes cap at 10 or 12 seconds.\n\n## New parameter\n\n- `mode` (`高速模式` / `高质模式`, default `高质模式`): accepted by the nine-image and nine-image-three-audio endpoints added on 2026-10-23.\n\n## Documentation\n\n- [MiniMax H3 video line](/en/api-reference/video-series/models/minimax-h3-video)",
+        "zh": "**MiniMax H3 视频专线**（`minimax-h3-video`）恢复上架，由 AutoDL ComfyUI 工作流承载。\n\n## 恢复上架\n\n- **Model ID：** `minimax-h3-video`\n- **接口契约：** `POST /v1/videos`，通过 `GET /v1/videos/{task_id}` 轮询（插件型线路，路径与视频系列其它模型不同；误用 `/v1/video/generations` 会返回 503）\n- **档位：** 标准档（默认，1.0×）、`minimax-h3-video-fast`（0.9×）、`minimax-h3-video-pro`（1.15×）\n- **计费：** 0.025 USD/秒（¥0.17/秒，FX 6.8）；`raw_quota = 0.025 × 500000 × 秒数 × GroupRatio`\n\n## 能力与限制\n\n- 同一 ID 按请求形态自动选端点：文生视频、多图参考、多图多音频、对口型、首尾帧；没有候选时返回 400，不静默降级。\n- 高速档与升级画质档只覆盖多图参考与多图多音频，分辨率上限 768p。\n- 公开分辨率档为 480p / 736p / 768p；1080p 与更高的上游档位没有已发布价格，不开放。\n- 时长 1–15 秒（默认 5 秒），部分形态上限 10 秒或 12 秒。\n\n## 新增参数\n\n- `mode`（`高速模式` / `高质模式`，默认 `高质模式`）：2026-10-23 新增的九图与九图三音端点接受该参数。\n\n## 文档\n\n- [MiniMax H3 视频专线](/zh/api-reference/video-series/models/minimax-h3-video)"
+      },
+      "schema_version": 1
+    },
     {
       "id": "2026-10-22-desktop-surface-pricing",
       "published_at": "2026-10-22",
@@ -2172,127 +2254,6 @@
       "body": {
         "en": "## New model\n\n- **Model ID:** `index-tts`\n- **Path:** `POST` / `GET` `/v1/video/generations` (GxgenAI task path; result is audio)\n- **Contract:** `metadata.nodeInfoList` required — node `4/audio` (reference clip) and `7/text` (script)\n\n## Docs fix\n\n- **`ltx-2-3-kj`** is a photo + audio lip-sync model. Prompt-only text-to-video examples were incorrect. Send image node `444` and audio node `1755`.",
         "zh": "## 新模型\n\n- **模型 ID：** `index-tts`\n- **路径：** `POST` / `GET` `/v1/video/generations`（GxgenAI 任务路径，产物为音频）\n- **合同：** 必须传 `metadata.nodeInfoList` — 节点 `4/audio`（参考音）和 `7/text`（文稿）\n\n## 文档更正\n\n- **`ltx-2-3-kj`** 是人设静帧 + 音频对口型，不是文生视频。请传图片节点 `444` 和音频节点 `1755`。"
-      },
-      "schema_version": 1
-    },
-    {
-      "id": "2026-08-09-platform-api-updates",
-      "published_at": "2026-08-09",
-      "type": "platform",
-      "modality": [
-        "platform"
-      ],
-      "title": {
-        "en": "API Updates timeline opens",
-        "zh": "API 更新时间线上线"
-      },
-      "summary": {
-        "en": "Public developer changelog for model launches and platform changes.",
-        "zh": "面向开发者的公开更新时间线：模型上新与平台变更。"
-      },
-      "models": [],
-      "tags": [
-        "platform"
-      ],
-      "links": [
-        {
-          "label": {
-            "en": "Quickstart",
-            "zh": "快速开始"
-          },
-          "href": {
-            "en": "/en/quickstart",
-            "zh": "/zh/quickstart"
-          }
-        },
-        {
-          "label": {
-            "en": "Pricing",
-            "zh": "定价与账户"
-          },
-          "href": {
-            "en": "/en/api-reference/account/pricing",
-            "zh": "/zh/api-reference/account/pricing"
-          }
-        }
-      ],
-      "body": {
-        "en": "## API Updates\n\nOmniMux now publishes a dated **API Updates** feed so you can track gateway model launches and platform changes in one place.\n\n### What we log\n\n- **New models** — callable model IDs on live pricing\n- **Model updates** — modes, durations, resolutions, parameters\n- **Pricing** — material rate changes\n- **Platform** — auth, domains, public HTTP surfaces\n\n### How to call OmniMux\n\n| Surface | URL |\n| --- | --- |\n| Console | `https://omnimux.ai` |\n| OpenAI-compatible API | `https://api.omnimux.ai/v1` |\n| Docs | `https://docs.omnimux.ai` |\n| Status | `https://status.omnimux.ai` |\n\nAuth for relay: Bearer `sk-…` from the console. Full catalog always lives on console pricing — this page is the **change timeline**.",
-        "zh": "## API 更新\n\nOmniMux 现提供按日期排列的 **API 更新** 时间线，便于跟踪网关模型上新与平台变更。\n\n### 记录范围\n\n- **新模型** — 线上定价可调用的模型 ID\n- **模型更新** — 模式、时长、分辨率、参数\n- **价格调整** — 实质费率变化\n- **平台** — 鉴权、域名、公开 HTTP 面\n\n### 使用入口\n\n| 面 | URL |\n| --- | --- |\n| 控制台 | `https://omnimux.ai` |\n| OpenAI 兼容 API | `https://api.omnimux.ai/v1` |\n| 文档 | `https://docs.omnimux.ai` |\n| 状态页 | `https://status.omnimux.ai` |\n\nRelay 鉴权：控制台签发的 Bearer `sk-…`。完整目录以控制台定价为准——本页是 **变更时间线**。"
-      },
-      "schema_version": 1
-    },
-    {
-      "id": "2026-08-09-social-data",
-      "published_at": "2026-08-09",
-      "type": "model_launch",
-      "modality": [
-        "social-data"
-      ],
-      "title": {
-        "en": "Social data models — TikTok, Instagram, X, YouTube",
-        "zh": "社交数据模型 — TikTok / Instagram / X / YouTube"
-      },
-      "summary": {
-        "en": "Read-only social data via Chat Completions-style model IDs.",
-        "zh": "只读社交数据：Chat Completions 形态的模型 ID。"
-      },
-      "models": [
-        "tiktok-user",
-        "tiktok-posts",
-        "tiktok-video",
-        "tiktok-search",
-        "instagram-user",
-        "instagram-posts",
-        "instagram-post",
-        "instagram-search",
-        "x-user",
-        "x-posts",
-        "x-tweet",
-        "x-search",
-        "youtube-user",
-        "youtube-posts",
-        "youtube-video",
-        "youtube-search"
-      ],
-      "tags": [
-        "social-data"
-      ],
-      "links": [
-        {
-          "label": {
-            "en": "TikTok user profile",
-            "zh": "TikTok 用户资料"
-          },
-          "href": {
-            "en": "/en/api-reference/social-data/tiktok/user-profile",
-            "zh": "/zh/api-reference/social-data/tiktok/user-profile"
-          }
-        },
-        {
-          "label": {
-            "en": "X tweet detail",
-            "zh": "X 推文详情"
-          },
-          "href": {
-            "en": "/en/api-reference/social-data/x/tweet-detail",
-            "zh": "/zh/api-reference/social-data/x/tweet-detail"
-          }
-        },
-        {
-          "label": {
-            "en": "Create post (publishing)",
-            "zh": "创建帖子（社媒发布）"
-          },
-          "href": {
-            "en": "/en/api-reference/publishing/create-post",
-            "zh": "/zh/api-reference/publishing/create-post"
-          }
-        }
-      ],
-      "body": {
-        "en": "## Social data (read-only)\n\n**Social data** model IDs are available on OmniMux for read-only public profile and content style access. This is **not** social publishing.\n\n### Model IDs\n\n| Platform | IDs |\n| --- | --- |\n| TikTok | `tiktok-user`, `tiktok-posts`, `tiktok-video`, `tiktok-search` |\n| Instagram | `instagram-user`, `instagram-posts`, `instagram-post`, `instagram-search` |\n| X | `x-user`, `x-posts`, `x-tweet`, `x-search` |\n| YouTube | `youtube-user`, `youtube-posts`, `youtube-video`, `youtube-search` |\n\n### Publishing (different surface)\n\nConnect accounts and create posts use **`/api/social/v1/*`** with access token + `New-Api-User`. Do not mix that auth with gateway `sk-` Chat Completions.",
-        "zh": "## 社交数据（只读）\n\n**社交数据** 模型 ID 已在 OmniMux 可调用，用于只读的公开资料/内容类访问。**不是** 社媒发布。\n\n### 模型 ID\n\n| 平台 | ID |\n| --- | --- |\n| TikTok | `tiktok-user`、`tiktok-posts`、`tiktok-video`、`tiktok-search` |\n| Instagram | `instagram-user`、`instagram-posts`、`instagram-post`、`instagram-search` |\n| X | `x-user`、`x-posts`、`x-tweet`、`x-search` |\n| YouTube | `youtube-user`、`youtube-posts`、`youtube-video`、`youtube-search` |\n\n### 社媒发布（另一套面）\n\n连接账户与发帖走 **`/api/social/v1/*`**，鉴权为 access token + `New-Api-User`。勿与网关 `sk-` Chat Completions 混用。"
       },
       "schema_version": 1
     }

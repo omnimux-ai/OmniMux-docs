@@ -9,6 +9,64 @@ rss: true
 
 分页：[第 1 页](/zh/updates) · **第 2 页** · [第 3 页](/zh/updates/page-3)
 
+<a id="2026-10-23-h3-unoffered-resolution-rejected"></a>
+
+<Update label="2026 年 10 月 23 日" tags={["能力更新", "视频"]} rss={{ title: "H3 视频：未开放分辨率档位改为显式拒绝" }}>
+
+  ## 变更
+
+  `minimax-h3-video` 只支持 `480p`、`736p`、`768p` 三个计费档位。上游存在但未开放的 `1088p` / `1440p` 此前可从公开枚举误用，现已移除：传入会返回 `400`（`plugin_usage_invalid`）。
+
+  ## 影响
+
+  - 该模型按秒计费、没有分辨率维度，`1088p` / `1440p` 无法单独定价。改动前这类请求会被受理并按基准价预扣（实测 12500 raw_quota），上游最终 `FAILED`、配额全额退还 —— 即该档位既没有价格，实测也不可靠。
+  - 未开放档位现在一律显式拒绝（fail-closed）：请求被拒，不会静默降级到 `768p`，也不会按 `768p` 计价。
+  - 已发布的 `480p` / `736p` / `768p` 契约与价格不变。
+
+  ## 文档
+
+  - [MiniMax H3 视频专线](/zh/api-reference/video-series/models/minimax-h3-video)
+
+  ### 链接
+
+  - [MiniMax H3 视频专线](/zh/api-reference/video-series/models/minimax-h3-video)
+
+</Update>
+
+<a id="2026-10-23-autodl-h3-video-restore"></a>
+
+<Update label="2026 年 10 月 23 日" tags={["新模型", "视频"]} rss={{ title: "MiniMax H3 视频专线恢复上架并新增档位分组" }}>
+
+  **MiniMax H3 视频专线**（`minimax-h3-video`）恢复上架，由 AutoDL ComfyUI 工作流承载。
+
+  ## 恢复上架
+
+  - **Model ID：** `minimax-h3-video`
+  - **接口契约：** `POST /v1/videos`，通过 `GET /v1/videos/{task_id}` 轮询（插件型线路，路径与视频系列其它模型不同；误用 `/v1/video/generations` 会返回 503）
+  - **档位：** 标准档（默认，1.0×）、`minimax-h3-video-fast`（0.9×）、`minimax-h3-video-pro`（1.15×）
+  - **计费：** 0.025 USD/秒（¥0.17/秒，FX 6.8）；`raw_quota = 0.025 × 500000 × 秒数 × GroupRatio`
+
+  ## 能力与限制
+
+  - 同一 ID 按请求形态自动选端点：文生视频、多图参考、多图多音频、对口型、首尾帧；没有候选时返回 400，不静默降级。
+  - 高速档与升级画质档只覆盖多图参考与多图多音频，分辨率上限 768p。
+  - 公开分辨率档为 480p / 736p / 768p；1080p 与更高的上游档位没有已发布价格，不开放。
+  - 时长 1–15 秒（默认 5 秒），部分形态上限 10 秒或 12 秒。
+
+  ## 新增参数
+
+  - `mode`（`高速模式` / `高质模式`，默认 `高质模式`）：2026-10-23 新增的九图与九图三音端点接受该参数。
+
+  ## 文档
+
+  - [MiniMax H3 视频专线](/zh/api-reference/video-series/models/minimax-h3-video)
+
+  ### 链接
+
+  - [MiniMax H3 视频专线](/zh/api-reference/video-series/models/minimax-h3-video)
+
+</Update>
+
 <a id="2026-10-22-desktop-surface-pricing"></a>
 
 <Update label="2026 年 10 月 22 日" tags={["价格调整", "视频"]} rss={{ title: "Seedance 2.5 新增桌面端计费分组" }}>
@@ -1149,68 +1207,6 @@ rss: true
 
   - [Index TTS](/zh/api-reference/audio-series/models/index-tts)
   - [LTX 数字人对口型](/zh/api-reference/video-series/models/ltx-2-3-kj)
-
-</Update>
-
-<a id="2026-08-09-platform-api-updates"></a>
-
-<Update label="2026 年 8 月 9 日" tags={["平台"]} rss={{ title: "API 更新时间线上线" }}>
-
-  ## API 更新
-
-  OmniMux 现提供按日期排列的 **API 更新** 时间线，便于跟踪网关模型上新与平台变更。
-
-  ### 记录范围
-
-  - **新模型** — 线上定价可调用的模型 ID
-  - **模型更新** — 模式、时长、分辨率、参数
-  - **价格调整** — 实质费率变化
-  - **平台** — 鉴权、域名、公开 HTTP 面
-
-  ### 使用入口
-
-  | 面 | URL |
-  | --- | --- |
-  | 控制台 | `https://omnimux.ai` |
-  | OpenAI 兼容 API | `https://api.omnimux.ai/v1` |
-  | 文档 | `https://docs.omnimux.ai` |
-  | 状态页 | `https://status.omnimux.ai` |
-
-  Relay 鉴权：控制台签发的 Bearer `sk-…`。完整目录以控制台定价为准——本页是 **变更时间线**。
-
-  ### 链接
-
-  - [快速开始](/zh/quickstart)
-  - [定价与账户](/zh/api-reference/account/pricing)
-
-</Update>
-
-<a id="2026-08-09-social-data"></a>
-
-<Update label="2026 年 8 月 9 日" tags={["新模型", "社交数据"]} rss={{ title: "社交数据模型 — TikTok / Instagram / X / YouTube" }}>
-
-  ## 社交数据（只读）
-
-  **社交数据** 模型 ID 已在 OmniMux 可调用，用于只读的公开资料/内容类访问。**不是** 社媒发布。
-
-  ### 模型 ID
-
-  | 平台 | ID |
-  | --- | --- |
-  | TikTok | `tiktok-user`、`tiktok-posts`、`tiktok-video`、`tiktok-search` |
-  | Instagram | `instagram-user`、`instagram-posts`、`instagram-post`、`instagram-search` |
-  | X | `x-user`、`x-posts`、`x-tweet`、`x-search` |
-  | YouTube | `youtube-user`、`youtube-posts`、`youtube-video`、`youtube-search` |
-
-  ### 社媒发布（另一套面）
-
-  连接账户与发帖走 **`/api/social/v1/*`**，鉴权为 access token + `New-Api-User`。勿与网关 `sk-` Chat Completions 混用。
-
-  ### 链接
-
-  - [TikTok 用户资料](/zh/api-reference/social-data/tiktok/user-profile)
-  - [X 推文详情](/zh/api-reference/social-data/x/tweet-detail)
-  - [创建帖子（社媒发布）](/zh/api-reference/publishing/create-post)
 
 </Update>
 

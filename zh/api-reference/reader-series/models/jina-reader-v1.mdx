@@ -1,22 +1,27 @@
 ---
-title: "Jina Reader API（jina-reader-v1 网页转 Markdown）"
-sidebarTitle: "Jina Reader 网页提取"
-description: "通过 POST /v1/reader 调用 Jina Reader API（jina-reader-v1），将任意公开网页转为 LLM 友好 Markdown 或 JSON，支持 CSS 选择器过滤与按输出 token 计费。"
+title: "兼容别名（jina-reader-v1 网页转 Markdown）"
+sidebarTitle: "jina-reader-v1（兼容别名）"
+description: "POST /v1/reader 旧模型名兼容别名，行为、参数与按次固定 $0.002/次计费均与 web-reader-v1 一致。"
 api: "POST https://api.omnimux.ai/v1/reader"
 ---
 
-- 独立接口：`POST /v1/reader`，模型指定为 `jina-reader-v1`
-- 鉴权方式：网关 Bearer 令牌（`Authorization: Bearer sk-...`）
-- 将目标网页 URL 快速清洗提取为适合大模型理解的 Markdown 或结构化 JSON
-- 计费方式：按输出 Token 结算（根据实际返回的 Markdown/JSON 内容 Token 数扣费）
+<Note>
+  `jina-reader-v1` 现作为**旧模型名兼容别名**保留，仅用于平滑兼容存量接入。新接入请统一使用规范模型名 [`web-reader-v1`](/zh/api-reference/reader-series/models/web-reader-v1)。两个名称的请求字段、返回结构与 **成功请求固定 `$0.002`/次** 计费完全一致。
+</Note>
+
+- 独立接口：`POST /v1/reader`，模型指定为 `jina-reader-v1`（`web-reader-v1` 的兼容别名）
+- 鉴权方式：网关 Bearer 令牌（`Authorization: Bearer sk-...`）；可选请求头 `X-Omnimux-Group: data-reader`
+- 将任意公开 `http://` 或 `https://` 网页清洗提取为适合大模型理解的 Markdown 或结构化 JSON
+- 计费方式：**按成功请求次数固定计费，基准价 `$0.002`/次**，与返回网页字数无关（已替代原按输出 Token 计费方式；失败、空响应与 4xx/5xx 错误不扣费）
 
 ## 身份
 
 | 字段 | 值 |
 | --- | --- |
-| 系列 | 阅读系列 |
-| 品牌 | Jina Reader |
-| 模型 | `jina-reader-v1` |
+| 系列 | 阅读提取 |
+| 品牌 | 网页读取 |
+| 模型 | `jina-reader-v1`（`web-reader-v1` 兼容别名） |
+| 基准单价 | `$0.002` / 次 |
 
 ## 接口
 
@@ -31,47 +36,39 @@ Base URL：`https://api.omnimux.ai`
 | 名称 | 位置 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- | --- |
 | `Authorization` | header | string | 是 | `Bearer sk-...`（OmniMux 网关 API Key） |
+| `X-Omnimux-Group` | header | string | 否 | 可选分组头（`data-reader`）；省略时自动匹配 |
 
 ## 请求体
 
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `model` | string | **是** | 固定为 `jina-reader-v1` |
-| `url` | string | **是** | 目标网页 URL（http:// 或 https://） |
+| `model` | string | **是** | `jina-reader-v1`（兼容别名，推荐改用 `web-reader-v1`） |
+| `url` | string | **是** | 目标公开网页 URL（`http://` 或 `https://`） |
 | `return_format` | string | 否 | 响应格式：`markdown`（默认）或 `json` |
-| `remove_selector` | string | 否 | 需要移除的 CSS 选择器（如 `header, footer, .ads`） |
-| `target_selector` | string | 否 | 提取目标区域的 CSS 选择器（如 `article`, `#content`） |
-| `wait_for_selector` | string | 否 | 动态网页需等待加载完成的 CSS 选择器 |
-| `timeout` | string | 否 | 上游页面加载超时时间（秒） |
-| `retain_images` | string | 否 | 设为 `none` 可移除所有图片标记 |
-| `with_links_summary` | boolean | 否 | 是否在文末附带页面所有链接的汇总清单 |
-| `with_images_summary` | boolean | 否 | 是否在文末附带页面所有图片的汇总清单 |
-| `with_generated_alt` | boolean | 否 | 是否由视觉模型为图片自动生成 Alt 描述文字 |
-| `no_cache` | boolean | 否 | 是否强制绕过缓存重新抓取最新网页 |
-| `respond_with` | string | 否 | 自定义解析引擎（如 `readerlm-v2`） |
+| `target_selector` | string | 否 | 聚焦提取目标区域的 CSS 选择器或标签（如 `article`、`main`） |
+| `remove_selector` | string | 否 | 需要剔除区域的 CSS 选择器或标签（如 `header`、`footer`） |
+| `no_cache` | boolean | 否 | 设为 `true` 时在支持的情况下绕过缓存重新抓取 |
 
 ## 响应
 
 ### 200（Markdown 默认）
 
-直接返回干净清洗后的纯文本 Markdown 正文。
+返回 `text/markdown; charset=utf-8`，包含 `Title:`（页面存在标题时）、`URL Source:` 与 `Markdown Content:`。
 
 ### 200（JSON 格式）
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| `code` | integer | 状态码（200） |
-| `status` | integer | HTTP 状态码 |
+| `code` | integer | 状态码（`200`） |
+| `status` | integer | 扩展状态码（`20000`） |
 | `data` | object | 提取结果对象 |
 | `data.title` | string | 页面标题 |
-| `data.description` | string | 页面 Meta 描述 |
-| `data.url` | string | 最终规范 URL |
+| `data.url` | string | 最终规范页面 URL |
 | `data.content` | string | Markdown 格式的网页正文内容 |
-| `data.usage.tokens` | integer | 输出消耗的 Token 总量 |
 
-错误见右栏与 [错误码](/zh/faqs/connection-usage)。
+错误形态见右栏与 [错误码](/zh/faqs/connection-usage)。
 
-实时输出 Token 费率见 [OmniMux 定价目录](https://omnimux.ai/pricing)。
+实时按次费率见 [OmniMux 定价目录](https://omnimux.ai/pricing)。
 
 <Panel>
 
@@ -80,8 +77,9 @@ Base URL：`https://api.omnimux.ai`
 ```bash cURL (Markdown)
 curl --request POST \
   --url https://api.omnimux.ai/v1/reader \
-  --header 'Authorization: Bearer sk-your-key' \
+  --header 'Authorization: Bearer <token>' \
   --header 'Content-Type: application/json' \
+  --header 'X-Omnimux-Group: data-reader' \
   --data '{
   "model": "jina-reader-v1",
   "url": "https://example.com/article",
@@ -92,15 +90,16 @@ curl --request POST \
 ```bash cURL (JSON with selectors)
 curl --request POST \
   --url https://api.omnimux.ai/v1/reader \
-  --header 'Authorization: Bearer sk-your-key' \
+  --header 'Authorization: Bearer <token>' \
   --header 'Content-Type: application/json' \
+  --header 'X-Omnimux-Group: data-reader' \
   --data '{
   "model": "jina-reader-v1",
   "url": "https://example.com/article",
   "return_format": "json",
-  "target_selector": "article.main-content",
-  "remove_selector": ".ad-banner, .comments",
-  "with_links_summary": true
+  "target_selector": "article",
+  "remove_selector": "footer",
+  "no_cache": true
 }'
 ```
 
@@ -111,8 +110,6 @@ curl --request POST \
 ```markdown 200 (Markdown)
 Title: Example Article Title
 URL Source: https://example.com/article
-Published Time: 2026-08-20T10:00:00Z
-
 Markdown Content:
 # Example Article Title
 
@@ -125,12 +122,8 @@ Here is the clean extracted text content of the target webpage...
   "status": 20000,
   "data": {
     "title": "Example Article Title",
-    "description": "Article summary meta description",
     "url": "https://example.com/article",
-    "content": "# Example Article Title\n\nExtracted content...",
-    "usage": {
-      "tokens": 850
-    }
+    "content": "# Example Article Title\n\nExtracted content..."
   }
 }
 ```
@@ -138,9 +131,9 @@ Here is the clean extracted text content of the target webpage...
 ```json 400
 {
   "error": {
-    "message": "url is required",
+    "message": "a valid http(s) url is required",
     "type": "invalid_request_error",
-    "code": "bad_request"
+    "code": "invalid_request"
   }
 }
 ```
@@ -165,12 +158,42 @@ Here is the clean extracted text content of the target webpage...
 }
 ```
 
+```json 404
+{
+  "error": {
+    "message": "requested resource not found",
+    "type": "not_found_error",
+    "code": "not_found"
+  }
+}
+```
+
 ```json 429
 {
   "error": {
     "message": "Rate limit exceeded",
     "type": "rate_limit_error",
     "code": "rate_limit_exceeded"
+  }
+}
+```
+
+```json 502
+{
+  "error": {
+    "message": "upstream reader returned empty markdown",
+    "type": "server_error",
+    "code": "empty_response"
+  }
+}
+```
+
+```json 503
+{
+  "error": {
+    "message": "Service temporarily unavailable",
+    "type": "server_error",
+    "code": "service_unavailable"
   }
 }
 ```

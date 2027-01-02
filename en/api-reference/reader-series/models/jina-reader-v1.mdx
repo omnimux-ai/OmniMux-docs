@@ -1,22 +1,27 @@
 ---
-title: "Jina Reader API (jina-reader-v1): URL to Markdown"
-sidebarTitle: "Jina Reader Web Extractor"
-description: "Convert any public URL to LLM-ready Markdown or JSON via POST /v1/reader (model jina-reader-v1) with CSS selectors, link summaries, and token-based billing."
+title: "Legacy Alias (jina-reader-v1): URL to Markdown"
+sidebarTitle: "jina-reader-v1 (Legacy Alias)"
+description: "Legacy compatibility alias for POST /v1/reader. Identical behavior and flat $0.002 per-request billing to web-reader-v1."
 api: "POST https://api.omnimux.ai/v1/reader"
 ---
 
-- Dedicated endpoint: `POST /v1/reader` with `model` `jina-reader-v1`
-- Auth: Gateway Bearer (`Authorization: Bearer sk-...`)
-- Transforms any public URL into clean Markdown or JSON for LLM prompts
-- Output-token billing: charged based on actual rendered markdown/JSON tokens
+<Note>
+  `jina-reader-v1` is preserved as a **legacy compatibility alias** for existing integrations. For new integrations, use the canonical model [`web-reader-v1`](/en/api-reference/reader-series/models/web-reader-v1). Both identifiers share identical request fields, response shapes, and flat **`$0.002` per successful request** billing.
+</Note>
+
+- Dedicated endpoint: `POST /v1/reader` with `model` `jina-reader-v1` (legacy alias of `web-reader-v1`)
+- Auth: Gateway Bearer (`Authorization: Bearer sk-...`); optional `X-Omnimux-Group: data-reader`
+- Converts any public `http://` or `https://` URL into clean Markdown or JSON for LLM prompts
+- Billing: **flat `$0.002` per successful request**, independent of returned page length (replaced previous token-based billing; failed requests, empty responses, and 4xx/5xx errors are not charged)
 
 ## Identity
 
 | Field | Value |
 | --- | --- |
 | Series | Reader series |
-| Brand | Jina Reader |
-| model | `jina-reader-v1` |
+| Brand | Web Reader |
+| model | `jina-reader-v1` (legacy alias of `web-reader-v1`) |
+| Base price | `$0.002` / request |
 
 ## Endpoint
 
@@ -31,47 +36,39 @@ Base URL: `https://api.omnimux.ai`
 | Name | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `Authorization` | header | string | yes | `Bearer sk-...` (OmniMux Gateway API key) |
+| `X-Omnimux-Group` | header | string | no | Optional routing group (`data-reader`); resolved automatically when omitted |
 
 ## Body
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `model` | string | **yes** | Must be `jina-reader-v1` |
-| `url` | string | **yes** | Target webpage URL (http:// or https://) |
+| `model` | string | **yes** | `jina-reader-v1` (legacy alias; prefer `web-reader-v1`) |
+| `url` | string | **yes** | Target public webpage URL (`http://` or `https://`) |
 | `return_format` | string | no | Response format: `markdown` (default) or `json` |
-| `remove_selector` | string | no | CSS selectors to remove (e.g. `header, footer, .ads`) |
-| `target_selector` | string | no | CSS selector to focus extraction on (e.g. `article`, `#content`) |
-| `wait_for_selector` | string | no | Wait for dynamic DOM element before reading |
-| `timeout` | string | no | Upstream page load timeout in seconds |
-| `retain_images` | string | no | Set to `none` to strip all image elements |
-| `with_links_summary` | boolean | no | Append a structured summary of all page links |
-| `with_images_summary` | boolean | no | Append a structured summary of all page images |
-| `with_generated_alt` | boolean | no | Automatically generate alt text descriptions for images |
-| `no_cache` | boolean | no | Bypass upstream cache and force fresh scrape |
-| `respond_with` | string | no | Alternative engine (e.g. `readerlm-v2`) |
+| `target_selector` | string | no | CSS selector or tag to focus extraction on (e.g. `article`, `main`) |
+| `remove_selector` | string | no | CSS selector or tag to exclude from extraction (e.g. `header`, `footer`) |
+| `no_cache` | boolean | no | Set `true` to bypass cache and fetch a fresh copy when supported |
 
 ## Response
 
 ### 200 (Markdown default)
 
-Returns clean text markdown content of the webpage directly.
+Returns `text/markdown; charset=utf-8` with `Title:` (when available), `URL Source:`, and `Markdown Content:`.
 
 ### 200 (JSON format)
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `code` | integer | Status code (200) |
-| `status` | integer | HTTP status |
+| `code` | integer | Status code (`200`) |
+| `status` | integer | Extended status code (`20000`) |
 | `data` | object | Extracted content object |
 | `data.title` | string | Extracted page title |
-| `data.description` | string | Page meta description |
 | `data.url` | string | Final canonical page URL |
-| `data.content` | string | Page content in markdown format |
-| `data.usage.tokens` | integer | Total output tokens generated |
+| `data.content` | string | Extracted page content in Markdown format |
 
-Errors: [Error codes](/en/faqs/connection-usage).
+Errors: right rail and [Error codes](/en/faqs/connection-usage).
 
-Check live output-token rates on [OmniMux Pricing](https://omnimux.ai/pricing).
+Check live per-request rates on [OmniMux Pricing](https://omnimux.ai/pricing).
 
 <Panel>
 
@@ -80,8 +77,9 @@ Check live output-token rates on [OmniMux Pricing](https://omnimux.ai/pricing).
 ```bash cURL (Markdown)
 curl --request POST \
   --url https://api.omnimux.ai/v1/reader \
-  --header 'Authorization: Bearer sk-your-key' \
+  --header 'Authorization: Bearer <token>' \
   --header 'Content-Type: application/json' \
+  --header 'X-Omnimux-Group: data-reader' \
   --data '{
   "model": "jina-reader-v1",
   "url": "https://example.com/article",
@@ -92,15 +90,16 @@ curl --request POST \
 ```bash cURL (JSON with selectors)
 curl --request POST \
   --url https://api.omnimux.ai/v1/reader \
-  --header 'Authorization: Bearer sk-your-key' \
+  --header 'Authorization: Bearer <token>' \
   --header 'Content-Type: application/json' \
+  --header 'X-Omnimux-Group: data-reader' \
   --data '{
   "model": "jina-reader-v1",
   "url": "https://example.com/article",
   "return_format": "json",
-  "target_selector": "article.main-content",
-  "remove_selector": ".ad-banner, .comments",
-  "with_links_summary": true
+  "target_selector": "article",
+  "remove_selector": "footer",
+  "no_cache": true
 }'
 ```
 
@@ -111,8 +110,6 @@ curl --request POST \
 ```markdown 200 (Markdown)
 Title: Example Article Title
 URL Source: https://example.com/article
-Published Time: 2026-08-20T10:00:00Z
-
 Markdown Content:
 # Example Article Title
 
@@ -125,12 +122,8 @@ Here is the clean extracted text content of the target webpage...
   "status": 20000,
   "data": {
     "title": "Example Article Title",
-    "description": "Article summary meta description",
     "url": "https://example.com/article",
-    "content": "# Example Article Title\n\nExtracted content...",
-    "usage": {
-      "tokens": 850
-    }
+    "content": "# Example Article Title\n\nExtracted content..."
   }
 }
 ```
@@ -138,9 +131,9 @@ Here is the clean extracted text content of the target webpage...
 ```json 400
 {
   "error": {
-    "message": "url is required",
+    "message": "a valid http(s) url is required",
     "type": "invalid_request_error",
-    "code": "bad_request"
+    "code": "invalid_request"
   }
 }
 ```
@@ -165,12 +158,42 @@ Here is the clean extracted text content of the target webpage...
 }
 ```
 
+```json 404
+{
+  "error": {
+    "message": "requested resource not found",
+    "type": "not_found_error",
+    "code": "not_found"
+  }
+}
+```
+
 ```json 429
 {
   "error": {
     "message": "Rate limit exceeded",
     "type": "rate_limit_error",
     "code": "rate_limit_exceeded"
+  }
+}
+```
+
+```json 502
+{
+  "error": {
+    "message": "upstream reader returned empty markdown",
+    "type": "server_error",
+    "code": "empty_response"
+  }
+}
+```
+
+```json 503
+{
+  "error": {
+    "message": "Service temporarily unavailable",
+    "type": "server_error",
+    "code": "service_unavailable"
   }
 }
 ```

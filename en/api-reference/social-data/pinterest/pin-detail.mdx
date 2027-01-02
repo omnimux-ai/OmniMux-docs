@@ -1,0 +1,192 @@
+---
+title: "Pin Detail"
+sidebarTitle: "Pin Detail"
+description: "Social data · Pinterest · `pinterest-pin` ($0.002 per request)"
+api: "POST https://api.omnimux.ai/v1/chat/completions"
+---
+
+<Note>
+  `pinterest-pin` accepts **numeric** pin IDs and numeric pin URLs only (for example `https://www.pinterest.com/pin/99360735500167749/` or `pinId: "99360735500167749"`). Encoded `e1_...` URLs returned by `pinterest-search` are rejected with HTTP 400 and are not charged.
+</Note>
+
+- Social **data read** via OpenAI Chat Completions shape; auth `sk-`
+- `model` is `pinterest-pin`; `messages` may be a dummy (e.g. `"."`)
+- Business params are **top-level** body fields (do not place them inside `messages`)
+- Optional header `X-Omnimux-Group: data-social` (resolved automatically when omitted)
+- Billing: **flat `$0.002` per successful request** (errors and empty responses are not charged)
+
+## Identity
+
+| Field | Value |
+| --- | --- |
+| Series | Social data |
+| Platform | Pinterest |
+| Capability | Pin detail |
+| model | `pinterest-pin` |
+| Base price | `$0.002` / request |
+
+## Endpoint
+
+| Method | Path |
+| --- | --- |
+| `POST` | `/v1/chat/completions` |
+
+Base URL: `https://api.omnimux.ai`
+
+## Authorizations
+
+| Name | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `Authorization` | header | string | yes | `Bearer sk-...` (API key) |
+| `X-Omnimux-Group` | header | string | no | Optional routing group (`data-social`); resolved automatically when omitted |
+
+## Body
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Must be `pinterest-pin` |
+| `messages` | array | yes | Dummy user message allowed |
+| `url` | string | no | Numeric Pinterest pin URL (`https://www.pinterest.com/pin/<digits>/`). Provide `url` or `pinId`. |
+| `pinId` | string | no | Numeric Pinterest pin ID (aliases: `pin_id`, `id`). Provide `pinId` or `url`. |
+
+## Response
+
+### 200
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `code` | integer | Status code (`200`) |
+| `data.found` | boolean | Whether the pin was found (`true`) |
+| `data.data` | object | Normalized pin details (`id`, `description`, `image`, `author`, `authorFollowers`, `boardName`, `boardUrl`, `domain`, `hashtags`) |
+
+Errors: right rail and [Error codes](/en/faqs/connection-usage).
+
+Check live per-request rates on [OmniMux Pricing](https://omnimux.ai/pricing).
+
+<Panel>
+
+<RequestExample>
+
+```bash cURL
+curl --request POST \
+  --url https://api.omnimux.ai/v1/chat/completions \
+  --header 'Authorization: Bearer <token>' \
+  --header 'Content-Type: application/json' \
+  --header 'X-Omnimux-Group: data-social' \
+  --data '{
+  "model": "pinterest-pin",
+  "messages": [
+    {
+      "role": "user",
+      "content": "."
+    }
+  ],
+  "url": "https://www.pinterest.com/pin/99360735500167749/"
+}'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 200,
+  "data": {
+    "found": true,
+    "data": {
+      "id": "99360735500167749",
+      "description": "Love my Pinterest t-shirt!",
+      "author": "flickr",
+      "authorFollowers": 1247734,
+      "boardName": "Adventures at Pinterest",
+      "domain": "flickr.com",
+      "image": "https://i.pinimg.com/originals/a7/66/56/a76656e966b1958f568d63c3f1c.jpg"
+    }
+  }
+}
+```
+
+```json 400
+{
+  "error": {
+    "message": "a valid pinterest pin url or numeric pinId is required",
+    "type": "invalid_request_error",
+    "code": "invalid_request"
+  }
+}
+```
+
+```json 401
+{
+  "error": {
+    "message": "Invalid token or authentication failed",
+    "type": "authentication_error",
+    "code": "unauthorized"
+  }
+}
+```
+
+```json 402
+{
+  "error": {
+    "message": "Insufficient quota. Please top up your account.",
+    "type": "insufficient_quota",
+    "code": "insufficient_quota"
+  }
+}
+```
+
+```json 403
+{
+  "error": {
+    "message": "Model not allowed for this token",
+    "type": "permission_error",
+    "code": "forbidden"
+  }
+}
+```
+
+```json 404
+{
+  "error": {
+    "message": "requested resource not found",
+    "type": "not_found_error",
+    "code": "not_found"
+  }
+}
+```
+
+```json 429
+{
+  "error": {
+    "message": "Rate limit exceeded",
+    "type": "rate_limit_error",
+    "code": "rate_limit_exceeded"
+  }
+}
+```
+
+```json 500
+{
+  "error": {
+    "message": "Internal server error",
+    "type": "server_error",
+    "code": "internal_error"
+  }
+}
+```
+
+```json 502
+{
+  "error": {
+    "message": "Upstream provider error",
+    "type": "server_error",
+    "code": "bad_gateway"
+  }
+}
+```
+
+</ResponseExample>
+
+</Panel>

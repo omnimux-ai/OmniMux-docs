@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "id": "2027-01-02-extended-social-ecommerce-data-apis",
+  "published_at": "2027-01-02",
+  "rank": 2,
+  "type": "model_launch",
+  "modality": [
+    "social-data"
+  ],
+  "title": {
+    "en": "11 new social and e-commerce data models (Facebook, Reddit, Threads, Pinterest, Amazon, Shopify, WeChat OA)",
+    "zh": "新增 11 个跨平台社媒与电商数据接口（Facebook、Reddit、Threads、Pinterest、Amazon、Shopify、微信公众号）"
+  },
+  "summary": {
+    "en": "Added 11 managed read-only data models on `POST /v1/chat/completions` (`data-social` auto-routed) covering Facebook, Reddit, Threads, Pinterest, Amazon, Shopify, and WeChat Official Account with flat per-request billing from `$0.001` to `$0.015`.",
+    "zh": "在 `POST /v1/chat/completions`（自动路由 `data-social`）新增 11 个只读数据模型，覆盖 Facebook、Reddit、Threads、Pinterest、Amazon、Shopify 与微信公众号，按成功请求固定 `$0.001` 至 `$0.015`/次计费。"
+  },
+  "models": [
+    "facebook-page-posts",
+    "facebook-reel",
+    "reddit-search",
+    "reddit-post",
+    "threads-profile",
+    "pinterest-search",
+    "pinterest-pin",
+    "amazon-product",
+    "amazon-search",
+    "shopify-products",
+    "wechat-oa-search"
+  ],
+  "links": [
+    {
+      "label": {
+        "en": "Facebook Page Posts",
+        "zh": "Facebook 主页帖子列表"
+      },
+      "href": {
+        "en": "/en/api-reference/social-data/facebook/page-posts",
+        "zh": "/zh/api-reference/social-data/facebook/page-posts"
+      }
+    },
+    {
+      "label": {
+        "en": "Reddit Post Detail",
+        "zh": "Reddit 帖子详情"
+      },
+      "href": {
+        "en": "/en/api-reference/social-data/reddit/post-detail",
+        "zh": "/zh/api-reference/social-data/reddit/post-detail"
+      }
+    },
+    {
+      "label": {
+        "en": "Amazon Product Detail",
+        "zh": "Amazon 商品详情"
+      },
+      "href": {
+        "en": "/en/api-reference/social-data/amazon/product-detail",
+        "zh": "/zh/api-reference/social-data/amazon/product-detail"
+      }
+    },
+    {
+      "label": {
+        "en": "Shopify Store Products",
+        "zh": "Shopify 店铺商品列表"
+      },
+      "href": {
+        "en": "/en/api-reference/social-data/shopify/store-products",
+        "zh": "/zh/api-reference/social-data/shopify/store-products"
+      }
+    },
+    {
+      "label": {
+        "en": "WeChat OA Article Search",
+        "zh": "微信公众号文章搜索"
+      },
+      "href": {
+        "en": "/en/api-reference/social-data/wechat-oa/article-search",
+        "zh": "/zh/api-reference/social-data/wechat-oa/article-search"
+      }
+    }
+  ],
+  "tags": [
+    "social-data",
+    "ecommerce",
+    "facebook",
+    "reddit",
+    "threads",
+    "pinterest",
+    "amazon",
+    "shopify",
+    "wechat-oa"
+  ],
+  "body": {
+    "en": "## New social & e-commerce data APIs\n\nEleven managed read-only data models are now available on `POST /v1/chat/completions` with `Authorization: Bearer sk-...` and optional header `X-Omnimux-Group: data-social` (auto-routed when omitted). Pass business fields at the top level alongside a dummy `messages` array.\n\n### Models & base pricing (per successful request)\n\n| Platform | Model ID | Base price |\n| --- | --- | --- |\n| Facebook | `facebook-page-posts` | `$0.001` |\n| Facebook | `facebook-reel` | `$0.001` |\n| Reddit | `reddit-search` | `$0.001` |\n| Reddit | `reddit-post` | `$0.0015` |\n| Threads | `threads-profile` | `$0.002` |\n| Pinterest | `pinterest-search` | `$0.0015` |\n| Pinterest | `pinterest-pin` | `$0.002` |\n| Amazon | `amazon-product` | `$0.001` |\n| Amazon | `amazon-search` | `$0.001` |\n| Shopify | `shopify-products` | `$0.0015` |\n| WeChat Official Account | `wechat-oa-search` | `$0.015` |\n\n### Highlights\n\n- **Response envelope:** returns `{ \"code\": 200, \"data\": { ... } }` on success; validation errors, empty responses, and missing resources return non-200 HTTP statuses without charging.\n- **Shopify normalization:** `shopify-products` accepts store slugs, `.myshopify.com`, custom domains, or full URLs and strips common suffixes automatically.\n- **Pinterest detail constraint:** `pinterest-pin` requires a numeric pin ID or numeric pin URL (encoded `e1_...` search URLs return HTTP 400 and are not charged).\n- **Amazon marketplaces:** supports 20 regional domains (`amazon.com`, `amazon.co.uk`, `amazon.de`, `amazon.co.jp`, and more).",
+    "zh": "## 新增跨平台社媒与电商数据接口\n\n现已在 `POST /v1/chat/completions` 新增 11 个托管只读数据模型，使用网关 `Authorization: Bearer sk-...` 鉴权，可选请求头 `X-Omnimux-Group: data-social`（省略时默认自动路由）。业务参数直接放在请求体顶层，并附带占位 `messages` 数组。\n\n### 模型与基准单价（按成功请求计费）\n\n| 平台 | 模型 ID | 基准单价 |\n| --- | --- | --- |\n| Facebook | `facebook-page-posts` | `$0.001` |\n| Facebook | `facebook-reel` | `$0.001` |\n| Reddit | `reddit-search` | `$0.001` |\n| Reddit | `reddit-post` | `$0.0015` |\n| Threads | `threads-profile` | `$0.002` |\n| Pinterest | `pinterest-search` | `$0.0015` |\n| Pinterest | `pinterest-pin` | `$0.002` |\n| Amazon | `amazon-product` | `$0.001` |\n| Amazon | `amazon-search` | `$0.001` |\n| Shopify | `shopify-products` | `$0.0015` |\n| 微信公众号 | `wechat-oa-search` | `$0.015` |\n\n### 关键特性\n\n- **响应格式：** 成功返回 `{ \"code\": 200, \"data\": { ... } }`；参数校验失败、空响应与资源不存在均返回非 200 状态码且不扣费。\n- **Shopify 域名归一化：** `shopify-products` 支持店铺简称、`.myshopify.com`、自定义域名或完整链接，自动清洗常见域名后缀。\n- **Pinterest 详情约束：** `pinterest-pin` 仅接收纯数字图钉编号或纯数字链接（`pinterest-search` 返回的 `e1_...` 编码链接会返回 HTTP 400 且不扣费）。\n- **Amazon 站点覆盖：** 支持 20 个站点域名（如 `amazon.com`、`amazon.co.uk`、`amazon.de`、`amazon.co.jp` 等）。"
+  }
+}

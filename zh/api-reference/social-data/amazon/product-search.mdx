@@ -1,0 +1,205 @@
+---
+title: "商品搜索"
+sidebarTitle: "商品搜索"
+description: "社交数据 · Amazon · `amazon-search`（$0.001/次）"
+api: "POST https://api.omnimux.ai/v1/chat/completions"
+---
+
+- 社交数据 **读取** 能力：OpenAI Chat Completions 形态，鉴权 `sk-`
+- `model` 为 `amazon-search`；`messages` 可传 dummy（如 `"."`）
+- 业务参数放在请求体 **top-level**，不要塞进 `messages`
+- 可选请求头 `X-Omnimux-Group: data-social`（省略时默认自动匹配）
+- 计费方式：**按成功请求次数固定计费，基准价 `$0.001`/次**（失败与空响应不扣费）
+
+## 身份
+
+| 字段 | 值 |
+| --- | --- |
+| 系列 | 社交数据 |
+| 平台 | Amazon |
+| 能力 | 商品搜索 |
+| 模型 | `amazon-search` |
+| 基准单价 | `$0.001` / 次 |
+
+## 接口
+
+| 方法 | 路径 |
+| --- | --- |
+| `POST` | `/v1/chat/completions` |
+
+Base URL：`https://api.omnimux.ai`
+
+## 鉴权
+
+| 名称 | 位置 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- | --- |
+| `Authorization` | header | string | 是 | `Bearer sk-...`（API Key） |
+| `X-Omnimux-Group` | header | string | 否 | 可选分组头（`data-social`）；省略时自动匹配 |
+
+## 请求体
+
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `model` | string | 是 | 固定为 `amazon-search` |
+| `messages` | array | 是 | 可传 dummy user message |
+| `query` | string | 是 | 搜索关键词（别名：`keyword`、`k`） |
+| `amazon_domain` | string | 否 | 站点域名（别名：`domain`；默认 `amazon.com`）。支持：amazon.com, amazon.co.uk, amazon.de, amazon.fr, amazon.it, amazon.es, amazon.co.jp, amazon.ca, amazon.com.au, amazon.com.mx, amazon.com.br, amazon.in, amazon.sg, amazon.nl, amazon.se, amazon.pl, amazon.ae, amazon.sa, amazon.com.be, amazon.com.tr |
+| `page` | integer | 否 | 可选正整数页码 |
+| `sort` | string | 否 | 可选排序参数（别名：`s`） |
+
+## 响应
+
+### 200
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `code` | integer | 状态码（`200`） |
+| `data.search_metadata` | object | 请求状态元数据 |
+| `data.search_parameters` | object | 本次搜索参数 |
+| `data.search_information` | object | 检索结果统计信息 |
+| `data.organic_results` | array | 自然搜索商品列表 |
+| `data.product_ads` | array | 广告商品列表 |
+| `data.pagination` | object | 分页信息 |
+
+错误形态见右栏示例与 [错误码](/zh/faqs/connection-usage)。
+
+实时按次费率见 [OmniMux 定价目录](https://omnimux.ai/pricing)。
+
+<Panel>
+
+<RequestExample>
+
+```bash cURL
+curl --request POST \
+  --url https://api.omnimux.ai/v1/chat/completions \
+  --header 'Authorization: Bearer <token>' \
+  --header 'Content-Type: application/json' \
+  --header 'X-Omnimux-Group: data-social' \
+  --data '{
+  "model": "amazon-search",
+  "messages": [
+    {
+      "role": "user",
+      "content": "."
+    }
+  ],
+  "query": "mechanical keyboard",
+  "amazon_domain": "amazon.com"
+}'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 200,
+  "data": {
+    "search_metadata": {
+      "status": "Success"
+    },
+    "search_parameters": {
+      "k": "mechanical keyboard",
+      "amazon_domain": "amazon.com"
+    },
+    "search_information": {
+      "total_results": 1000
+    },
+    "organic_results": [
+      {
+        "asin": "B0EXAMPLE01",
+        "title": "Example Mechanical Keyboard"
+      }
+    ],
+    "product_ads": [],
+    "pagination": {
+      "current_page": 1
+    }
+  }
+}
+```
+
+```json 400
+{
+  "error": {
+    "message": "query is required for amazon-search",
+    "type": "invalid_request_error",
+    "code": "invalid_request"
+  }
+}
+```
+
+```json 401
+{
+  "error": {
+    "message": "Invalid token or authentication failed",
+    "type": "authentication_error",
+    "code": "unauthorized"
+  }
+}
+```
+
+```json 402
+{
+  "error": {
+    "message": "Insufficient quota. Please top up your account.",
+    "type": "insufficient_quota",
+    "code": "insufficient_quota"
+  }
+}
+```
+
+```json 403
+{
+  "error": {
+    "message": "Model not allowed for this token",
+    "type": "permission_error",
+    "code": "forbidden"
+  }
+}
+```
+
+```json 404
+{
+  "error": {
+    "message": "requested resource not found",
+    "type": "not_found_error",
+    "code": "not_found"
+  }
+}
+```
+
+```json 429
+{
+  "error": {
+    "message": "Rate limit exceeded",
+    "type": "rate_limit_error",
+    "code": "rate_limit_exceeded"
+  }
+}
+```
+
+```json 500
+{
+  "error": {
+    "message": "Internal server error",
+    "type": "server_error",
+    "code": "internal_error"
+  }
+}
+```
+
+```json 502
+{
+  "error": {
+    "message": "Upstream provider error",
+    "type": "server_error",
+    "code": "bad_gateway"
+  }
+}
+```
+
+</ResponseExample>
+
+</Panel>

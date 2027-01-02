@@ -9,6 +9,72 @@ rss: true
 
 分页：**第 1 页** · [第 2 页](/zh/updates/page-2) · [第 3 页](/zh/updates/page-3)
 
+<a id="2027-01-02-extended-social-ecommerce-data-apis"></a>
+
+<Update label="2027 年 1 月 2 日" tags={["新模型", "社交数据"]} rss={{ title: "新增 11 个跨平台社媒与电商数据接口（Facebook、Reddit、Threads、Pinterest、Amazon、Shopify、微信公众号）" }}>
+
+  ## 新增跨平台社媒与电商数据接口
+
+  现已在 `POST /v1/chat/completions` 新增 11 个托管只读数据模型，使用网关 `Authorization: Bearer sk-...` 鉴权，可选请求头 `X-Omnimux-Group: data-social`（省略时默认自动路由）。业务参数直接放在请求体顶层，并附带占位 `messages` 数组。
+
+  ### 模型与基准单价（按成功请求计费）
+
+  | 平台 | 模型 ID | 基准单价 |
+  | --- | --- | --- |
+  | Facebook | `facebook-page-posts` | `$0.001` |
+  | Facebook | `facebook-reel` | `$0.001` |
+  | Reddit | `reddit-search` | `$0.001` |
+  | Reddit | `reddit-post` | `$0.0015` |
+  | Threads | `threads-profile` | `$0.002` |
+  | Pinterest | `pinterest-search` | `$0.0015` |
+  | Pinterest | `pinterest-pin` | `$0.002` |
+  | Amazon | `amazon-product` | `$0.001` |
+  | Amazon | `amazon-search` | `$0.001` |
+  | Shopify | `shopify-products` | `$0.0015` |
+  | 微信公众号 | `wechat-oa-search` | `$0.015` |
+
+  ### 关键特性
+
+  - **响应格式：** 成功返回 `{ "code": 200, "data": { ... } }`；参数校验失败、空响应与资源不存在均返回非 200 状态码且不扣费。
+  - **Shopify 域名归一化：** `shopify-products` 支持店铺简称、`.myshopify.com`、自定义域名或完整链接，自动清洗常见域名后缀。
+  - **Pinterest 详情约束：** `pinterest-pin` 仅接收纯数字图钉编号或纯数字链接（`pinterest-search` 返回的 `e1_...` 编码链接会返回 HTTP 400 且不扣费）。
+  - **Amazon 站点覆盖：** 支持 20 个站点域名（如 `amazon.com`、`amazon.co.uk`、`amazon.de`、`amazon.co.jp` 等）。
+
+  ### 链接
+
+  - [Facebook 主页帖子列表](/zh/api-reference/social-data/facebook/page-posts)
+  - [Reddit 帖子详情](/zh/api-reference/social-data/reddit/post-detail)
+  - [Amazon 商品详情](/zh/api-reference/social-data/amazon/product-detail)
+  - [Shopify 店铺商品列表](/zh/api-reference/social-data/shopify/store-products)
+  - [微信公众号文章搜索](/zh/api-reference/social-data/wechat-oa/article-search)
+
+</Update>
+
+<a id="2027-01-02-web-reader-per-request-pricing"></a>
+
+<Update label="2027 年 1 月 2 日" tags={["价格调整", "平台"]} rss={{ title: "网页读取切换为按次固定 $0.002/次计费并推出规范模型名 web-reader-v1" }}>
+
+  ## 网页读取切换为按次固定计费
+
+  `POST /v1/reader` 已从按输出 Token 浮动计费切换为按次固定计费，费用不再随网页字数波动。
+
+  ### 变更内容
+
+  - **规范模型 ID：** `web-reader-v1`（推荐所有新接入使用）。
+  - **兼容别名：** `jina-reader-v1` 继续保留兼容，请求字段、响应格式与价格完全一致。
+  - **计费标准：** **成功请求固定 `$0.002`/次**，与返回正文长度无关（失败、空响应及 4xx/5xx 错误不扣费）。
+  - **返回格式：** `markdown`（默认 `text/markdown`）与 `json`（含 `code`、`status`、`data.title`、`data.url`、`data.content`）。
+  - **路由分组：** 可选请求头 `X-Omnimux-Group: data-reader`（省略时自动路由）。
+
+  实际结算包含适用的分组与会员倍率，以实时定价页与提交前报价为准。
+
+  ### 链接
+
+  - [网页读取 API 文档](/zh/api-reference/reader-series/models/web-reader-v1)
+  - [兼容别名文档](/zh/api-reference/reader-series/models/jina-reader-v1)
+
+</Update>
+
 <a id="2027-01-02-economy-tier-price-reduction"></a>
 
 <Update label="2027 年 1 月 2 日" tags={["价格调整", "文本", "视频"]} rss={{ title: "DeepSeek Flash 与 Muse Video 2.0 经济档降价" }}>
@@ -1050,64 +1116,6 @@ rss: true
   ### 链接
 
   - [Wan 3.0 视频生成](/zh/api-reference/video-series/models/wan-3.0)
-
-</Update>
-
-<a id="2026-10-23-h3-unoffered-resolution-rejected"></a>
-
-<Update label="2026 年 10 月 23 日" tags={["能力更新", "视频"]} rss={{ title: "H3 视频：未开放分辨率档位改为显式拒绝" }}>
-
-  ## 变更
-
-  `minimax-h3-video` 只支持 `480p`、`736p`、`768p` 三个计费档位。上游存在但未开放的 `1088p` / `1440p` 此前可从公开枚举误用，现已移除：传入会返回 `400`（`plugin_usage_invalid`）。
-
-  ## 影响
-
-  - 该模型按秒计费、没有分辨率维度，`1088p` / `1440p` 无法单独定价。改动前这类请求会被受理并按基准价预扣（实测 12500 raw_quota），上游最终 `FAILED`、配额全额退还 —— 即该档位既没有价格，实测也不可靠。
-  - 未开放档位现在一律显式拒绝（fail-closed）：请求被拒，不会静默降级到 `768p`，也不会按 `768p` 计价。
-  - 已发布的 `480p` / `736p` / `768p` 契约与价格不变。
-
-  ## 文档
-
-  - [MiniMax H3 视频专线](/zh/api-reference/video-series/models/minimax-h3-video)
-
-  ### 链接
-
-  - [MiniMax H3 视频专线](/zh/api-reference/video-series/models/minimax-h3-video)
-
-</Update>
-
-<a id="2026-10-23-autodl-h3-video-restore"></a>
-
-<Update label="2026 年 10 月 23 日" tags={["新模型", "视频"]} rss={{ title: "MiniMax H3 视频专线恢复上架并新增档位分组" }}>
-
-  **MiniMax H3 视频专线**（`minimax-h3-video`）恢复上架，由 AutoDL ComfyUI 工作流承载。
-
-  ## 恢复上架
-
-  - **Model ID：** `minimax-h3-video`
-  - **接口契约：** `POST /v1/videos`，通过 `GET /v1/videos/{task_id}` 轮询（插件型线路，路径与视频系列其它模型不同；误用 `/v1/video/generations` 会返回 503）
-  - **档位：** 标准档（默认，1.0×）、`minimax-h3-video-fast`（0.9×）、`minimax-h3-video-pro`（1.15×）
-  - **计费：** 0.025 USD/秒（¥0.17/秒，FX 6.8）；`raw_quota = 0.025 × 500000 × 秒数 × GroupRatio`
-
-  ## 能力与限制
-
-  - 同一 ID 按请求形态自动选端点：文生视频、多图参考、多图多音频、对口型、首尾帧；没有候选时返回 400，不静默降级。
-  - 高速档与升级画质档只覆盖多图参考与多图多音频，分辨率上限 768p。
-  - 公开分辨率档为 480p / 736p / 768p；1080p 与更高的上游档位没有已发布价格，不开放。
-  - 时长 1–15 秒（默认 5 秒），部分形态上限 10 秒或 12 秒。
-
-  ## 新增参数
-
-  - `mode`（`高速模式` / `高质模式`，默认 `高质模式`）：2026-10-23 新增的九图与九图三音端点接受该参数。
-
-  ## 文档
-
-  - [MiniMax H3 视频专线](/zh/api-reference/video-series/models/minimax-h3-video)
-
-  ### 链接
-
-  - [MiniMax H3 视频专线](/zh/api-reference/video-series/models/minimax-h3-video)
 
 </Update>
 
