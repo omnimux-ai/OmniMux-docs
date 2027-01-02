@@ -1,0 +1,198 @@
+---
+title: "商品详情"
+sidebarTitle: "商品详情"
+description: "社交数据 · Amazon · `amazon-product`（$0.001/次）"
+api: "POST https://api.omnimux.ai/v1/chat/completions"
+---
+
+- 社交数据 **读取** 能力：OpenAI Chat Completions 形态，鉴权 `sk-`
+- `model` 为 `amazon-product`；`messages` 可传 dummy（如 `"."`）
+- 业务参数放在请求体 **top-level**，不要塞进 `messages`
+- 可选请求头 `X-Omnimux-Group: data-social`（省略时默认自动匹配）
+- 计费方式：**按成功请求次数固定计费，基准价 `$0.001`/次**（失败与空响应不扣费）
+
+## 身份
+
+| 字段 | 值 |
+| --- | --- |
+| 系列 | 社交数据 |
+| 平台 | Amazon |
+| 能力 | 商品详情 |
+| 模型 | `amazon-product` |
+| 基准单价 | `$0.001` / 次 |
+
+## 接口
+
+| 方法 | 路径 |
+| --- | --- |
+| `POST` | `/v1/chat/completions` |
+
+Base URL：`https://api.omnimux.ai`
+
+## 鉴权
+
+| 名称 | 位置 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- | --- |
+| `Authorization` | header | string | 是 | `Bearer sk-...`（API Key） |
+| `X-Omnimux-Group` | header | string | 否 | 可选分组头（`data-social`）；省略时自动匹配 |
+
+## 请求体
+
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `model` | string | 是 | 固定为 `amazon-product` |
+| `messages` | array | 是 | 可传 dummy user message |
+| `asin` | string | 是 | 10 位 Amazon ASIN 或商品链接（别名：`url`、`id`） |
+| `amazon_domain` | string | 否 | 站点域名（别名：`domain`；从链接自动识别，默认 `amazon.com`）。支持：amazon.com, amazon.co.uk, amazon.de, amazon.fr, amazon.it, amazon.es, amazon.co.jp, amazon.ca, amazon.com.au, amazon.com.mx, amazon.com.br, amazon.in, amazon.sg, amazon.nl, amazon.se, amazon.pl, amazon.ae, amazon.sa, amazon.com.be, amazon.com.tr |
+| `language` | string | 否 | 可选语言代码 |
+
+## 响应
+
+### 200
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `code` | integer | 状态码（`200`） |
+| `data.search_metadata` | object | 请求状态与耗时元数据 |
+| `data.search_parameters` | object | 本次查询的 ASIN 与站点域名 |
+| `data.product_results` | object | 商品核心详情（标题、价格、评分、图片等） |
+| `data.about_item` | array | 商品卖点列表 |
+| `data.product_details` | object | 商品参数规格对象 |
+| `data.related_products` | array | 关联商品列表 |
+
+错误形态见右栏示例与 [错误码](/zh/faqs/connection-usage)。
+
+实时按次费率见 [OmniMux 定价目录](https://omnimux.ai/pricing)。
+
+<Panel>
+
+<RequestExample>
+
+```bash cURL
+curl --request POST \
+  --url https://api.omnimux.ai/v1/chat/completions \
+  --header 'Authorization: Bearer <token>' \
+  --header 'Content-Type: application/json' \
+  --header 'X-Omnimux-Group: data-social' \
+  --data '{
+  "model": "amazon-product",
+  "messages": [
+    {
+      "role": "user",
+      "content": "."
+    }
+  ],
+  "asin": "B0CHWRXH8B",
+  "amazon_domain": "amazon.com"
+}'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 200,
+  "data": {
+    "search_metadata": {
+      "status": "Success"
+    },
+    "search_parameters": {
+      "asin": "B0CHWRXH8B",
+      "amazon_domain": "amazon.com"
+    },
+    "product_results": {
+      "title": "Example Amazon Product",
+      "asin": "B0CHWRXH8B"
+    },
+    "about_item": [],
+    "product_details": {},
+    "related_products": []
+  }
+}
+```
+
+```json 400
+{
+  "error": {
+    "message": "a valid 10-character amazon ASIN or product url is required",
+    "type": "invalid_request_error",
+    "code": "invalid_request"
+  }
+}
+```
+
+```json 401
+{
+  "error": {
+    "message": "Invalid token or authentication failed",
+    "type": "authentication_error",
+    "code": "unauthorized"
+  }
+}
+```
+
+```json 402
+{
+  "error": {
+    "message": "Insufficient quota. Please top up your account.",
+    "type": "insufficient_quota",
+    "code": "insufficient_quota"
+  }
+}
+```
+
+```json 403
+{
+  "error": {
+    "message": "Model not allowed for this token",
+    "type": "permission_error",
+    "code": "forbidden"
+  }
+}
+```
+
+```json 404
+{
+  "error": {
+    "message": "requested resource not found",
+    "type": "not_found_error",
+    "code": "not_found"
+  }
+}
+```
+
+```json 429
+{
+  "error": {
+    "message": "Rate limit exceeded",
+    "type": "rate_limit_error",
+    "code": "rate_limit_exceeded"
+  }
+}
+```
+
+```json 500
+{
+  "error": {
+    "message": "Internal server error",
+    "type": "server_error",
+    "code": "internal_error"
+  }
+}
+```
+
+```json 502
+{
+  "error": {
+    "message": "Upstream provider error",
+    "type": "server_error",
+    "code": "bad_gateway"
+  }
+}
+```
+
+</ResponseExample>
+
+</Panel>

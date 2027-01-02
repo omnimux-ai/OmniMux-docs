@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "2027-01-02-web-reader-per-request-pricing",
+  "published_at": "2027-01-02",
+  "rank": 1,
+  "type": "pricing",
+  "modality": [
+    "platform"
+  ],
+  "title": {
+    "en": "Web Reader moves to flat $0.002/request billing with web-reader-v1",
+    "zh": "网页读取切换为按次固定 $0.002/次计费并推出规范模型名 web-reader-v1"
+  },
+  "summary": {
+    "en": "Introduced canonical `web-reader-v1` on `POST /v1/reader` and switched web reading from output-token billing to a flat `$0.002` per successful request. Legacy alias `jina-reader-v1` remains supported with identical behavior and pricing.",
+    "zh": "`POST /v1/reader` 新增规范模型名 `web-reader-v1`，计费由按输出 Token 结算切换为成功请求固定 `$0.002`/次。旧别名 `jina-reader-v1` 保持透明兼容，行为与价格完全一致。"
+  },
+  "models": [
+    "web-reader-v1",
+    "jina-reader-v1"
+  ],
+  "links": [
+    {
+      "label": {
+        "en": "Web Reader API Reference",
+        "zh": "网页读取 API 文档"
+      },
+      "href": {
+        "en": "/en/api-reference/reader-series/models/web-reader-v1",
+        "zh": "/zh/api-reference/reader-series/models/web-reader-v1"
+      }
+    },
+    {
+      "label": {
+        "en": "Legacy Alias Reference",
+        "zh": "兼容别名文档"
+      },
+      "href": {
+        "en": "/en/api-reference/reader-series/models/jina-reader-v1",
+        "zh": "/zh/api-reference/reader-series/models/jina-reader-v1"
+      }
+    }
+  ],
+  "tags": [
+    "pricing",
+    "reader",
+    "web-reader-v1",
+    "jina-reader-v1"
+  ],
+  "body": {
+    "en": "## Web Reader flat per-request billing\n\n`POST /v1/reader` now uses flat per-request billing instead of variable output-token billing, making costs predictable regardless of page length.\n\n### Changes\n\n- **Canonical Model ID:** `web-reader-v1` (recommended for all new integrations).\n- **Legacy Alias:** `jina-reader-v1` continues to work with identical fields, output format, and pricing.\n- **Pricing:** flat **`$0.002` per successful request** (independent of returned markdown length; failed requests, empty responses, and 4xx/5xx errors are not charged).\n- **Formats:** `markdown` (default `text/markdown`) and `json` (`code`, `status`, `data.title`, `data.url`, `data.content`).\n- **Routing:** optional header `X-Omnimux-Group: data-reader` (auto-routed when omitted).\n\nFinal billing includes applicable group and membership multipliers on the live pricing page.",
+    "zh": "## 网页读取切换为按次固定计费\n\n`POST /v1/reader` 已从按输出 Token 浮动计费切换为按次固定计费，费用不再随网页字数波动。\n\n### 变更内容\n\n- **规范模型 ID：** `web-reader-v1`（推荐所有新接入使用）。\n- **兼容别名：** `jina-reader-v1` 继续保留兼容，请求字段、响应格式与价格完全一致。\n- **计费标准：** **成功请求固定 `$0.002`/次**，与返回正文长度无关（失败、空响应及 4xx/5xx 错误不扣费）。\n- **返回格式：** `markdown`（默认 `text/markdown`）与 `json`（含 `code`、`status`、`data.title`、`data.url`、`data.content`）。\n- **路由分组：** 可选请求头 `X-Omnimux-Group: data-reader`（省略时自动路由）。\n\n实际结算包含适用的分组与会员倍率，以实时定价页与提交前报价为准。"
+  }
+}

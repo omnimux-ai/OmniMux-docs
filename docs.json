@@ -373,9 +373,10 @@
                 "icon": "book-open",
                 "pages": [
                   {
-                    "group": "Jina Reader",
+                    "group": "Web Reader",
                     "icon": "book-open",
                     "pages": [
+                      "en/api-reference/reader-series/models/web-reader-v1",
                       "en/api-reference/reader-series/models/jina-reader-v1"
                     ]
                   }
@@ -423,6 +424,59 @@
                       "en/api-reference/social-data/x/timeline-search"
                     ],
                     "icon": "/icons/social/x.svg"
+                  },
+                  {
+                    "group": "Facebook",
+                    "pages": [
+                      "en/api-reference/social-data/facebook/page-posts",
+                      "en/api-reference/social-data/facebook/reel-detail"
+                    ],
+                    "icon": "share-2"
+                  },
+                  {
+                    "group": "Reddit",
+                    "pages": [
+                      "en/api-reference/social-data/reddit/search",
+                      "en/api-reference/social-data/reddit/post-detail"
+                    ],
+                    "icon": "share-2"
+                  },
+                  {
+                    "group": "Threads",
+                    "pages": [
+                      "en/api-reference/social-data/threads/user-profile"
+                    ],
+                    "icon": "share-2"
+                  },
+                  {
+                    "group": "Pinterest",
+                    "pages": [
+                      "en/api-reference/social-data/pinterest/search",
+                      "en/api-reference/social-data/pinterest/pin-detail"
+                    ],
+                    "icon": "share-2"
+                  },
+                  {
+                    "group": "Amazon",
+                    "pages": [
+                      "en/api-reference/social-data/amazon/product-detail",
+                      "en/api-reference/social-data/amazon/product-search"
+                    ],
+                    "icon": "share-2"
+                  },
+                  {
+                    "group": "Shopify",
+                    "pages": [
+                      "en/api-reference/social-data/shopify/store-products"
+                    ],
+                    "icon": "share-2"
+                  },
+                  {
+                    "group": "WeChat Official Account",
+                    "pages": [
+                      "en/api-reference/social-data/wechat-oa/article-search"
+                    ],
+                    "icon": "share-2"
                   }
                 ],
                 "icon": "share-2"
@@ -953,9 +1007,10 @@
                 "icon": "book-open",
                 "pages": [
                   {
-                    "group": "Jina Reader",
+                    "group": "网页读取",
                     "icon": "book-open",
                     "pages": [
+                      "zh/api-reference/reader-series/models/web-reader-v1",
                       "zh/api-reference/reader-series/models/jina-reader-v1"
                     ]
                   }
@@ -1003,6 +1058,59 @@
                       "zh/api-reference/social-data/x/timeline-search"
                     ],
                     "icon": "/icons/social/x.svg"
+                  },
+                  {
+                    "group": "Facebook",
+                    "pages": [
+                      "zh/api-reference/social-data/facebook/page-posts",
+                      "zh/api-reference/social-data/facebook/reel-detail"
+                    ],
+                    "icon": "share-2"
+                  },
+                  {
+                    "group": "Reddit",
+                    "pages": [
+                      "zh/api-reference/social-data/reddit/search",
+                      "zh/api-reference/social-data/reddit/post-detail"
+                    ],
+                    "icon": "share-2"
+                  },
+                  {
+                    "group": "Threads",
+                    "pages": [
+                      "zh/api-reference/social-data/threads/user-profile"
+                    ],
+                    "icon": "share-2"
+                  },
+                  {
+                    "group": "Pinterest",
+                    "pages": [
+                      "zh/api-reference/social-data/pinterest/search",
+                      "zh/api-reference/social-data/pinterest/pin-detail"
+                    ],
+                    "icon": "share-2"
+                  },
+                  {
+                    "group": "Amazon",
+                    "pages": [
+                      "zh/api-reference/social-data/amazon/product-detail",
+                      "zh/api-reference/social-data/amazon/product-search"
+                    ],
+                    "icon": "share-2"
+                  },
+                  {
+                    "group": "Shopify",
+                    "pages": [
+                      "zh/api-reference/social-data/shopify/store-products"
+                    ],
+                    "icon": "share-2"
+                  },
+                  {
+                    "group": "微信公众号",
+                    "pages": [
+                      "zh/api-reference/social-data/wechat-oa/article-search"
+                    ],
+                    "icon": "share-2"
                   }
                 ],
                 "icon": "share-2"

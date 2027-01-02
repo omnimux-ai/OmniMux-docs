@@ -1,0 +1,186 @@
+---
+title: "Reel Detail"
+sidebarTitle: "Reel Detail"
+description: "Social data · Facebook · `facebook-reel` ($0.001 per request)"
+api: "POST https://api.omnimux.ai/v1/chat/completions"
+---
+
+- Social **data read** via OpenAI Chat Completions shape; auth `sk-`
+- `model` is `facebook-reel`; `messages` may be a dummy (e.g. `"."`)
+- Business params are **top-level** body fields (do not place them inside `messages`)
+- Optional header `X-Omnimux-Group: data-social` (resolved automatically when omitted)
+- Billing: **flat `$0.001` per successful request** (errors and empty responses are not charged)
+
+## Identity
+
+| Field | Value |
+| --- | --- |
+| Series | Social data |
+| Platform | Facebook |
+| Capability | Reel detail |
+| model | `facebook-reel` |
+| Base price | `$0.001` / request |
+
+## Endpoint
+
+| Method | Path |
+| --- | --- |
+| `POST` | `/v1/chat/completions` |
+
+Base URL: `https://api.omnimux.ai`
+
+## Authorizations
+
+| Name | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `Authorization` | header | string | yes | `Bearer sk-...` (API key) |
+| `X-Omnimux-Group` | header | string | no | Optional routing group (`data-social`); resolved automatically when omitted |
+
+## Body
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Must be `facebook-reel` |
+| `messages` | array | yes | Dummy user message allowed |
+| `url` | string | yes | Valid `facebook.com` or `fb.watch` reel URL (alias: `id`) |
+
+## Response
+
+### 200
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `code` | integer | Status code (`200`) |
+| `data.source_url` | string | Canonical reel URL |
+| `data.reel` | object | Reel metadata including `video_id`, `url`, and linked `post` |
+
+Errors: right rail and [Error codes](/en/faqs/connection-usage).
+
+Check live per-request rates on [OmniMux Pricing](https://omnimux.ai/pricing).
+
+<Panel>
+
+<RequestExample>
+
+```bash cURL
+curl --request POST \
+  --url https://api.omnimux.ai/v1/chat/completions \
+  --header 'Authorization: Bearer <token>' \
+  --header 'Content-Type: application/json' \
+  --header 'X-Omnimux-Group: data-social' \
+  --data '{
+  "model": "facebook-reel",
+  "messages": [
+    {
+      "role": "user",
+      "content": "."
+    }
+  ],
+  "url": "https://www.facebook.com/reel/2239916273446579"
+}'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 200,
+  "data": {
+    "source_url": "https://www.facebook.com/reel/2239916273446579",
+    "reel": {
+      "video_id": "2239916273446579",
+      "url": "https://www.facebook.com/reel/2239916273446579",
+      "post": {
+        "post_id": "1562085915713013",
+        "text": "Example reel caption"
+      }
+    }
+  }
+}
+```
+
+```json 400
+{
+  "error": {
+    "message": "a valid facebook reel url is required",
+    "type": "invalid_request_error",
+    "code": "invalid_request"
+  }
+}
+```
+
+```json 401
+{
+  "error": {
+    "message": "Invalid token or authentication failed",
+    "type": "authentication_error",
+    "code": "unauthorized"
+  }
+}
+```
+
+```json 402
+{
+  "error": {
+    "message": "Insufficient quota. Please top up your account.",
+    "type": "insufficient_quota",
+    "code": "insufficient_quota"
+  }
+}
+```
+
+```json 403
+{
+  "error": {
+    "message": "Model not allowed for this token",
+    "type": "permission_error",
+    "code": "forbidden"
+  }
+}
+```
+
+```json 404
+{
+  "error": {
+    "message": "requested resource not found",
+    "type": "not_found_error",
+    "code": "not_found"
+  }
+}
+```
+
+```json 429
+{
+  "error": {
+    "message": "Rate limit exceeded",
+    "type": "rate_limit_error",
+    "code": "rate_limit_exceeded"
+  }
+}
+```
+
+```json 500
+{
+  "error": {
+    "message": "Internal server error",
+    "type": "server_error",
+    "code": "internal_error"
+  }
+}
+```
+
+```json 502
+{
+  "error": {
+    "message": "Upstream provider error",
+    "type": "server_error",
+    "code": "bad_gateway"
+  }
+}
+```
+
+</ResponseExample>
+
+</Panel>

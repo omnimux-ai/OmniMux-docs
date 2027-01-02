@@ -1,0 +1,199 @@
+---
+title: "Store Products"
+sidebarTitle: "Store Products"
+description: "Social data · Shopify · `shopify-products` ($0.0015 per request)"
+api: "POST https://api.omnimux.ai/v1/chat/completions"
+---
+
+<Note>
+  Common domain suffixes (such as `.com` and `.myshopify.com`) and URL schemes are normalized automatically. Multi-label custom store domains fall back transparently when needed.
+</Note>
+
+- Social **data read** via OpenAI Chat Completions shape; auth `sk-`
+- `model` is `shopify-products`; `messages` may be a dummy (e.g. `"."`)
+- Business params are **top-level** body fields (do not place them inside `messages`)
+- Optional header `X-Omnimux-Group: data-social` (resolved automatically when omitted)
+- Billing: **flat `$0.0015` per successful request** (errors and empty responses are not charged)
+
+## Identity
+
+| Field | Value |
+| --- | --- |
+| Series | Social data |
+| Platform | Shopify |
+| Capability | Store products |
+| model | `shopify-products` |
+| Base price | `$0.0015` / request |
+
+## Endpoint
+
+| Method | Path |
+| --- | --- |
+| `POST` | `/v1/chat/completions` |
+
+Base URL: `https://api.omnimux.ai`
+
+## Authorizations
+
+| Name | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `Authorization` | header | string | yes | `Bearer sk-...` (API key) |
+| `X-Omnimux-Group` | header | string | no | Optional routing group (`data-social`); resolved automatically when omitted |
+
+## Body
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Must be `shopify-products` |
+| `messages` | array | yes | Dummy user message allowed |
+| `store` | string | yes | Shopify store slug, `.myshopify.com` host, custom domain, or URL (aliases: `domain`, `url`) |
+| `limit` | integer | no | Number of products per page, clamped to `1`–`20` (default `10`) |
+| `page` | integer | no | Optional positive page number |
+
+## Response
+
+### 200
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `code` | integer | Status code (`200`) |
+| `data.store` | string | Resolved Shopify store identifier |
+| `data.page` | integer | Current page index |
+| `data.next_page` | integer | Next page index when available |
+| `data.products` | array | Array of public store product objects |
+| `data.search_parameters` | object | Echoed store query parameters |
+
+Errors: right rail and [Error codes](/en/faqs/connection-usage).
+
+Check live per-request rates on [OmniMux Pricing](https://omnimux.ai/pricing).
+
+<Panel>
+
+<RequestExample>
+
+```bash cURL
+curl --request POST \
+  --url https://api.omnimux.ai/v1/chat/completions \
+  --header 'Authorization: Bearer <token>' \
+  --header 'Content-Type: application/json' \
+  --header 'X-Omnimux-Group: data-social' \
+  --data '{
+  "model": "shopify-products",
+  "messages": [
+    {
+      "role": "user",
+      "content": "."
+    }
+  ],
+  "store": "allbirds.com",
+  "limit": 2
+}'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 200,
+  "data": {
+    "store": "allbirds",
+    "page": 1,
+    "next_page": 2,
+    "products": [
+      {
+        "id": 1234567890,
+        "title": "Example Runner"
+      }
+    ],
+    "search_parameters": {
+      "limit": 2
+    }
+  }
+}
+```
+
+```json 400
+{
+  "error": {
+    "message": "a valid shopify store name or domain is required",
+    "type": "invalid_request_error",
+    "code": "invalid_request"
+  }
+}
+```
+
+```json 401
+{
+  "error": {
+    "message": "Invalid token or authentication failed",
+    "type": "authentication_error",
+    "code": "unauthorized"
+  }
+}
+```
+
+```json 402
+{
+  "error": {
+    "message": "Insufficient quota. Please top up your account.",
+    "type": "insufficient_quota",
+    "code": "insufficient_quota"
+  }
+}
+```
+
+```json 403
+{
+  "error": {
+    "message": "Model not allowed for this token",
+    "type": "permission_error",
+    "code": "forbidden"
+  }
+}
+```
+
+```json 404
+{
+  "error": {
+    "message": "requested resource not found",
+    "type": "not_found_error",
+    "code": "not_found"
+  }
+}
+```
+
+```json 429
+{
+  "error": {
+    "message": "Rate limit exceeded",
+    "type": "rate_limit_error",
+    "code": "rate_limit_exceeded"
+  }
+}
+```
+
+```json 500
+{
+  "error": {
+    "message": "Internal server error",
+    "type": "server_error",
+    "code": "internal_error"
+  }
+}
+```
+
+```json 502
+{
+  "error": {
+    "message": "Upstream provider error",
+    "type": "server_error",
+    "code": "bad_gateway"
+  }
+}
+```
+
+</ResponseExample>
+
+</Panel>

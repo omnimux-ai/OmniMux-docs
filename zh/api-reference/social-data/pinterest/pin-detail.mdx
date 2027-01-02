@@ -1,0 +1,192 @@
+---
+title: "图钉详情"
+sidebarTitle: "图钉详情"
+description: "社交数据 · Pinterest · `pinterest-pin`（$0.002/次）"
+api: "POST https://api.omnimux.ai/v1/chat/completions"
+---
+
+<Note>
+  `pinterest-pin` 仅支持**纯数字**图钉编号或纯数字图钉链接（例如 `https://www.pinterest.com/pin/99360735500167749/` 或 `pinId: "99360735500167749"`）。`pinterest-search` 返回的 `e1_...` 编码链接会被返回 HTTP 400 且不扣费。
+</Note>
+
+- 社交数据 **读取** 能力：OpenAI Chat Completions 形态，鉴权 `sk-`
+- `model` 为 `pinterest-pin`；`messages` 可传 dummy（如 `"."`）
+- 业务参数放在请求体 **top-level**，不要塞进 `messages`
+- 可选请求头 `X-Omnimux-Group: data-social`（省略时默认自动匹配）
+- 计费方式：**按成功请求次数固定计费，基准价 `$0.002`/次**（失败与空响应不扣费）
+
+## 身份
+
+| 字段 | 值 |
+| --- | --- |
+| 系列 | 社交数据 |
+| 平台 | Pinterest |
+| 能力 | 图钉详情 |
+| 模型 | `pinterest-pin` |
+| 基准单价 | `$0.002` / 次 |
+
+## 接口
+
+| 方法 | 路径 |
+| --- | --- |
+| `POST` | `/v1/chat/completions` |
+
+Base URL：`https://api.omnimux.ai`
+
+## 鉴权
+
+| 名称 | 位置 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- | --- |
+| `Authorization` | header | string | 是 | `Bearer sk-...`（API Key） |
+| `X-Omnimux-Group` | header | string | 否 | 可选分组头（`data-social`）；省略时自动匹配 |
+
+## 请求体
+
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `model` | string | 是 | 固定为 `pinterest-pin` |
+| `messages` | array | 是 | 可传 dummy user message |
+| `url` | string | 否 | 纯数字 Pinterest 图钉链接（`https://www.pinterest.com/pin/<digits>/`），与 `pinId` 二选一。 |
+| `pinId` | string | 否 | 纯数字 Pinterest 图钉编号（别名：`pin_id`、`id`），与 `url` 二选一。 |
+
+## 响应
+
+### 200
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `code` | integer | 状态码（`200`） |
+| `data.found` | boolean | 是否命中图钉详情（`true`） |
+| `data.data` | object | 标准化图钉详情（含 `id`、`description`、`image`、`author`、`authorFollowers`、`boardName`、`boardUrl`、`domain`、`hashtags`） |
+
+错误形态见右栏示例与 [错误码](/zh/faqs/connection-usage)。
+
+实时按次费率见 [OmniMux 定价目录](https://omnimux.ai/pricing)。
+
+<Panel>
+
+<RequestExample>
+
+```bash cURL
+curl --request POST \
+  --url https://api.omnimux.ai/v1/chat/completions \
+  --header 'Authorization: Bearer <token>' \
+  --header 'Content-Type: application/json' \
+  --header 'X-Omnimux-Group: data-social' \
+  --data '{
+  "model": "pinterest-pin",
+  "messages": [
+    {
+      "role": "user",
+      "content": "."
+    }
+  ],
+  "url": "https://www.pinterest.com/pin/99360735500167749/"
+}'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 200,
+  "data": {
+    "found": true,
+    "data": {
+      "id": "99360735500167749",
+      "description": "Love my Pinterest t-shirt!",
+      "author": "flickr",
+      "authorFollowers": 1247734,
+      "boardName": "Adventures at Pinterest",
+      "domain": "flickr.com",
+      "image": "https://i.pinimg.com/originals/a7/66/56/a76656e966b1958f568d63c3f1c.jpg"
+    }
+  }
+}
+```
+
+```json 400
+{
+  "error": {
+    "message": "a valid pinterest pin url or numeric pinId is required",
+    "type": "invalid_request_error",
+    "code": "invalid_request"
+  }
+}
+```
+
+```json 401
+{
+  "error": {
+    "message": "Invalid token or authentication failed",
+    "type": "authentication_error",
+    "code": "unauthorized"
+  }
+}
+```
+
+```json 402
+{
+  "error": {
+    "message": "Insufficient quota. Please top up your account.",
+    "type": "insufficient_quota",
+    "code": "insufficient_quota"
+  }
+}
+```
+
+```json 403
+{
+  "error": {
+    "message": "Model not allowed for this token",
+    "type": "permission_error",
+    "code": "forbidden"
+  }
+}
+```
+
+```json 404
+{
+  "error": {
+    "message": "requested resource not found",
+    "type": "not_found_error",
+    "code": "not_found"
+  }
+}
+```
+
+```json 429
+{
+  "error": {
+    "message": "Rate limit exceeded",
+    "type": "rate_limit_error",
+    "code": "rate_limit_exceeded"
+  }
+}
+```
+
+```json 500
+{
+  "error": {
+    "message": "Internal server error",
+    "type": "server_error",
+    "code": "internal_error"
+  }
+}
+```
+
+```json 502
+{
+  "error": {
+    "message": "Upstream provider error",
+    "type": "server_error",
+    "code": "bad_gateway"
+  }
+}
+```
+
+</ResponseExample>
+
+</Panel>

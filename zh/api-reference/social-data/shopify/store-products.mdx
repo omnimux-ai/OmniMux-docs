@@ -1,0 +1,199 @@
+---
+title: "店铺商品列表"
+sidebarTitle: "店铺商品列表"
+description: "社交数据 · Shopify · `shopify-products`（$0.0015/次）"
+api: "POST https://api.omnimux.ai/v1/chat/completions"
+---
+
+<Note>
+  常见域名后缀（如 `.com`、`.myshopify.com`）与协议前缀会自动清洗归一化；自定义多级域名店铺会自动走兼容查询路径。
+</Note>
+
+- 社交数据 **读取** 能力：OpenAI Chat Completions 形态，鉴权 `sk-`
+- `model` 为 `shopify-products`；`messages` 可传 dummy（如 `"."`）
+- 业务参数放在请求体 **top-level**，不要塞进 `messages`
+- 可选请求头 `X-Omnimux-Group: data-social`（省略时默认自动匹配）
+- 计费方式：**按成功请求次数固定计费，基准价 `$0.0015`/次**（失败与空响应不扣费）
+
+## 身份
+
+| 字段 | 值 |
+| --- | --- |
+| 系列 | 社交数据 |
+| 平台 | Shopify |
+| 能力 | 店铺商品列表 |
+| 模型 | `shopify-products` |
+| 基准单价 | `$0.0015` / 次 |
+
+## 接口
+
+| 方法 | 路径 |
+| --- | --- |
+| `POST` | `/v1/chat/completions` |
+
+Base URL：`https://api.omnimux.ai`
+
+## 鉴权
+
+| 名称 | 位置 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- | --- |
+| `Authorization` | header | string | 是 | `Bearer sk-...`（API Key） |
+| `X-Omnimux-Group` | header | string | 否 | 可选分组头（`data-social`）；省略时自动匹配 |
+
+## 请求体
+
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `model` | string | 是 | 固定为 `shopify-products` |
+| `messages` | array | 是 | 可传 dummy user message |
+| `store` | string | 是 | Shopify 店铺简称、`.myshopify.com` 域名、自定义域名或完整链接（别名：`domain`、`url`） |
+| `limit` | integer | 否 | 每页商品数量，范围 `1`–`20`（默认 `10`） |
+| `page` | integer | 否 | 可选正整数页码 |
+
+## 响应
+
+### 200
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `code` | integer | 状态码（`200`） |
+| `data.store` | string | 解析后的店铺标识 |
+| `data.page` | integer | 当前页码 |
+| `data.next_page` | integer | 下一页页码（存在时返回） |
+| `data.products` | array | 公开商品对象数组 |
+| `data.search_parameters` | object | 本次查询参数 |
+
+错误形态见右栏示例与 [错误码](/zh/faqs/connection-usage)。
+
+实时按次费率见 [OmniMux 定价目录](https://omnimux.ai/pricing)。
+
+<Panel>
+
+<RequestExample>
+
+```bash cURL
+curl --request POST \
+  --url https://api.omnimux.ai/v1/chat/completions \
+  --header 'Authorization: Bearer <token>' \
+  --header 'Content-Type: application/json' \
+  --header 'X-Omnimux-Group: data-social' \
+  --data '{
+  "model": "shopify-products",
+  "messages": [
+    {
+      "role": "user",
+      "content": "."
+    }
+  ],
+  "store": "allbirds.com",
+  "limit": 2
+}'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 200,
+  "data": {
+    "store": "allbirds",
+    "page": 1,
+    "next_page": 2,
+    "products": [
+      {
+        "id": 1234567890,
+        "title": "Example Runner"
+      }
+    ],
+    "search_parameters": {
+      "limit": 2
+    }
+  }
+}
+```
+
+```json 400
+{
+  "error": {
+    "message": "a valid shopify store name or domain is required",
+    "type": "invalid_request_error",
+    "code": "invalid_request"
+  }
+}
+```
+
+```json 401
+{
+  "error": {
+    "message": "Invalid token or authentication failed",
+    "type": "authentication_error",
+    "code": "unauthorized"
+  }
+}
+```
+
+```json 402
+{
+  "error": {
+    "message": "Insufficient quota. Please top up your account.",
+    "type": "insufficient_quota",
+    "code": "insufficient_quota"
+  }
+}
+```
+
+```json 403
+{
+  "error": {
+    "message": "Model not allowed for this token",
+    "type": "permission_error",
+    "code": "forbidden"
+  }
+}
+```
+
+```json 404
+{
+  "error": {
+    "message": "requested resource not found",
+    "type": "not_found_error",
+    "code": "not_found"
+  }
+}
+```
+
+```json 429
+{
+  "error": {
+    "message": "Rate limit exceeded",
+    "type": "rate_limit_error",
+    "code": "rate_limit_exceeded"
+  }
+}
+```
+
+```json 500
+{
+  "error": {
+    "message": "Internal server error",
+    "type": "server_error",
+    "code": "internal_error"
+  }
+}
+```
+
+```json 502
+{
+  "error": {
+    "message": "Upstream provider error",
+    "type": "server_error",
+    "code": "bad_gateway"
+  }
+}
+```
+
+</ResponseExample>
+
+</Panel>
