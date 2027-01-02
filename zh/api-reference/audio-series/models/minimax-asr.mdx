@@ -1,0 +1,118 @@
+---
+title: "MiniMax 语音转文字 API（minimax-asr-1.0）"
+sidebarTitle: "MiniMax 语音识别"
+description: "通过 POST /v1/audio/transcriptions 调用 MiniMax ASR 1.0（minimax-asr-1.0），支持文件上传、字词时间戳、SRT/VTT 字幕与 SSE 流式转写。"
+api: "POST https://api.omnimux.ai/v1/audio/transcriptions"
+---
+
+- 接口：`POST /v1/audio/transcriptions`（`multipart/form-data`）
+- 模型：`minimax-asr-1.0`（兼容别名 `asr-1.0`）
+- 支持最大 50 MB、最长 500 秒音频文件，扩展名支持 `mp3`、`wav`、`m4a`、`ogg`、`flac`、`aac`、`opus`、`webm`、`amr`、`mp4`
+- 支持 `json`、`verbose_json`、`srt`、`vtt` 与 SSE 流式转写（`stream=true` 仅支持 `json`）
+
+## 身份
+
+| 字段 | 值 |
+| --- | --- |
+| 系列 | 音频系列 |
+| 品牌 | MiniMax |
+| model | `minimax-asr-1.0` |
+
+## 接口
+
+| 方法 | 路径 |
+| --- | --- |
+| `POST` | `/v1/audio/transcriptions` |
+
+Base URL：`https://api.omnimux.ai`
+
+## 鉴权
+
+| 名称 | 位置 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- | --- |
+| `Authorization` | header | string | 是 | `Bearer sk-...`（API Key） |
+
+## 请求体
+
+使用 `multipart/form-data` 提交：
+
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `model` | string | 是 | `minimax-asr-1.0` 或兼容别名 `asr-1.0` |
+| `file` | file | 是 | 音频文件，最大 50 MB、最长 500 秒（`mp3`、`wav`、`m4a`、`ogg`、`flac`、`aac`、`opus`、`webm`、`amr`、`mp4`） |
+| `language` | string | 否 | 语言提示，通过 `language` 请求头透传（拒绝包含回车换行符的值） |
+| `response_format` | string | 否 | 输出格式：`json`（默认）、`verbose_json`、`srt` 或 `vtt` |
+| `timestamp_level` | string | 否 | 时间戳粒度（`word` 或 `segment`） |
+| `timestamp_granularities[]` | string[] | 否 | OpenAI 兼容别名，映射为 `timestamp_level`（`word` 或 `segment`） |
+| `stream` | boolean | 否 | 设为 `true` 开启 SSE 流式增量返回；不可与 `verbose_json`、`srt`、`vtt` 同用 |
+
+## 响应
+
+### 200
+
+- `json`（默认）：返回包含 `text`、`duration`、`trace_id` 的 JSON 对象。
+- `verbose_json`：返回带时间戳和分段信息的结构化 JSON。
+- `srt`：返回字幕文本（`text/plain; charset=utf-8`）。
+- `vtt`：返回 WebVTT 字幕（`text/vtt; charset=utf-8`）。
+- `stream=true`：返回 `text/event-stream`，依次输出 `delta`、`finish` 与最终 `duration`。
+
+### 错误码
+
+| 状态码 | 含义 |
+| --- | --- |
+| `400` | 缺少文件或格式不支持、时长超过 500 秒、`language` 请求头非法，或 `stream=true` 与 `verbose_json`、`srt`、`vtt` 混用 |
+| `401` | API Key 缺失或无效 |
+| `402` | 账户余额或订阅额度不足 |
+| `429` | 触发限流 |
+
+## 计费与定价
+
+- 按音频时长换算为音频 token 计费，每分钟 1000 个音频 token（`ceil(duration) / 60 * 1000`）。
+- 网关内置基础单价：`$0.38 / 小时`（`$6.333333 / 百万` 音频 token），实际结算结合分组倍率并见 [OmniMux 定价目录](https://omnimux.ai/pricing)。
+
+<Panel>
+
+<RequestExample>
+
+```bash cURL
+curl --request POST \
+  --url https://api.omnimux.ai/v1/audio/transcriptions \
+  --header 'Authorization: Bearer sk-...' \
+  --form 'model=minimax-asr-1.0' \
+  --form 'file=@sample.mp3' \
+  --form 'response_format=verbose_json' \
+  --form 'timestamp_granularities[]=word' \
+  --form 'language=zh'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200 OK (json)
+{
+  "text": "欢迎使用 MiniMax 语音识别服务。",
+  "duration": 60.0,
+  "trace_id": "041f8b2a1c9d4e7f"
+}
+```
+
+```text 200 OK (stream=true)
+data: {"index":0,"delta":"欢迎使用 ","finish":false}
+
+data: {"index":1,"delta":"","finish":true,"duration":60.0}
+```
+
+```json 402 Payment Required
+{
+  "error": {
+    "message": "insufficient_quota: Account balance or subscription quota is insufficient for this request.",
+    "type": "insufficient_quota",
+    "code": "insufficient_quota"
+  }
+}
+```
+
+</ResponseExample>
+
+</Panel>

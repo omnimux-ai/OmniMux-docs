@@ -1,0 +1,158 @@
+---
+title: "MiniMax Speech 2.8 同步与异步语音合成 API"
+sidebarTitle: "MiniMax 语音合成"
+description: "通过 POST /v1/audio/speech（同步 HTTP/SSE）与 POST /v1/audio/speech/async（长文本与 zip 异步任务）调用 MiniMax Speech 2.8 HD 与 Turbo。"
+api: "POST https://api.omnimux.ai/v1/audio/speech"
+---
+
+- 同步 HTTP 与 SSE 接口：`POST /v1/audio/speech`（单次上限 10000 计费字符）
+- 异步长文本接口：`POST /v1/audio/speech/async`、`GET /v1/audio/speech/async/{task_id}`、`GET /v1/audio/speech/async/{task_id}/content`
+- 公开模型：`minimax-speech-2.8-hd` 与 `minimax-speech-2.8-turbo`，兼容别名 `speech-2.8-hd`、`speech-2.8-turbo`、`speech-2.6-hd`、`speech-2.6-turbo`、`speech-02-hd`、`speech-02-turbo`、`speech-01-hd`、`speech-01-turbo`
+- 支持 40 种语言、情绪控制、字词字幕、混音（`timbre_weights`）以及租户隔离的专属音色（`omnimux_*`）
+
+## 身份
+
+| 字段 | 值 |
+| --- | --- |
+| 系列 | 音频系列 |
+| 品牌 | MiniMax |
+| model | `minimax-speech-2.8-hd`、`minimax-speech-2.8-turbo` |
+
+## 接口
+
+| 方法 | 路径 | 用途 |
+| --- | --- | --- |
+| `POST` | `/v1/audio/speech` | 同步 HTTP 二进制音频、JSON 载体或 SSE 流式输出 |
+| `POST` | `/v1/audio/speech/async` | 提交长文本 JSON、`.txt` 或 `.zip` 异步合成任务 |
+| `GET` | `/v1/audio/speech/async/{task_id}` | 查询本人名下异步合成任务状态与 `content_url` |
+| `GET` | `/v1/audio/speech/async/{task_id}/content` | 代理下载完成产物，不透出上游凭据 |
+
+Base URL：`https://api.omnimux.ai`
+
+## 鉴权
+
+| 名称 | 位置 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- | --- |
+| `Authorization` | header | string | 是 | `Bearer sk-...`（API Key） |
+
+## 同步请求体（`POST /v1/audio/speech`）
+
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `model` | string | 是 | `minimax-speech-2.8-hd`、`minimax-speech-2.8-turbo` 或兼容 `speech-*` 别名 |
+| `input` | string | 是 | 待合成文本，单次上限 10000 计费字符（汉字计 2 字符，其余字符计 1 字符） |
+| `voice` | string | 否 | 系统音色 ID、OpenAI 兼容别名或本人名下 `omnimux_*` 复刻/设计音色 |
+| `response_format` | string | 否 | 音频编码格式：`mp3`（默认）、`pcm`、`flac`、`wav`、`pcmu_raw`、`pcmu_wav`、`opus` 或 `json` |
+| `speed` | number | 否 | 语速倍率，范围 `[0.5, 2.0]`，默认 `1.0` |
+| `stream` | boolean | 否 | 设为 `true` 开启 SSE 流式输出；显式传 `false` 会覆盖 `metadata.stream` |
+| `metadata` | object | 否 | 扩展 MiniMax 控制字段，见下方说明 |
+
+### 常用 `metadata` 字段
+
+- `voice_setting`：`voice_id`、`speed`（`[0.5, 2.0]`）、`vol`（`(0, 10]`，保守下限 `0.01`）、`pitch`（`[-12, 12]`）、`emotion`。
+- `audio_setting`：`format`、`sample_rate`、`bitrate`、`channel`。
+- `output_format`：仅控制响应载体（`hex` 或 `url`），音频编码格式通过 `response_format` 或 `metadata.audio_setting.format` 指定。
+- `text_normalization_mode`、`subtitle_type`、`language_boost`、`pronunciation_dict`。
+- `timbre_weights`：最多混入 4 个音色，每个 `weight` 范围 `1..100`。
+- `voice_modify`：`pitch`、`intensity`、`timbre` 范围均为 `[-100, 100]`。
+- 音色归属校验：`voice`、`metadata.voice_setting.voice_id` 与 `metadata.timbre_weights[].voice_id` 中出现 `omnimux_*` 前缀音色时，均严格校验调用方归属。
+
+## 异步长文本请求体（`POST /v1/audio/speech/async`）
+
+支持 JSON 或 `multipart/form-data` 提交：
+
+| 提交方式 | 上限 | 说明 |
+| --- | --- | --- |
+| JSON `text` | 不超过 100000 计费字符 | 拒绝客户端自带 `text_file_id` |
+| Multipart 上传 `.txt` | 不超过 100000 计费字符 | 由网关代传至上游文件存储 |
+| Multipart 上传 `.zip` | 解压后不超过 10 MB、不超过 500 个文件、总计不超过 1000000 计费字符 | 包内文件须统一为 `.txt` 或 `.json`；跳过 `__MACOSX/` 与 `._*` 元数据文件 |
+
+## 响应
+
+### 200
+
+- 同步二进制模式：返回音频字节流及匹配的 `Content-Type`（`audio/mpeg`、`audio/wav`、`audio/flac`、`audio/ogg`、`audio/pcm` 或 `audio/basic`）。
+- 同步 JSON 或 SSE 模式：返回 `data.audio`（`hex` 或 `url`）以及 `extra_info.usage_characters`。
+- 异步轮询（`GET /v1/audio/speech/async/{task_id}`）：返回 `task_id`、`model`、`status`、`progress`、`file_id`、`usage_characters`、`audio_format`，完成后附带 `content_url`。
+
+### 400 / 401 / 402 / 403 / 429
+
+- `400`：参数超范围、格式不支持、文本或压缩包超限，或传入客户端 `text_file_id`。
+- `401`：API Key 无效。`402`：余额或订阅额度不足。`403`：调用他人名下 `omnimux_*` 音色。`429`：触发限流。
+
+## 计费与定价
+
+- 计费字符规则：汉字计 2 字符，其余字符计 1 字符；上游返回 `usage_characters` 时按实际返回值结算。
+- 内置基础单价：`minimax-speech-2.8-hd` 为 `$100 / 百万` 计费字符，`minimax-speech-2.8-turbo` 为 `$60 / 百万` 计费字符。实时费率见 [OmniMux 定价目录](https://omnimux.ai/pricing)。
+
+<Panel>
+
+<RequestExample>
+
+```bash cURL（同步 HTTP 合成）
+curl --request POST \
+  --url https://api.omnimux.ai/v1/audio/speech \
+  --header 'Authorization: Bearer sk-...' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "minimax-speech-2.8-hd",
+    "input": "你好，欢迎体验 MiniMax Speech 2.8 语音合成。",
+    "response_format": "mp3",
+    "speed": 1.0,
+    "metadata": {
+      "voice_setting": {
+        "voice_id": "male-qn-qingse",
+        "vol": 1.0,
+        "pitch": 0
+      }
+    }
+  }' \
+  --output speech.mp3
+```
+
+```bash cURL（异步长文本合成）
+curl --request POST \
+  --url https://api.omnimux.ai/v1/audio/speech/async \
+  --header 'Authorization: Bearer sk-...' \
+  --form 'model=minimax-speech-2.8-hd' \
+  --form 'voice_setting={"voice_id":"male-qn-qingse","speed":1.0}' \
+  --form 'audio_setting={"format":"mp3"}' \
+  --form 'file=@chapter1.txt'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```http 200 OK（同步二进制）
+Content-Type: audio/mpeg
+
+<binary audio data>
+```
+
+```json 200 OK（异步轮询）
+{
+  "task_id": "task_01j9x8k2...",
+  "model": "minimax-speech-2.8-hd",
+  "status": "SUCCESS",
+  "progress": "100%",
+  "file_id": 999001,
+  "usage_characters": 12450,
+  "audio_format": "mp3",
+  "content_url": "/v1/audio/speech/async/task_01j9x8k2.../content"
+}
+```
+
+```json 402 Payment Required
+{
+  "error": {
+    "message": "insufficient_quota: Account balance or subscription quota is insufficient for this request.",
+    "type": "insufficient_quota",
+    "code": "insufficient_quota"
+  }
+}
+```
+
+</ResponseExample>
+
+</Panel>

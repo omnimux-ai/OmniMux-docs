@@ -9,6 +9,44 @@ Stay up to date with OmniMux gateway model launches and platform changes. The fu
 
 Pages: [Page 1](/en/updates) · **Page 2** · [Page 3](/en/updates/page-3)
 
+<a id="2026-10-23-wan-video-resolution-tiers"></a>
+
+<Update label="October 23, 2026" tags={["Pricing", "Video"]} rss={{ title: "Wan 3.0: one public ID with resolution-based tiers" }}>
+
+  ## Change
+
+  `wan-3.0` now exposes one public model ID. The tier is not a second model ID and is not chosen by the caller: the gateway selects the tier group from the request's `resolution` (or `size`), so `720p` and `1080p` resolve to the `wan-3.0-720p` and `wan-3.0-1080p` groups respectively.
+
+  Automatic selection applies to both `POST /v1/video/generations` and the console's `POST /pg/video/generations`. An explicit caller choice always wins: the `X-Omnimux-Group` header, a body `group`, or a `model@group` suffix is never overridden by automatic tier selection.
+
+  ## Tiers and prices
+
+  Billed per second, in CNY:
+
+  | Tier | Resolution | Price |
+  | --- | --- | --- |
+  | 720p | `720p` | ¥0.60/second |
+  | 1080p | `1080p` | ¥1.80/second |
+
+  The base anchors the official 1080P list price of ¥1.20/second; the 720p tier is 0.5× and the 1080p tier is 1.5×. The duration envelope is 4–30 seconds, and with a reference video the cap is lower (up to 15 seconds).
+
+  ## Impact
+
+  - Callers send `model: "wan-3.0"` plus a `resolution` (required); no model or group selection is required.
+  - Sizes are classified by their shorter side, so `1280x720` / `720x1280` and `1920x1080` / `1080x1920` cost the same.
+  - The resolution is required: it selects the tier and therefore the channel, so omitting it is rejected (`400`), as is any value other than `720p` / `1080p`.
+  - The public pricing endpoint and the pre-submission quote remain authoritative for any individual request.
+
+  ## Documentation
+
+  - [Wan 3.0 video generation](/en/api-reference/video-series/models/wan-3.0)
+
+  ### Links
+
+  - [Wan 3.0 video generation](/en/api-reference/video-series/models/wan-3.0)
+
+</Update>
+
 <a id="2026-10-23-h3-unoffered-resolution-rejected"></a>
 
 <Update label="October 23, 2026" tags={["Improvements", "Video"]} rss={{ title: "H3 video: unoffered resolution tiers are rejected explicitly" }}>
@@ -1186,27 +1224,6 @@ Pages: [Page 1](/en/updates) · **Page 2** · [Page 3](/en/updates/page-3)
   - [Jina Reader Extractor](/en/api-reference/reader-series/models/jina-reader-v1)
   - [Daily Metrics](/en/api-reference/publishing/analytics/daily-metrics)
   - [Social Seats](/en/api-reference/publishing/seats)
-
-</Update>
-
-<a id="2026-08-16-index-tts-ltx-docs"></a>
-
-<Update label="August 16, 2026" tags={["New models", "Audio", "Video"]} rss={{ title: "Index TTS voice clone plus LTX digital-human contract" }}>
-
-  ## New model
-
-  - **Model ID:** `index-tts`
-  - **Path:** `POST` / `GET` `/v1/video/generations` (GxgenAI task path; result is audio)
-  - **Contract:** `metadata.nodeInfoList` required — node `4/audio` (reference clip) and `7/text` (script)
-
-  ## Docs fix
-
-  - **`ltx-2-3-kj`** is a photo + audio lip-sync model. Prompt-only text-to-video examples were incorrect. Send image node `444` and audio node `1755`.
-
-  ### Links
-
-  - [Index TTS](/en/api-reference/audio-series/models/index-tts)
-  - [LTX digital human](/en/api-reference/video-series/models/ltx-2-3-kj)
 
 </Update>
 

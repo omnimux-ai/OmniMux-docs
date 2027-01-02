@@ -9,6 +9,44 @@ rss: true
 
 分页：[第 1 页](/zh/updates) · **第 2 页** · [第 3 页](/zh/updates/page-3)
 
+<a id="2026-10-23-wan-video-resolution-tiers"></a>
+
+<Update label="2026 年 10 月 23 日" tags={["价格调整", "视频"]} rss={{ title: "Wan 3.0：单一公开 ID + 分辨率即档位" }}>
+
+  ## 变更
+
+  `wan-3.0` 收敛为单一公开模型 ID。档位不再是第二个模型 ID，也不由调用方选择：网关按请求里的 `resolution`（或 `size`）选组，`720p` 与 `1080p` 分别对应 `wan-3.0-720p` 与 `wan-3.0-1080p`。
+
+  自动选组对 `POST /v1/video/generations` 与控制台内的 `POST /pg/video/generations` 都生效。显式选择优先：请求头 `X-Omnimux-Group`、请求体 `group`、或 `model@分组` 后缀由调用方指定时，自动选组不会覆盖。
+
+  ## 档位与价格
+
+  按秒计费，单位为人民币：
+
+  | 档位 | 分辨率 | 价格 |
+  | --- | --- | --- |
+  | 720p | `720p` | ¥0.60/秒 |
+  | 1080p | `1080p` | ¥1.80/秒 |
+
+  基准锚官方 1080P 原价 ¥1.20/秒；720p 档为 0.5 倍、1080p 档为 1.5 倍。时长包络 4–30 秒，带参考视频时上限更低（≤ 15 秒）。
+
+  ## 影响
+
+  - 调用方传 `model: "wan-3.0"` 加 `resolution`（必填）即可，无需选模型或选分组。
+  - 尺寸按较短边归入档位，`1280x720` / `720x1280` 与 `1920x1080` / `1080x1920` 同价。
+  - 分辨率必填：它决定档位、进而决定渠道，因此不传会被拒绝（`400`），`720p` / `1080p` 以外的取值同样被拒绝。
+  - 最终价格以公开定价接口与提交前报价为准。
+
+  ## 文档
+
+  - [Wan 3.0 视频生成](/zh/api-reference/video-series/models/wan-3.0)
+
+  ### 链接
+
+  - [Wan 3.0 视频生成](/zh/api-reference/video-series/models/wan-3.0)
+
+</Update>
+
 <a id="2026-10-23-h3-unoffered-resolution-rejected"></a>
 
 <Update label="2026 年 10 月 23 日" tags={["能力更新", "视频"]} rss={{ title: "H3 视频：未开放分辨率档位改为显式拒绝" }}>
@@ -1186,27 +1224,6 @@ rss: true
   - [Jina Reader 网页提取](/zh/api-reference/reader-series/models/jina-reader-v1)
   - [大盘时序指标](/zh/api-reference/publishing/analytics/daily-metrics)
   - [查询席位](/zh/api-reference/publishing/seats)
-
-</Update>
-
-<a id="2026-08-16-index-tts-ltx-docs"></a>
-
-<Update label="2026 年 8 月 16 日" tags={["新模型", "音频", "视频"]} rss={{ title: "上架 Index TTS 声音克隆，并更正 LTX 数字人合同" }}>
-
-  ## 新模型
-
-  - **模型 ID：** `index-tts`
-  - **路径：** `POST` / `GET` `/v1/video/generations`（GxgenAI 任务路径，产物为音频）
-  - **合同：** 必须传 `metadata.nodeInfoList` — 节点 `4/audio`（参考音）和 `7/text`（文稿）
-
-  ## 文档更正
-
-  - **`ltx-2-3-kj`** 是人设静帧 + 音频对口型，不是文生视频。请传图片节点 `444` 和音频节点 `1755`。
-
-  ### 链接
-
-  - [Index TTS](/zh/api-reference/audio-series/models/index-tts)
-  - [LTX 数字人对口型](/zh/api-reference/video-series/models/ltx-2-3-kj)
 
 </Update>
 

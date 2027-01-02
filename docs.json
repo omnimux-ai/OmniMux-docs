@@ -365,6 +365,16 @@
                       "en/api-reference/audio-series/models/doubao-asr"
                     ],
                     "icon": "audio-lines"
+                  },
+                  {
+                    "group": "MiniMax",
+                    "pages": [
+                      "en/api-reference/audio-series/models/minimax-asr",
+                      "en/api-reference/audio-series/models/minimax-speech",
+                      "en/api-reference/audio-series/models/minimax-speech-ws",
+                      "en/api-reference/audio-series/models/minimax-voice-library"
+                    ],
+                    "icon": "audio-lines"
                   }
                 ]
               },
@@ -997,6 +1007,16 @@
                     "group": "豆包语音识别",
                     "pages": [
                       "zh/api-reference/audio-series/models/doubao-asr"
+                    ],
+                    "icon": "audio-lines"
+                  },
+                  {
+                    "group": "MiniMax",
+                    "pages": [
+                      "zh/api-reference/audio-series/models/minimax-asr",
+                      "zh/api-reference/audio-series/models/minimax-speech",
+                      "zh/api-reference/audio-series/models/minimax-speech-ws",
+                      "zh/api-reference/audio-series/models/minimax-voice-library"
                     ],
                     "icon": "audio-lines"
                   }

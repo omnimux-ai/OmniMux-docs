@@ -1,0 +1,138 @@
+---
+title: "MiniMax Real-Time WebSocket TTS API"
+sidebarTitle: "MiniMax WebSocket Speech"
+description: "Stream MiniMax Speech 2.8 audio in real time over GET wss://api.omnimux.ai/v1/audio/speech/ws and /v1/audio/speech/ws/bidi with strict quota reservation."
+api: "GET https://api.omnimux.ai/v1/audio/speech/ws"
+---
+
+- Sync turn-by-turn endpoint: `GET wss://api.omnimux.ai/v1/audio/speech/ws`
+- Bidirectional streaming endpoint: `GET wss://api.omnimux.ai/v1/audio/speech/ws/bidi` (adds `task_cancel` support)
+- Supported models: `minimax-speech-2.8-hd`, `minimax-speech-2.8-turbo`, and compatible `speech-*` aliases
+- Strict incremental quota reservation per `task_continue` frame with single-shot settlement and full refund if no audio is delivered
+
+## Identity
+
+| Field | Value |
+| --- | --- |
+| Series | Audio series |
+| Brand | MiniMax |
+| model | `minimax-speech-2.8-hd`, `minimax-speech-2.8-turbo` |
+
+## Endpoints
+
+| Method | URL | Mode |
+| --- | --- | --- |
+| `GET` | `wss://api.omnimux.ai/v1/audio/speech/ws` | Synchronous WebSocket synthesis |
+| `GET` | `wss://api.omnimux.ai/v1/audio/speech/ws/bidi` | Bidirectional streaming synthesis (supports `task_flush` and `task_cancel`) |
+
+## Authorizations
+
+| Name | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `Authorization` | header | string | yes | `Bearer sk-...` (API key) |
+
+## Session Lifecycle & Events
+
+1. Server sends `connected_success` immediately after upgrade.
+2. Client sends `task_start` with `model`, `voice_setting`, `audio_setting`, optional `voice_modify`, and optional `timbre_weights` (up to 4 voices). Any `omnimux_*` voice ID is verified against the caller before dialing upstream.
+3. Server responds with `task_started`.
+4. Client sends one or more `task_continue` frames with `text` (up to 10,000 billable characters per frame). The gateway performs strict incremental reservation before forwarding each frame.
+5. Client optionally sends `task_flush` (both endpoints) or `task_cancel` (`/ws/bidi` only).
+6. Client sends `task_finish`; server replies `task_finished`, settles once, and closes the session.
+
+## Error Codes & Keepalive
+
+| Code | Meaning | Session Behavior |
+| --- | --- | --- |
+| `2204` | `task_continue` exceeds 10,000 billable characters | Soft error; frame skipped while session stays open |
+| `2206` | First event is not `task_start` or duplicate `task_start` | Error event sent and connection closed |
+| `2202` | Invalid JSON, unsupported event, or `task_cancel` on non-bidi endpoint | Rejected without forwarding |
+| `1008` | Insufficient balance, token quota, or wallet debt check failed | Rejected before dispatch and connection closed (no overdraft) |
+
+- Idle timeout: upstream closes idle connections after roughly 120 seconds. Send WebSocket `Ping` frames periodically; the gateway forwards them upstream to refresh the keepalive timer.
+
+## Billing & Pricing
+
+- Same per-character base rates as sync HTTP (`minimax-speech-2.8-hd` `$100 / 1M` billable chars, `minimax-speech-2.8-turbo` `$60 / 1M` billable chars; 2 per Han character, 1 per other character).
+- Settlement runs once on close. If no audio and no upstream usage are produced, reserved quota is fully refunded. Check live rates on [OmniMux Pricing](https://omnimux.ai/pricing).
+
+<Panel>
+
+<RequestExample>
+
+```json task_start
+{
+  "event": "task_start",
+  "model": "minimax-speech-2.8-hd",
+  "voice_setting": {
+    "voice_id": "male-qn-qingse",
+    "speed": 1.0,
+    "vol": 1.0,
+    "pitch": 0
+  },
+  "audio_setting": {
+    "format": "mp3"
+  }
+}
+```
+
+```json task_continue
+{
+  "event": "task_continue",
+  "text": "Hello from real-time WebSocket synthesis."
+}
+```
+
+```json task_finish
+{
+  "event": "task_finish"
+}
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json connected_success
+{
+  "event": "connected_success",
+  "session_id": "sess_01j9x8k2...",
+  "trace_id": "tr_01j9x8k2...",
+  "base_resp": {
+    "status_code": 0,
+    "status_msg": "success"
+  }
+}
+```
+
+```json task_continued
+{
+  "event": "task_continued",
+  "data": {
+    "audio": "<hex-encoded audio chunk>"
+  },
+  "extra_info": {
+    "usage_characters": 41
+  },
+  "is_final": true,
+  "base_resp": {
+    "status_code": 0,
+    "status_msg": "success"
+  }
+}
+```
+
+```json 1008 Insufficient Quota
+{
+  "event": "task_failed",
+  "session_id": "sess_01j9x8k2...",
+  "base_resp": {
+    "status_code": 1008,
+    "status_msg": "insufficient quota"
+  }
+}
+```
+
+</ResponseExample>
+
+</Panel>

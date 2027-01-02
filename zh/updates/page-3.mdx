@@ -9,6 +9,27 @@ rss: true
 
 分页：[第 1 页](/zh/updates) · [第 2 页](/zh/updates/page-2) · **第 3 页**
 
+<a id="2026-08-16-index-tts-ltx-docs"></a>
+
+<Update label="2026 年 8 月 16 日" tags={["新模型", "音频", "视频"]} rss={{ title: "上架 Index TTS 声音克隆，并更正 LTX 数字人合同" }}>
+
+  ## 新模型
+
+  - **模型 ID：** `index-tts`
+  - **路径：** `POST` / `GET` `/v1/video/generations`（GxgenAI 任务路径，产物为音频）
+  - **合同：** 必须传 `metadata.nodeInfoList` — 节点 `4/audio`（参考音）和 `7/text`（文稿）
+
+  ## 文档更正
+
+  - **`ltx-2-3-kj`** 是人设静帧 + 音频对口型，不是文生视频。请传图片节点 `444` 和音频节点 `1755`。
+
+  ### 链接
+
+  - [Index TTS](/zh/api-reference/audio-series/models/index-tts)
+  - [LTX 数字人对口型](/zh/api-reference/video-series/models/ltx-2-3-kj)
+
+</Update>
+
 <a id="2026-08-09-platform-api-updates"></a>
 
 <Update label="2026 年 8 月 9 日" tags={["平台"]} rss={{ title: "API 更新时间线上线" }}>

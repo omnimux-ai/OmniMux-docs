@@ -9,6 +9,34 @@ rss: true
 
 分页：**第 1 页** · [第 2 页](/zh/updates/page-2) · [第 3 页](/zh/updates/page-3)
 
+<a id="2027-01-02-minimax-speech-suite"></a>
+
+<Update label="2027 年 1 月 2 日" tags={["新模型", "音频"]} rss={{ title: "MiniMax 语音全系列上线：ASR、Speech 2.8 同步/异步/实时流式合成与音色克隆设计" }}>
+
+  ## MiniMax 语音全系列
+
+  OmniMux 现已接入 MiniMax 语音全系列能力，覆盖 HTTP、SSE、异步长文本任务、多租户音色管理与实时 WebSocket 流式合成（不含音乐生成）。
+
+  ### 新增模型
+
+  - **语音转文字（`minimax-asr-1.0`）：** `POST /v1/audio/transcriptions` 支持最大 50 MB、最长 500 秒音频文件上传，输出 `json`、`verbose_json`、`srt`、`vtt`、字词或分段时间戳以及 SSE 流式转写（内置基础单价 `$0.38 / 小时`，按每分钟 1000 音频 token 换算）。
+  - **Speech 2.8 语音合成（`minimax-speech-2.8-hd`、`minimax-speech-2.8-turbo`）：** 同步 HTTP 与 SSE 走 `POST /v1/audio/speech`（上限 10000 计费字符，40 种语言，支持 `response_format` 音频编码、`timbre_weights` 混音与 `voice_modify` 调音）；异步长文本与 `.txt`/`.zip` 走 `POST /v1/audio/speech/async`（单文本或单 txt 上限 100000 字符，zip 总计上限 1000000 字符）。内置基础单价 HD `$100 / 百万`、Turbo `$60 / 百万` 计费字符（汉字计 2，其余计 1）。
+  - **实时 WebSocket 语音合成：** `GET wss://api.omnimux.ai/v1/audio/speech/ws` 与 `/v1/audio/speech/ws/bidi`，支持 `task_start` / `task_continue` / `task_flush` / `task_cancel`（仅双向端点） / `task_finish`、Ping 保活转发、严格增量预扣与结束单次结算（未产出音频时全额退款）。
+  - **音色复刻与设计（`minimax-voice-clone`、`minimax-voice-design`）：** 一步上传复刻（`$1.50 / 音色` 加可选试听字符费）与文本描述设计音色（`$3.00 / 音色` 加试听 `$30 / 百万` 字符），在创建时一次性扣费；专属音色（`omnimux_mm_vc_`、`omnimux_mm_vd_`）通过 `GET /v1/audio/voices` 与 `DELETE /v1/audio/voices/{voice_id}` 严格按用户隔离管理。
+
+  ### 兼容性
+
+  - 同步兼容原始模型名别名：`asr-1.0`、`speech-2.8-hd`、`speech-2.8-turbo`、`speech-2.6-hd`、`speech-2.6-turbo`、`speech-02-hd`、`speech-02-turbo`、`speech-01-hd`、`speech-01-turbo`。
+
+  ### 链接
+
+  - [MiniMax 语音识别文档](/zh/api-reference/audio-series/models/minimax-asr)
+  - [MiniMax 同步与异步合成文档](/zh/api-reference/audio-series/models/minimax-speech)
+  - [MiniMax 实时流式合成文档](/zh/api-reference/audio-series/models/minimax-speech-ws)
+  - [MiniMax 音色克隆与设计文档](/zh/api-reference/audio-series/models/minimax-voice-library)
+
+</Update>
+
 <a id="2027-01-02-extended-social-ecommerce-data-apis"></a>
 
 <Update label="2027 年 1 月 2 日" tags={["新模型", "社交数据"]} rss={{ title: "新增 11 个跨平台社媒与电商数据接口（Facebook、Reddit、Threads、Pinterest、Amazon、Shopify、微信公众号）" }}>
@@ -1078,44 +1106,6 @@ rss: true
   ### 链接
 
   - [MiniMax H3 视频专线](/zh/api-reference/video-series/models/minimax-h3-video)
-
-</Update>
-
-<a id="2026-10-23-wan-video-resolution-tiers"></a>
-
-<Update label="2026 年 10 月 23 日" tags={["价格调整", "视频"]} rss={{ title: "Wan 3.0：单一公开 ID + 分辨率即档位" }}>
-
-  ## 变更
-
-  `wan-3.0` 收敛为单一公开模型 ID。档位不再是第二个模型 ID，也不由调用方选择：网关按请求里的 `resolution`（或 `size`）选组，`720p` 与 `1080p` 分别对应 `wan-3.0-720p` 与 `wan-3.0-1080p`。
-
-  自动选组对 `POST /v1/video/generations` 与控制台内的 `POST /pg/video/generations` 都生效。显式选择优先：请求头 `X-Omnimux-Group`、请求体 `group`、或 `model@分组` 后缀由调用方指定时，自动选组不会覆盖。
-
-  ## 档位与价格
-
-  按秒计费，单位为人民币：
-
-  | 档位 | 分辨率 | 价格 |
-  | --- | --- | --- |
-  | 720p | `720p` | ¥0.60/秒 |
-  | 1080p | `1080p` | ¥1.80/秒 |
-
-  基准锚官方 1080P 原价 ¥1.20/秒；720p 档为 0.5 倍、1080p 档为 1.5 倍。时长包络 4–30 秒，带参考视频时上限更低（≤ 15 秒）。
-
-  ## 影响
-
-  - 调用方传 `model: "wan-3.0"` 加 `resolution`（必填）即可，无需选模型或选分组。
-  - 尺寸按较短边归入档位，`1280x720` / `720x1280` 与 `1920x1080` / `1080x1920` 同价。
-  - 分辨率必填：它决定档位、进而决定渠道，因此不传会被拒绝（`400`），`720p` / `1080p` 以外的取值同样被拒绝。
-  - 最终价格以公开定价接口与提交前报价为准。
-
-  ## 文档
-
-  - [Wan 3.0 视频生成](/zh/api-reference/video-series/models/wan-3.0)
-
-  ### 链接
-
-  - [Wan 3.0 视频生成](/zh/api-reference/video-series/models/wan-3.0)
 
 </Update>
 

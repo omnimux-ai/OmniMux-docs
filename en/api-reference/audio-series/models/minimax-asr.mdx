@@ -1,0 +1,118 @@
+---
+title: "MiniMax Speech-to-Text API (minimax-asr-1.0)"
+sidebarTitle: "MiniMax Speech Recognition"
+description: "Call MiniMax ASR 1.0 (minimax-asr-1.0) via POST /v1/audio/transcriptions with multipart upload, word timestamps, SRT/VTT subtitles, and SSE streaming."
+api: "POST https://api.omnimux.ai/v1/audio/transcriptions"
+---
+
+- Endpoint: `POST /v1/audio/transcriptions` (`multipart/form-data`)
+- Models: `minimax-asr-1.0` (compatible alias `asr-1.0`)
+- Supports audio files up to 50 MB and up to 500 seconds in `mp3`, `wav`, `m4a`, `ogg`, `flac`, `aac`, `opus`, `webm`, `amr`, or `mp4`
+- Outputs `json`, `verbose_json`, `srt`, `vtt`, or SSE streaming chunks (`stream=true` with `json` only)
+
+## Identity
+
+| Field | Value |
+| --- | --- |
+| Series | Audio series |
+| Brand | MiniMax |
+| model | `minimax-asr-1.0` |
+
+## Endpoint
+
+| Method | Path |
+| --- | --- |
+| `POST` | `/v1/audio/transcriptions` |
+
+Base URL: `https://api.omnimux.ai`
+
+## Authorizations
+
+| Name | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `Authorization` | header | string | yes | `Bearer sk-...` (API key) |
+
+## Body
+
+Submit `multipart/form-data`:
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | `minimax-asr-1.0` or compatible alias `asr-1.0` |
+| `file` | file | yes | Audio file up to 50 MB and up to 500 seconds (`mp3`, `wav`, `m4a`, `ogg`, `flac`, `aac`, `opus`, `webm`, `amr`, `mp4`) |
+| `language` | string | no | Language hint forwarded via the `language` header (CR/LF control characters are rejected) |
+| `response_format` | string | no | Output format: `json` (default), `verbose_json`, `srt`, or `vtt` |
+| `timestamp_level` | string | no | Timestamp granularity when supported (`word` or `segment`) |
+| `timestamp_granularities[]` | string[] | no | OpenAI-compatible alias mapped to `timestamp_level` (`word` or `segment`) |
+| `stream` | boolean | no | Set `true` for SSE streaming deltas; cannot be combined with `verbose_json`, `srt`, or `vtt` |
+
+## Response
+
+### 200
+
+- `json` (default): JSON object with `text`, `duration`, and `trace_id`.
+- `verbose_json`: structured JSON including timestamps and segment metadata.
+- `srt`: subtitle track (`text/plain; charset=utf-8`).
+- `vtt`: WebVTT subtitle track (`text/vtt; charset=utf-8`).
+- `stream=true`: `text/event-stream` emitting `delta`, `finish`, and final `duration`.
+
+### Error Codes
+
+| Status | Meaning |
+| --- | --- |
+| `400` | Missing or unsupported file, duration over 500 seconds, invalid `language` header, or `stream=true` combined with `verbose_json`, `srt`, or `vtt` |
+| `401` | Invalid or missing API key |
+| `402` | Insufficient balance or subscription quota |
+| `429` | Rate limit exceeded |
+
+## Billing & Pricing
+
+- Billed by audio duration at 1,000 audio tokens per minute (`ceil(duration) / 60 * 1000`).
+- Gateway built-in base rate: `$0.38 / hour` (`$6.333333 / 1M` audio tokens), subject to group multipliers and [OmniMux Pricing](https://omnimux.ai/pricing).
+
+<Panel>
+
+<RequestExample>
+
+```bash cURL
+curl --request POST \
+  --url https://api.omnimux.ai/v1/audio/transcriptions \
+  --header 'Authorization: Bearer sk-...' \
+  --form 'model=minimax-asr-1.0' \
+  --form 'file=@sample.mp3' \
+  --form 'response_format=verbose_json' \
+  --form 'timestamp_granularities[]=word' \
+  --form 'language=en'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200 OK (json)
+{
+  "text": "Welcome to MiniMax speech recognition on OmniMux.",
+  "duration": 60.0,
+  "trace_id": "041f8b2a1c9d4e7f"
+}
+```
+
+```text 200 OK (stream=true)
+data: {"index":0,"delta":"Welcome to ","finish":false}
+
+data: {"index":1,"delta":"","finish":true,"duration":60.0}
+```
+
+```json 402 Payment Required
+{
+  "error": {
+    "message": "insufficient_quota: Account balance or subscription quota is insufficient for this request.",
+    "type": "insufficient_quota",
+    "code": "insufficient_quota"
+  }
+}
+```
+
+</ResponseExample>
+
+</Panel>
