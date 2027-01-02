@@ -9,6 +9,33 @@ rss: true
 
 分页：**第 1 页** · [第 2 页](/zh/updates/page-2) · [第 3 页](/zh/updates/page-3)
 
+<a id="2027-01-02-economy-tier-price-reduction"></a>
+
+<Update label="2027 年 1 月 2 日" tags={["价格调整", "文本", "视频"]} rss={{ title: "DeepSeek Flash 与 Muse Video 2.0 经济档降价" }}>
+
+  ## 经济档价格下调
+
+  以下两个经济档分组下调计费倍率，接口路径、参数与能力保持不变。
+
+  ### DeepSeek Flash（`deepseek-flash`）
+
+  - **`deepseek-flash-economy` 分组倍率：** 由 `0.7` 降至 `0.65`（约下调 7.1%）。
+  - 高峰与空闲时段规则保持不变，具体每百万词元单价以实时定价页为准。
+
+  ### Muse Video 2.0（`muse-video-2-0`）
+
+  - **`muse-video-2-0-eco` 分组倍率：** 由 `0.16` 降至 `0.115`（约下调 28.1%）。
+  - 分组按单价由低到高的顺序保持为 `muse-video-2-0-pool`、`muse-video-2-0-eco`、`muse-video-2-0-plus`、`muse-video-2-0-pro`。
+
+  单次请求以公开定价接口和控制台提交前报价为准。
+
+  ### 链接
+
+  - [DeepSeek 完整参数手册](/zh/api-reference/text-series/deepseek/complete)
+  - [Muse Video 2.0 文档](/zh/api-reference/video-series/models/muse-video-2-0)
+
+</Update>
+
 <a id="2027-01-01-app-outfit-weighted-browse"></a>
 
 <Update label="2027 年 1 月 1 日" tags={["能力更新", "平台"]} rss={{ title: "App 服饰加权随机" }}>
@@ -1081,31 +1108,6 @@ rss: true
   ### 链接
 
   - [MiniMax H3 视频专线](/zh/api-reference/video-series/models/minimax-h3-video)
-
-</Update>
-
-<a id="2026-10-22-desktop-surface-pricing"></a>
-
-<Update label="2026 年 10 月 22 日" tags={["价格调整", "视频"]} rss={{ title: "Seedance 2.5 新增桌面端计费分组" }}>
-
-  ## 桌面端计费分组
-
-  `seedance-2-5` 仍只保留一个公开模型 ID 与一个基准价。桌面端在此基础上新增两个模型专属分组：
-
-  | 分组 | 实际计费价 |
-  | --- | --- |
-  | `desktop-480p` | **¥0.92/秒** |
-  | `desktop-720p` | **¥1.31/秒** |
-
-  - Web 端分组 `seedance-2-5-480p`（¥2.85/秒）与 `seedance-2-5-720p`（¥3.92/秒）不变。
-  - 仍按请求时长按秒计费；每档分辨率固定。
-  - 模型 ID、基准价与上游渠道均未改变，仅分组档位不同。
-
-  任何单次请求的价格以公开 pricing 接口和提交前报价为准。
-
-  ### 链接
-
-  - [Seedance 2.5 接口文档](/zh/api-reference/video-series/models/seedance-2-5)
 
 </Update>
 

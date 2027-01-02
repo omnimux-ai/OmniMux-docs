@@ -2,9 +2,64 @@
   "schema_version": 1,
   "page": 1,
   "page_size": 50,
-  "total": 118,
+  "total": 119,
   "total_pages": 3,
   "items": [
+    {
+      "id": "2027-01-02-economy-tier-price-reduction",
+      "published_at": "2027-01-02",
+      "type": "pricing",
+      "modality": [
+        "text",
+        "video"
+      ],
+      "title": {
+        "en": "Price cuts for DeepSeek Flash and Muse Video 2.0 economy groups",
+        "zh": "DeepSeek Flash 与 Muse Video 2.0 经济档降价"
+      },
+      "summary": {
+        "en": "Reduced group multipliers for `deepseek-flash-economy` (0.7 to 0.65, about 7.1% lower) and `muse-video-2-0-eco` (0.16 to 0.115, about 28.1% lower). Tier order and capabilities remain unchanged.",
+        "zh": "下调 `deepseek-flash-economy`（倍率 0.7 降至 0.65，约降 7.1%）与 `muse-video-2-0-eco`（倍率 0.16 降至 0.115，约降 28.1%）。各档位顺序与接口能力保持不变。"
+      },
+      "models": [
+        "deepseek-flash",
+        "muse-video-2-0"
+      ],
+      "tags": [
+        "pricing",
+        "deepseek-flash",
+        "muse-video-2-0",
+        "text",
+        "video"
+      ],
+      "links": [
+        {
+          "label": {
+            "en": "DeepSeek Complete API Reference",
+            "zh": "DeepSeek 完整参数手册"
+          },
+          "href": {
+            "en": "/en/api-reference/text-series/deepseek/complete",
+            "zh": "/zh/api-reference/text-series/deepseek/complete"
+          }
+        },
+        {
+          "label": {
+            "en": "Muse Video 2.0 Reference",
+            "zh": "Muse Video 2.0 文档"
+          },
+          "href": {
+            "en": "/en/api-reference/video-series/models/muse-video-2-0",
+            "zh": "/zh/api-reference/video-series/models/muse-video-2-0"
+          }
+        }
+      ],
+      "body": {
+        "en": "## Economy tier price reduction\n\nTwo economy routing groups now have lower effective rates with no changes to API endpoints, parameters, or capabilities.\n\n### DeepSeek Flash (`deepseek-flash`)\n\n- **`deepseek-flash-economy` group multiplier:** reduced from `0.7` to `0.65` (about 7.1% lower).\n- Off-peak and peak billing schedules remain unchanged. See the live pricing page for exact per-token rates.\n\n### Muse Video 2.0 (`muse-video-2-0`)\n\n- **`muse-video-2-0-eco` group multiplier:** reduced from `0.16` to `0.115` (about 28.1% lower).\n- Group ordering from lowest to highest unit price remains `muse-video-2-0-pool`, `muse-video-2-0-eco`, `muse-video-2-0-plus`, and `muse-video-2-0-pro`.\n\nThe public pricing endpoint and the pre-submission quote in the console remain the authoritative price for every request.",
+        "zh": "## 经济档价格下调\n\n以下两个经济档分组下调计费倍率，接口路径、参数与能力保持不变。\n\n### DeepSeek Flash（`deepseek-flash`）\n\n- **`deepseek-flash-economy` 分组倍率：** 由 `0.7` 降至 `0.65`（约下调 7.1%）。\n- 高峰与空闲时段规则保持不变，具体每百万词元单价以实时定价页为准。\n\n### Muse Video 2.0（`muse-video-2-0`）\n\n- **`muse-video-2-0-eco` 分组倍率：** 由 `0.16` 降至 `0.115`（约下调 28.1%）。\n- 分组按单价由低到高的顺序保持为 `muse-video-2-0-pool`、`muse-video-2-0-eco`、`muse-video-2-0-plus`、`muse-video-2-0-pro`。\n\n单次请求以公开定价接口和控制台提交前报价为准。"
+      },
+      "schema_version": 1
+    },
     {
       "id": "2027-01-01-app-outfit-weighted-browse",
       "published_at": "2027-01-01",
@@ -2268,47 +2323,6 @@
       "body": {
         "en": "**MiniMax H3 video line** (`minimax-h3-video`) is available again, served by AutoDL ComfyUI workflows.\n\n## Restored\n\n- **Model ID:** `minimax-h3-video`\n- **Contract:** `POST /v1/videos`, polled through `GET /v1/videos/{task_id}` (plugin line: the path differs from the other video series models, and `/v1/video/generations` returns 503)\n- **Tiers:** standard (default, 1.0×), `minimax-h3-video-fast` (0.9×), `minimax-h3-video-pro` (1.15×)\n- **Billing:** 0.025 USD/second (¥0.17/second at FX 6.8); `raw_quota = 0.025 × 500000 × seconds × GroupRatio`\n\n## Capabilities and limits\n\n- One ID selects its endpoint from the request shape: text-to-video, image reference, image + audio, lip sync and first-last frame. When nothing matches it returns 400 instead of silently falling back.\n- The fast and higher-quality tiers serve image reference and image + audio only, capped at 768p.\n- Offered resolutions are 480p / 736p / 768p. 1080p and the higher upstream tiers have no published price and are not offered.\n- Duration is 1–15 seconds (default 5); some shapes cap at 10 or 12 seconds.\n\n## New parameter\n\n- `mode` (`高速模式` / `高质模式`, default `高质模式`): accepted by the nine-image and nine-image-three-audio endpoints added on 2026-10-23.\n\n## Documentation\n\n- [MiniMax H3 video line](/en/api-reference/video-series/models/minimax-h3-video)",
         "zh": "**MiniMax H3 视频专线**（`minimax-h3-video`）恢复上架，由 AutoDL ComfyUI 工作流承载。\n\n## 恢复上架\n\n- **Model ID：** `minimax-h3-video`\n- **接口契约：** `POST /v1/videos`，通过 `GET /v1/videos/{task_id}` 轮询（插件型线路，路径与视频系列其它模型不同；误用 `/v1/video/generations` 会返回 503）\n- **档位：** 标准档（默认，1.0×）、`minimax-h3-video-fast`（0.9×）、`minimax-h3-video-pro`（1.15×）\n- **计费：** 0.025 USD/秒（¥0.17/秒，FX 6.8）；`raw_quota = 0.025 × 500000 × 秒数 × GroupRatio`\n\n## 能力与限制\n\n- 同一 ID 按请求形态自动选端点：文生视频、多图参考、多图多音频、对口型、首尾帧；没有候选时返回 400，不静默降级。\n- 高速档与升级画质档只覆盖多图参考与多图多音频，分辨率上限 768p。\n- 公开分辨率档为 480p / 736p / 768p；1080p 与更高的上游档位没有已发布价格，不开放。\n- 时长 1–15 秒（默认 5 秒），部分形态上限 10 秒或 12 秒。\n\n## 新增参数\n\n- `mode`（`高速模式` / `高质模式`，默认 `高质模式`）：2026-10-23 新增的九图与九图三音端点接受该参数。\n\n## 文档\n\n- [MiniMax H3 视频专线](/zh/api-reference/video-series/models/minimax-h3-video)"
-      },
-      "schema_version": 1
-    },
-    {
-      "id": "2026-10-22-desktop-surface-pricing",
-      "published_at": "2026-10-22",
-      "type": "pricing",
-      "modality": [
-        "video"
-      ],
-      "title": {
-        "en": "Desktop surface pricing groups for Seedance 2.5",
-        "zh": "Seedance 2.5 新增桌面端计费分组"
-      },
-      "summary": {
-        "en": "The desktop surface now prices Seedance 2.5 through two model-specific groups: desktop-480p at ¥0.92/second and desktop-720p at ¥1.31/second. The public model ID, base price and Web groups are unchanged.",
-        "zh": "桌面端现通过两个模型专属分组计费：desktop-480p 为 ¥0.92/秒，desktop-720p 为 ¥1.31/秒。公开模型 ID、基准价与 Web 端分组均不变。"
-      },
-      "models": [
-        "seedance-2-5"
-      ],
-      "tags": [
-        "pricing",
-        "video",
-        "desktop"
-      ],
-      "links": [
-        {
-          "label": {
-            "en": "Seedance 2.5 API Reference",
-            "zh": "Seedance 2.5 接口文档"
-          },
-          "href": {
-            "en": "/en/api-reference/video-series/models/seedance-2-5",
-            "zh": "/zh/api-reference/video-series/models/seedance-2-5"
-          }
-        }
-      ],
-      "body": {
-        "en": "## Desktop surface pricing\n\n`seedance-2-5` keeps one public model ID and one base price. The desktop surface adds two model-specific groups on top of it:\n\n| Group | Effective price |\n| --- | --- |\n| `desktop-480p` | **¥0.92/second** |\n| `desktop-720p` | **¥1.31/second** |\n\n- The Web groups `seedance-2-5-480p` (¥2.85/second) and `seedance-2-5-720p` (¥3.92/second) are unchanged.\n- Billing remains per requested second; resolution is still fixed per tier.\n- The model ID, base price and upstream channels are unchanged; only the group tier differs.\n\nThe public pricing endpoint and the model quote shown before submission remain the authoritative price for any individual request.",
-        "zh": "## 桌面端计费分组\n\n`seedance-2-5` 仍只保留一个公开模型 ID 与一个基准价。桌面端在此基础上新增两个模型专属分组：\n\n| 分组 | 实际计费价 |\n| --- | --- |\n| `desktop-480p` | **¥0.92/秒** |\n| `desktop-720p` | **¥1.31/秒** |\n\n- Web 端分组 `seedance-2-5-480p`（¥2.85/秒）与 `seedance-2-5-720p`（¥3.92/秒）不变。\n- 仍按请求时长按秒计费；每档分辨率固定。\n- 模型 ID、基准价与上游渠道均未改变，仅分组档位不同。\n\n任何单次请求的价格以公开 pricing 接口和提交前报价为准。"
       },
       "schema_version": 1
     }

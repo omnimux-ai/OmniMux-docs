@@ -2,9 +2,50 @@
   "schema_version": 1,
   "page": 2,
   "page_size": 50,
-  "total": 118,
+  "total": 119,
   "total_pages": 3,
   "items": [
+    {
+      "id": "2026-10-22-desktop-surface-pricing",
+      "published_at": "2026-10-22",
+      "type": "pricing",
+      "modality": [
+        "video"
+      ],
+      "title": {
+        "en": "Desktop surface pricing groups for Seedance 2.5",
+        "zh": "Seedance 2.5 新增桌面端计费分组"
+      },
+      "summary": {
+        "en": "The desktop surface now prices Seedance 2.5 through two model-specific groups: desktop-480p at ¥0.92/second and desktop-720p at ¥1.31/second. The public model ID, base price and Web groups are unchanged.",
+        "zh": "桌面端现通过两个模型专属分组计费：desktop-480p 为 ¥0.92/秒，desktop-720p 为 ¥1.31/秒。公开模型 ID、基准价与 Web 端分组均不变。"
+      },
+      "models": [
+        "seedance-2-5"
+      ],
+      "tags": [
+        "pricing",
+        "video",
+        "desktop"
+      ],
+      "links": [
+        {
+          "label": {
+            "en": "Seedance 2.5 API Reference",
+            "zh": "Seedance 2.5 接口文档"
+          },
+          "href": {
+            "en": "/en/api-reference/video-series/models/seedance-2-5",
+            "zh": "/zh/api-reference/video-series/models/seedance-2-5"
+          }
+        }
+      ],
+      "body": {
+        "en": "## Desktop surface pricing\n\n`seedance-2-5` keeps one public model ID and one base price. The desktop surface adds two model-specific groups on top of it:\n\n| Group | Effective price |\n| --- | --- |\n| `desktop-480p` | **¥0.92/second** |\n| `desktop-720p` | **¥1.31/second** |\n\n- The Web groups `seedance-2-5-480p` (¥2.85/second) and `seedance-2-5-720p` (¥3.92/second) are unchanged.\n- Billing remains per requested second; resolution is still fixed per tier.\n- The model ID, base price and upstream channels are unchanged; only the group tier differs.\n\nThe public pricing endpoint and the model quote shown before submission remain the authoritative price for any individual request.",
+        "zh": "## 桌面端计费分组\n\n`seedance-2-5` 仍只保留一个公开模型 ID 与一个基准价。桌面端在此基础上新增两个模型专属分组：\n\n| 分组 | 实际计费价 |\n| --- | --- |\n| `desktop-480p` | **¥0.92/秒** |\n| `desktop-720p` | **¥1.31/秒** |\n\n- Web 端分组 `seedance-2-5-480p`（¥2.85/秒）与 `seedance-2-5-720p`（¥3.92/秒）不变。\n- 仍按请求时长按秒计费；每档分辨率固定。\n- 模型 ID、基准价与上游渠道均未改变，仅分组档位不同。\n\n任何单次请求的价格以公开 pricing 接口和提交前报价为准。"
+      },
+      "schema_version": 1
+    },
     {
       "id": "2026-10-21-gpt-image-seedance-pricing",
       "published_at": "2026-10-21",
@@ -1096,8 +1137,8 @@
         "zh": "DeepSeek Flash（deepseek-flash）正式上线"
       },
       "summary": {
-        "en": "OmniMux lists DeepSeek-V4.1-Flash under its official current id `deepseek-flash`, replacing the retired `deepseek-v4-flash` alias. 1M context, 384K max output, image understanding, tool calling and prompt cache, billed at 60% of the official retail price with matching peak/off-peak rules.",
-        "zh": "OmniMux 以官方现网正式编号 `deepseek-flash` 上线 DeepSeek-V4.1-Flash：1M 上下文、384K 最大输出、图像理解、工具调用与缓存计费；售价为官方零售价的 6 折，并同步官方高峰/空闲峰谷规则。官方已下线的旧编号 deepseek-v4-flash 由本编号承接。"
+        "en": "OmniMux lists DeepSeek-V4.1-Flash under its official current id `deepseek-flash`, replacing the retired `deepseek-v4-flash` alias. 1M context, 384K max output, image understanding, tool calling and prompt cache, launched with a dedicated `deepseek-flash-economy` group following the official peak/off-peak schedule.",
+        "zh": "OmniMux 以官方现网正式编号 `deepseek-flash` 上线 DeepSeek-V4.1-Flash：1M 上下文、384K 最大输出、图像理解、工具调用与缓存计费；同步开放专属分组 `deepseek-flash-economy` 并沿用官方高峰与空闲时段规则，当前售价以实时定价页为准。官方已下线的旧编号 deepseek-v4-flash 由本编号承接。"
       },
       "models": [
         "deepseek-flash"
@@ -1122,8 +1163,8 @@
         }
       ],
       "body": {
-        "en": "## What is new\n\n- **Official current model id**: OmniMux now lists `deepseek-flash` (DeepSeek-V4.1-Flash). The retired ids `deepseek-v4-flash` and `deepseek-v4-flash-vision-exp` remain accepted upstream but are served by this model.\n- **Long context and vision**: 1M token context window, up to 384K output tokens, image understanding, JSON output, tool calls, and both thinking and non-thinking modes.\n- **Prompt cache billing**: cache hits are priced separately at the official cache rate, so repeated long prompts cost far less.\n- **Priced at 60% of official**: the sell price is the official retail list price scaled by the model-specific group (`deepseek-flash-economy`, 0.6) — off-peak input 0.6 CNY / output 2.4 CNY / cache hit 0.012 CNY per 1M tokens, doubling during Beijing-time peak hours (Mon-Fri 09:00-12:00 and 14:00-18:00), exactly as the official schedule does.\n\n## Usage\n\n```json\n{\n  \"model\": \"deepseek-flash\",\n  \"messages\": [{ \"role\": \"user\", \"content\": \"Hello\" }]\n}\n```\n\n## Documentation\n\n- DeepSeek API Reference: `/en/api-reference/text-series/deepseek/complete`",
-        "zh": "## 本次更新\n\n- **官方现网正式编号**：OmniMux 上线 `deepseek-flash`（DeepSeek-V4.1-Flash）。官方已下线的旧编号 `deepseek-v4-flash` 与 `deepseek-v4-flash-vision-exp` 上游仍可受理，但实际由本模型承接。\n- **长上下文与图像理解**：1M 上下文窗口、最大 384K 输出、图像理解、JSON 输出、工具调用，并同时支持思考与非思考模式。\n- **缓存单独计价**：缓存命中按官方缓存价单独计费，长提示词重复调用成本显著更低。\n- **官方 6 折定价**：以官方零售标价为基准，按模型专属分组（`deepseek-flash-economy`，倍率 0.6）折算售价——空闲时段输入 0.6 元、输出 2.4 元、缓存命中 0.012 元每百万词元；北京时间周一至周五 9:00-12:00 与 14:00-18:00 高峰时段按官方规则翻倍。\n\n## 调用方式\n\n```json\n{\n  \"model\": \"deepseek-flash\",\n  \"messages\": [{ \"role\": \"user\", \"content\": \"你好\" }]\n}\n```\n\n## 参考文档\n\n- DeepSeek 完整参数手册：`/zh/api-reference/text-series/deepseek/complete`"
+        "en": "## What is new\n\n- **Official current model id**: OmniMux now lists `deepseek-flash` (DeepSeek-V4.1-Flash). The retired ids `deepseek-v4-flash` and `deepseek-v4-flash-vision-exp` remain accepted upstream but are served by this model.\n- **Long context and vision**: 1M token context window, up to 384K output tokens, image understanding, JSON output, tool calls, and both thinking and non-thinking modes.\n- **Prompt cache billing**: cache hits are priced separately at the official cache rate, so repeated long prompts cost far less.\n- **Economy group and peak/off-peak rules**: served through the dedicated `deepseek-flash-economy` group, following the official Beijing-time peak hours (Mon-Fri 09:00-12:00 and 14:00-18:00, doubled rates). See the live pricing page for current rates.\n\n## Usage\n\n```json\n{\n  \"model\": \"deepseek-flash\",\n  \"messages\": [{ \"role\": \"user\", \"content\": \"Hello\" }]\n}\n```\n\n## Documentation\n\n- DeepSeek API Reference: `/en/api-reference/text-series/deepseek/complete`",
+        "zh": "## 本次更新\n\n- **官方现网正式编号**：OmniMux 上线 `deepseek-flash`（DeepSeek-V4.1-Flash）。官方已下线的旧编号 `deepseek-v4-flash` 与 `deepseek-v4-flash-vision-exp` 上游仍可受理，但实际由本模型承接。\n- **长上下文与图像理解**：1M 上下文窗口、最大 384K 输出、图像理解、JSON 输出、工具调用，并同时支持思考与非思考模式。\n- **缓存单独计价**：缓存命中按官方缓存价单独计费，长提示词重复调用成本显著更低。\n- **专属经济分组与峰谷规则**：通过专属分组 `deepseek-flash-economy` 提供服务，并沿用北京时间周一至周五 9:00-12:00 与 14:00-18:00 高峰时段翻倍规则，当前价格以实时定价页为准。\n\n## 调用方式\n\n```json\n{\n  \"model\": \"deepseek-flash\",\n  \"messages\": [{ \"role\": \"user\", \"content\": \"你好\" }]\n}\n```\n\n## 参考文档\n\n- DeepSeek 完整参数手册：`/zh/api-reference/text-series/deepseek/complete`"
       },
       "schema_version": 1
     },
@@ -2252,55 +2293,6 @@
       "body": {
         "en": "## Social data (read-only)\n\n**Social data** model IDs are available on OmniMux for read-only public profile and content style access. This is **not** social publishing.\n\n### Model IDs\n\n| Platform | IDs |\n| --- | --- |\n| TikTok | `tiktok-user`, `tiktok-posts`, `tiktok-video`, `tiktok-search` |\n| Instagram | `instagram-user`, `instagram-posts`, `instagram-post`, `instagram-search` |\n| X | `x-user`, `x-posts`, `x-tweet`, `x-search` |\n| YouTube | `youtube-user`, `youtube-posts`, `youtube-video`, `youtube-search` |\n\n### Publishing (different surface)\n\nConnect accounts and create posts use **`/api/social/v1/*`** with access token + `New-Api-User`. Do not mix that auth with gateway `sk-` Chat Completions.",
         "zh": "## 社交数据（只读）\n\n**社交数据** 模型 ID 已在 OmniMux 可调用，用于只读的公开资料/内容类访问。**不是** 社媒发布。\n\n### 模型 ID\n\n| 平台 | ID |\n| --- | --- |\n| TikTok | `tiktok-user`、`tiktok-posts`、`tiktok-video`、`tiktok-search` |\n| Instagram | `instagram-user`、`instagram-posts`、`instagram-post`、`instagram-search` |\n| X | `x-user`、`x-posts`、`x-tweet`、`x-search` |\n| YouTube | `youtube-user`、`youtube-posts`、`youtube-video`、`youtube-search` |\n\n### 社媒发布（另一套面）\n\n连接账户与发帖走 **`/api/social/v1/*`**，鉴权为 access token + `New-Api-User`。勿与网关 `sk-` Chat Completions 混用。"
-      },
-      "schema_version": 1
-    },
-    {
-      "id": "2026-08-07-seedance-2-5",
-      "published_at": "2026-08-07",
-      "type": "model_launch",
-      "modality": [
-        "video"
-      ],
-      "title": {
-        "en": "Seedance 2.5 — longer video with multimodal references",
-        "zh": "Seedance 2.5 — 更长视频与多模态参考"
-      },
-      "summary": {
-        "en": "Seedance 2.5 video generation is available on OmniMux.",
-        "zh": "Seedance 2.5 视频生成已在 OmniMux 可调用。"
-      },
-      "models": [
-        "seedance-2-5"
-      ],
-      "tags": [
-        "video"
-      ],
-      "links": [
-        {
-          "label": {
-            "en": "Video task poll",
-            "zh": "视频任务查询"
-          },
-          "href": {
-            "en": "/en/api-reference/tasks/video-task",
-            "zh": "/zh/api-reference/tasks/video-task"
-          }
-        },
-        {
-          "label": {
-            "en": "Pricing",
-            "zh": "定价"
-          },
-          "href": {
-            "en": "/en/api-reference/account/pricing",
-            "zh": "/zh/api-reference/account/pricing"
-          }
-        }
-      ],
-      "body": {
-        "en": "## Seedance 2.5\n\n**Seedance 2.5** is now available on OmniMux for async video generation.\n\n### New model\n\n- **Model ID:** `seedance-2-5`\n- **Create:** `POST /v1/video/generations`\n- **Poll:** `GET /v1/video/generations/{task_id}`\n- **Highlights:** longer single-pass generation and multimodal reference inputs (text / image / video / audio style workflows)\n\nPin the exact ID from live pricing before integrating.",
-        "zh": "## Seedance 2.5\n\n**Seedance 2.5** 现已在 OmniMux 可调用（异步视频生成）。\n\n### 新模型\n\n- **模型 ID：** `seedance-2-5`\n- **创建：** `POST /v1/video/generations`\n- **查询：** `GET /v1/video/generations/{task_id}`\n- **要点：** 更长单次生成，支持多模态参考输入（文本 / 图像 / 视频 / 音频类工作流）\n\n接入前请以线上定价的精确 ID 为准。"
       },
       "schema_version": 1
     }

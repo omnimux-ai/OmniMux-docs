@@ -9,6 +9,31 @@ Stay up to date with OmniMux gateway model launches and platform changes. The fu
 
 Pages: [Page 1](/en/updates) · **Page 2** · [Page 3](/en/updates/page-3)
 
+<a id="2026-10-22-desktop-surface-pricing"></a>
+
+<Update label="October 22, 2026" tags={["Pricing", "Video"]} rss={{ title: "Desktop surface pricing groups for Seedance 2.5" }}>
+
+  ## Desktop surface pricing
+
+  `seedance-2-5` keeps one public model ID and one base price. The desktop surface adds two model-specific groups on top of it:
+
+  | Group | Effective price |
+  | --- | --- |
+  | `desktop-480p` | **¥0.92/second** |
+  | `desktop-720p` | **¥1.31/second** |
+
+  - The Web groups `seedance-2-5-480p` (¥2.85/second) and `seedance-2-5-720p` (¥3.92/second) are unchanged.
+  - Billing remains per requested second; resolution is still fixed per tier.
+  - The model ID, base price and upstream channels are unchanged; only the group tier differs.
+
+  The public pricing endpoint and the model quote shown before submission remain the authoritative price for any individual request.
+
+  ### Links
+
+  - [Seedance 2.5 API Reference](/en/api-reference/video-series/models/seedance-2-5)
+
+</Update>
+
 <a id="2026-10-21-gpt-image-seedance-pricing"></a>
 
 <Update label="October 21, 2026" tags={["Pricing", "Image", "Video"]} rss={{ title: "GPT Image 2.5 and Seedance 2.5 pricing alignment" }}>
@@ -518,7 +543,7 @@ Pages: [Page 1](/en/updates) · **Page 2** · [Page 3](/en/updates/page-3)
   - **Official current model id**: OmniMux now lists `deepseek-flash` (DeepSeek-V4.1-Flash). The retired ids `deepseek-v4-flash` and `deepseek-v4-flash-vision-exp` remain accepted upstream but are served by this model.
   - **Long context and vision**: 1M token context window, up to 384K output tokens, image understanding, JSON output, tool calls, and both thinking and non-thinking modes.
   - **Prompt cache billing**: cache hits are priced separately at the official cache rate, so repeated long prompts cost far less.
-  - **Priced at 60% of official**: the sell price is the official retail list price scaled by the model-specific group (`deepseek-flash-economy`, 0.6) — off-peak input 0.6 CNY / output 2.4 CNY / cache hit 0.012 CNY per 1M tokens, doubling during Beijing-time peak hours (Mon-Fri 09:00-12:00 and 14:00-18:00), exactly as the official schedule does.
+  - **Economy group and peak/off-peak rules**: served through the dedicated `deepseek-flash-economy` group, following the official Beijing-time peak hours (Mon-Fri 09:00-12:00 and 14:00-18:00, doubled rates). See the live pricing page for current rates.
 
   ## Usage
 
@@ -1186,30 +1211,6 @@ Pages: [Page 1](/en/updates) · **Page 2** · [Page 3](/en/updates/page-3)
   - [TikTok user profile](/en/api-reference/social-data/tiktok/user-profile)
   - [X tweet detail](/en/api-reference/social-data/x/tweet-detail)
   - [Create post (publishing)](/en/api-reference/publishing/create-post)
-
-</Update>
-
-<a id="2026-08-07-seedance-2-5"></a>
-
-<Update label="August 7, 2026" tags={["New models", "Video"]} rss={{ title: "Seedance 2.5 — longer video with multimodal references" }}>
-
-  ## Seedance 2.5
-
-  **Seedance 2.5** is now available on OmniMux for async video generation.
-
-  ### New model
-
-  - **Model ID:** `seedance-2-5`
-  - **Create:** `POST /v1/video/generations`
-  - **Poll:** `GET /v1/video/generations/{task_id}`
-  - **Highlights:** longer single-pass generation and multimodal reference inputs (text / image / video / audio style workflows)
-
-  Pin the exact ID from live pricing before integrating.
-
-  ### Links
-
-  - [Video task poll](/en/api-reference/tasks/video-task)
-  - [Pricing](/en/api-reference/account/pricing)
 
 </Update>
 
