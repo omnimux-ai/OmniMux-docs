@@ -9,6 +9,33 @@ Stay up to date with OmniMux gateway model launches and platform changes. The fu
 
 Pages: **Page 1** · [Page 2](/en/updates/page-2) · [Page 3](/en/updates/page-3)
 
+<a id="2027-01-02-economy-tier-price-reduction"></a>
+
+<Update label="January 2, 2027" tags={["Pricing", "Text", "Video"]} rss={{ title: "Price cuts for DeepSeek Flash and Muse Video 2.0 economy groups" }}>
+
+  ## Economy tier price reduction
+
+  Two economy routing groups now have lower effective rates with no changes to API endpoints, parameters, or capabilities.
+
+  ### DeepSeek Flash (`deepseek-flash`)
+
+  - **`deepseek-flash-economy` group multiplier:** reduced from `0.7` to `0.65` (about 7.1% lower).
+  - Off-peak and peak billing schedules remain unchanged. See the live pricing page for exact per-token rates.
+
+  ### Muse Video 2.0 (`muse-video-2-0`)
+
+  - **`muse-video-2-0-eco` group multiplier:** reduced from `0.16` to `0.115` (about 28.1% lower).
+  - Group ordering from lowest to highest unit price remains `muse-video-2-0-pool`, `muse-video-2-0-eco`, `muse-video-2-0-plus`, and `muse-video-2-0-pro`.
+
+  The public pricing endpoint and the pre-submission quote in the console remain the authoritative price for every request.
+
+  ### Links
+
+  - [DeepSeek Complete API Reference](/en/api-reference/text-series/deepseek/complete)
+  - [Muse Video 2.0 Reference](/en/api-reference/video-series/models/muse-video-2-0)
+
+</Update>
+
 <a id="2027-01-01-app-outfit-weighted-browse"></a>
 
 <Update label="January 1, 2027" tags={["Improvements", "Platform"]} rss={{ title: "Weighted Outfit Browsing" }}>
@@ -1081,31 +1108,6 @@ Pages: **Page 1** · [Page 2](/en/updates/page-2) · [Page 3](/en/updates/page-3
   ### Links
 
   - [MiniMax H3 video line](/en/api-reference/video-series/models/minimax-h3-video)
-
-</Update>
-
-<a id="2026-10-22-desktop-surface-pricing"></a>
-
-<Update label="October 22, 2026" tags={["Pricing", "Video"]} rss={{ title: "Desktop surface pricing groups for Seedance 2.5" }}>
-
-  ## Desktop surface pricing
-
-  `seedance-2-5` keeps one public model ID and one base price. The desktop surface adds two model-specific groups on top of it:
-
-  | Group | Effective price |
-  | --- | --- |
-  | `desktop-480p` | **¥0.92/second** |
-  | `desktop-720p` | **¥1.31/second** |
-
-  - The Web groups `seedance-2-5-480p` (¥2.85/second) and `seedance-2-5-720p` (¥3.92/second) are unchanged.
-  - Billing remains per requested second; resolution is still fixed per tier.
-  - The model ID, base price and upstream channels are unchanged; only the group tier differs.
-
-  The public pricing endpoint and the model quote shown before submission remain the authoritative price for any individual request.
-
-  ### Links
-
-  - [Seedance 2.5 API Reference](/en/api-reference/video-series/models/seedance-2-5)
 
 </Update>
 

@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "id": "2027-01-02-economy-tier-price-reduction",
+  "published_at": "2027-01-02",
+  "rank": 0,
+  "type": "pricing",
+  "modality": [
+    "text",
+    "video"
+  ],
+  "title": {
+    "en": "Price cuts for DeepSeek Flash and Muse Video 2.0 economy groups",
+    "zh": "DeepSeek Flash 与 Muse Video 2.0 经济档降价"
+  },
+  "summary": {
+    "en": "Reduced group multipliers for `deepseek-flash-economy` (0.7 to 0.65, about 7.1% lower) and `muse-video-2-0-eco` (0.16 to 0.115, about 28.1% lower). Tier order and capabilities remain unchanged.",
+    "zh": "下调 `deepseek-flash-economy`（倍率 0.7 降至 0.65，约降 7.1%）与 `muse-video-2-0-eco`（倍率 0.16 降至 0.115，约降 28.1%）。各档位顺序与接口能力保持不变。"
+  },
+  "models": [
+    "deepseek-flash",
+    "muse-video-2-0"
+  ],
+  "links": [
+    {
+      "label": {
+        "en": "DeepSeek Complete API Reference",
+        "zh": "DeepSeek 完整参数手册"
+      },
+      "href": {
+        "en": "/en/api-reference/text-series/deepseek/complete",
+        "zh": "/zh/api-reference/text-series/deepseek/complete"
+      }
+    },
+    {
+      "label": {
+        "en": "Muse Video 2.0 Reference",
+        "zh": "Muse Video 2.0 文档"
+      },
+      "href": {
+        "en": "/en/api-reference/video-series/models/muse-video-2-0",
+        "zh": "/zh/api-reference/video-series/models/muse-video-2-0"
+      }
+    }
+  ],
+  "tags": [
+    "pricing",
+    "deepseek-flash",
+    "muse-video-2-0",
+    "text",
+    "video"
+  ],
+  "body": {
+    "en": "## Economy tier price reduction\n\nTwo economy routing groups now have lower effective rates with no changes to API endpoints, parameters, or capabilities.\n\n### DeepSeek Flash (`deepseek-flash`)\n\n- **`deepseek-flash-economy` group multiplier:** reduced from `0.7` to `0.65` (about 7.1% lower).\n- Off-peak and peak billing schedules remain unchanged. See the live pricing page for exact per-token rates.\n\n### Muse Video 2.0 (`muse-video-2-0`)\n\n- **`muse-video-2-0-eco` group multiplier:** reduced from `0.16` to `0.115` (about 28.1% lower).\n- Group ordering from lowest to highest unit price remains `muse-video-2-0-pool`, `muse-video-2-0-eco`, `muse-video-2-0-plus`, and `muse-video-2-0-pro`.\n\nThe public pricing endpoint and the pre-submission quote in the console remain the authoritative price for every request.",
+    "zh": "## 经济档价格下调\n\n以下两个经济档分组下调计费倍率，接口路径、参数与能力保持不变。\n\n### DeepSeek Flash（`deepseek-flash`）\n\n- **`deepseek-flash-economy` 分组倍率：** 由 `0.7` 降至 `0.65`（约下调 7.1%）。\n- 高峰与空闲时段规则保持不变，具体每百万词元单价以实时定价页为准。\n\n### Muse Video 2.0（`muse-video-2-0`）\n\n- **`muse-video-2-0-eco` 分组倍率：** 由 `0.16` 降至 `0.115`（约下调 28.1%）。\n- 分组按单价由低到高的顺序保持为 `muse-video-2-0-pool`、`muse-video-2-0-eco`、`muse-video-2-0-plus`、`muse-video-2-0-pro`。\n\n单次请求以公开定价接口和控制台提交前报价为准。"
+  }
+}
