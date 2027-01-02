@@ -1,0 +1,158 @@
+---
+title: "MiniMax Speech 2.8 Sync & Async TTS API"
+sidebarTitle: "MiniMax Speech 2.8 TTS"
+description: "Call MiniMax Speech 2.8 HD and Turbo via POST /v1/audio/speech (sync HTTP/SSE) and POST /v1/audio/speech/async (long-text and zip archive jobs)."
+api: "POST https://api.omnimux.ai/v1/audio/speech"
+---
+
+- Sync HTTP & SSE endpoint: `POST /v1/audio/speech` (up to 10,000 billable chars)
+- Async long-text endpoints: `POST /v1/audio/speech/async`, `GET /v1/audio/speech/async/{task_id}`, `GET /v1/audio/speech/async/{task_id}/content`
+- Public models: `minimax-speech-2.8-hd` and `minimax-speech-2.8-turbo`, with compatible aliases `speech-2.8-hd`, `speech-2.8-turbo`, `speech-2.6-hd`, `speech-2.6-turbo`, `speech-02-hd`, `speech-02-turbo`, `speech-01-hd`, and `speech-01-turbo`
+- Supports 40 languages, emotion control, word subtitles, voice mixing (`timbre_weights`), and tenant-isolated custom voices (`omnimux_*`)
+
+## Identity
+
+| Field | Value |
+| --- | --- |
+| Series | Audio series |
+| Brand | MiniMax |
+| model | `minimax-speech-2.8-hd`, `minimax-speech-2.8-turbo` |
+
+## Endpoints
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| `POST` | `/v1/audio/speech` | Synchronous HTTP binary audio, JSON carrier, or SSE stream |
+| `POST` | `/v1/audio/speech/async` | Submit long-text JSON, `.txt`, or `.zip` async synthesis job |
+| `GET` | `/v1/audio/speech/async/{task_id}` | Poll caller-owned async synthesis status and `content_url` |
+| `GET` | `/v1/audio/speech/async/{task_id}/content` | Stream completed audio without exposing upstream credentials |
+
+Base URL: `https://api.omnimux.ai`
+
+## Authorizations
+
+| Name | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `Authorization` | header | string | yes | `Bearer sk-...` (API key) |
+
+## Sync Request Body (`POST /v1/audio/speech`)
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | `minimax-speech-2.8-hd`, `minimax-speech-2.8-turbo`, or compatible `speech-*` alias |
+| `input` | string | yes | Text to synthesize, up to 10,000 billable characters (2 per Han character, 1 per other character) |
+| `voice` | string | no | System voice ID, OpenAI alias, or caller-owned `omnimux_*` cloned/designed voice |
+| `response_format` | string | no | Audio codec: `mp3` (default), `pcm`, `flac`, `wav`, `pcmu_raw`, `pcmu_wav`, `opus`, or `json` |
+| `speed` | number | no | Speech speed multiplier in `[0.5, 2.0]`, default `1.0` |
+| `stream` | boolean | no | Set `true` for SSE streaming; explicit `false` overrides `metadata.stream` |
+| `metadata` | object | no | Advanced MiniMax controls detailed below |
+
+### Key `metadata` Controls
+
+- `voice_setting`: `voice_id`, `speed` (`[0.5, 2.0]`), `vol` (`(0, 10]`, conservative minimum `0.01`), `pitch` (`[-12, 12]`), `emotion`.
+- `audio_setting`: `format`, `sample_rate`, `bitrate`, `channel`.
+- `output_format`: response carrier only (`hex` or `url`); audio codec is controlled by `response_format` or `metadata.audio_setting.format`.
+- `text_normalization_mode`, `subtitle_type`, `language_boost`, `pronunciation_dict`.
+- `timbre_weights`: up to 4 voices, each with `weight` in `1..100`.
+- `voice_modify`: `pitch`, `intensity`, and `timbre` in `[-100, 100]`.
+- Ownership check: any `omnimux_*` voice ID in `voice`, `metadata.voice_setting.voice_id`, or `metadata.timbre_weights[].voice_id` is verified fail-closed against the caller.
+
+## Async Long-Text Body (`POST /v1/audio/speech/async`)
+
+Submit JSON or `multipart/form-data`:
+
+| Input Mode | Limit | Notes |
+| --- | --- | --- |
+| JSON `text` | Up to 100,000 billable characters | Client-supplied `text_file_id` is rejected |
+| Multipart `.txt` upload | Up to 100,000 billable characters | Uploaded via gateway to upstream storage |
+| Multipart `.zip` archive | Up to 10 MB uncompressed, up to 500 entries, up to 1,000,000 total billable chars | Entries must share one format (`.txt` or `.json`); `__MACOSX/` and `._*` metadata entries are skipped |
+
+## Response
+
+### 200
+
+- Sync binary mode: raw audio bytes with matching `Content-Type` (`audio/mpeg`, `audio/wav`, `audio/flac`, `audio/ogg`, `audio/pcm`, or `audio/basic`).
+- Sync JSON or SSE mode: returns `data.audio` (`hex` or `url`) and `extra_info.usage_characters`.
+- Async poll (`GET /v1/audio/speech/async/{task_id}`): returns `task_id`, `model`, `status`, `progress`, `file_id`, `usage_characters`, `audio_format`, and `content_url` when complete.
+
+### 400 / 401 / 402 / 403 / 429
+
+- `400`: invalid parameter range, unsupported format, oversized text/zip, or client-supplied `text_file_id`.
+- `401`: invalid API key. `402`: insufficient balance or subscription quota. `403`: accessing another user's `omnimux_*` voice. `429`: rate limit exceeded.
+
+## Billing & Pricing
+
+- Billable character rule: 2 per Han character, 1 per other character; settled from upstream `usage_characters` when provided.
+- Built-in base rates: `minimax-speech-2.8-hd` `$100 / 1M` billable chars, `minimax-speech-2.8-turbo` `$60 / 1M` billable chars. Check live rates on [OmniMux Pricing](https://omnimux.ai/pricing).
+
+<Panel>
+
+<RequestExample>
+
+```bash cURL (Sync HTTP TTS)
+curl --request POST \
+  --url https://api.omnimux.ai/v1/audio/speech \
+  --header 'Authorization: Bearer sk-...' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "minimax-speech-2.8-hd",
+    "input": "Welcome to MiniMax Speech 2.8 on OmniMux.",
+    "response_format": "mp3",
+    "speed": 1.0,
+    "metadata": {
+      "voice_setting": {
+        "voice_id": "male-qn-qingse",
+        "vol": 1.0,
+        "pitch": 0
+      }
+    }
+  }' \
+  --output speech.mp3
+```
+
+```bash cURL (Async Long-Text TTS)
+curl --request POST \
+  --url https://api.omnimux.ai/v1/audio/speech/async \
+  --header 'Authorization: Bearer sk-...' \
+  --form 'model=minimax-speech-2.8-hd' \
+  --form 'voice_setting={"voice_id":"male-qn-qingse","speed":1.0}' \
+  --form 'audio_setting={"format":"mp3"}' \
+  --form 'file=@chapter1.txt'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```http 200 OK (Sync binary)
+Content-Type: audio/mpeg
+
+<binary audio data>
+```
+
+```json 200 OK (Async poll)
+{
+  "task_id": "task_01j9x8k2...",
+  "model": "minimax-speech-2.8-hd",
+  "status": "SUCCESS",
+  "progress": "100%",
+  "file_id": 999001,
+  "usage_characters": 12450,
+  "audio_format": "mp3",
+  "content_url": "/v1/audio/speech/async/task_01j9x8k2.../content"
+}
+```
+
+```json 402 Payment Required
+{
+  "error": {
+    "message": "insufficient_quota: Account balance or subscription quota is insufficient for this request.",
+    "type": "insufficient_quota",
+    "code": "insufficient_quota"
+  }
+}
+```
+
+</ResponseExample>
+
+</Panel>

@@ -2,9 +2,52 @@
   "schema_version": 1,
   "page": 2,
   "page_size": 50,
-  "total": 121,
+  "total": 122,
   "total_pages": 3,
   "items": [
+    {
+      "id": "2026-10-23-wan-video-resolution-tiers",
+      "published_at": "2026-10-23",
+      "type": "pricing",
+      "modality": [
+        "video"
+      ],
+      "title": {
+        "en": "Wan 3.0: one public ID with resolution-based tiers",
+        "zh": "Wan 3.0：单一公开 ID + 分辨率即档位"
+      },
+      "summary": {
+        "en": "`wan-3.0` is published as one public model ID. Callers no longer pick a model or a group: the request `resolution` selects the tier — `720p` at ¥0.60/second and `1080p` at ¥1.80/second, billed per second. Duration envelope is 4–30 seconds (up to 15 seconds with a reference video).",
+        "zh": "`wan-3.0` 收敛为单一公开模型 ID：调用方不再选模型或分组，请求里的 `resolution` 决定档位 —— `720p` 为 ¥0.60/秒、`1080p` 为 ¥1.80/秒，按秒计费。时长包络 4–30 秒（带参考视频时上限 15 秒）。"
+      },
+      "models": [
+        "wan-3.0"
+      ],
+      "tags": [
+        "video",
+        "pricing",
+        "resolution",
+        "tiers",
+        "single-id"
+      ],
+      "links": [
+        {
+          "label": {
+            "en": "Wan 3.0 video generation",
+            "zh": "Wan 3.0 视频生成"
+          },
+          "href": {
+            "en": "/en/api-reference/video-series/models/wan-3.0",
+            "zh": "/zh/api-reference/video-series/models/wan-3.0"
+          }
+        }
+      ],
+      "body": {
+        "en": "## Change\n\n`wan-3.0` now exposes one public model ID. The tier is not a second model ID and is not chosen by the caller: the gateway selects the tier group from the request's `resolution` (or `size`), so `720p` and `1080p` resolve to the `wan-3.0-720p` and `wan-3.0-1080p` groups respectively.\n\nAutomatic selection applies to both `POST /v1/video/generations` and the console's `POST /pg/video/generations`. An explicit caller choice always wins: the `X-Omnimux-Group` header, a body `group`, or a `model@group` suffix is never overridden by automatic tier selection.\n\n## Tiers and prices\n\nBilled per second, in CNY:\n\n| Tier | Resolution | Price |\n| --- | --- | --- |\n| 720p | `720p` | ¥0.60/second |\n| 1080p | `1080p` | ¥1.80/second |\n\nThe base anchors the official 1080P list price of ¥1.20/second; the 720p tier is 0.5× and the 1080p tier is 1.5×. The duration envelope is 4–30 seconds, and with a reference video the cap is lower (up to 15 seconds).\n\n## Impact\n\n- Callers send `model: \"wan-3.0\"` plus a `resolution` (required); no model or group selection is required.\n- Sizes are classified by their shorter side, so `1280x720` / `720x1280` and `1920x1080` / `1080x1920` cost the same.\n- The resolution is required: it selects the tier and therefore the channel, so omitting it is rejected (`400`), as is any value other than `720p` / `1080p`.\n- The public pricing endpoint and the pre-submission quote remain authoritative for any individual request.\n\n## Documentation\n\n- [Wan 3.0 video generation](/en/api-reference/video-series/models/wan-3.0)",
+        "zh": "## 变更\n\n`wan-3.0` 收敛为单一公开模型 ID。档位不再是第二个模型 ID，也不由调用方选择：网关按请求里的 `resolution`（或 `size`）选组，`720p` 与 `1080p` 分别对应 `wan-3.0-720p` 与 `wan-3.0-1080p`。\n\n自动选组对 `POST /v1/video/generations` 与控制台内的 `POST /pg/video/generations` 都生效。显式选择优先：请求头 `X-Omnimux-Group`、请求体 `group`、或 `model@分组` 后缀由调用方指定时，自动选组不会覆盖。\n\n## 档位与价格\n\n按秒计费，单位为人民币：\n\n| 档位 | 分辨率 | 价格 |\n| --- | --- | --- |\n| 720p | `720p` | ¥0.60/秒 |\n| 1080p | `1080p` | ¥1.80/秒 |\n\n基准锚官方 1080P 原价 ¥1.20/秒；720p 档为 0.5 倍、1080p 档为 1.5 倍。时长包络 4–30 秒，带参考视频时上限更低（≤ 15 秒）。\n\n## 影响\n\n- 调用方传 `model: \"wan-3.0\"` 加 `resolution`（必填）即可，无需选模型或选分组。\n- 尺寸按较短边归入档位，`1280x720` / `720x1280` 与 `1920x1080` / `1080x1920` 同价。\n- 分辨率必填：它决定档位、进而决定渠道，因此不传会被拒绝（`400`），`720p` / `1080p` 以外的取值同样被拒绝。\n- 最终价格以公开定价接口与提交前报价为准。\n\n## 文档\n\n- [Wan 3.0 视频生成](/zh/api-reference/video-series/models/wan-3.0)"
+      },
+      "schema_version": 1
+    },
     {
       "id": "2026-10-23-h3-unoffered-resolution-rejected",
       "published_at": "2026-10-23",
@@ -2201,59 +2244,6 @@
       "body": {
         "en": "## Social Analytics & Inbox Suite\n\nOmniMux now exposes 11 RESTful analytics endpoints under `/api/social/v1` for comprehensive audience and engagement intelligence:\n\n- **Analytics:** Daily metrics timeseries, 7x24 weekly best time to post heatmap, posting frequency cadence model, content decay curve, follower growth snapshots, posts performance ranking, and external posts incremental synchronization.\n- **Inbox Analytics:** Message volume trends, response time (TTR) distribution, 7x24 incoming activity heatmap, and source breakdown across connected platforms.\n\n## Jina Reader Relay (`POST /v1/reader`)\n\n- **Model ID:** `jina-reader-v1`\n- **Capability:** URL to clean Markdown / structured JSON text extraction with CSS selectors filtering and output-token billing.\n- **Auth:** Standard gateway Bearer `sk-...` token.\n\n## Social Seats Management (`GET /api/social/v1/seats`)\n\n- Inspects current active connected social accounts, total quota capacity, and vacant seat availability.",
         "zh": "## 社媒分析与私信分析套件\n\nOmniMux 在 `/api/social/v1` 路由组下全新接入 11 个 RESTful 深度数据分析与私信洞察端点：\n\n- **社媒分析（Analytics）：** 宏观大盘时序指标、7×24小时最佳发布时间热力矩阵、发帖频次与互动率相关性模型、内容生命周期衰减曲线、多平台粉丝增长快照、单帖与列表深度指标排行、外部平台存量帖子增量同步。\n- **私信分析（Inbox Analytics）：** 私信与互动消息量时序走势、响应时效（TTR）耗时分布、7×24小时私信时段热力图、跨平台私信渠道来源占比。\n\n## Jina Reader 网页提取中继（`POST /v1/reader`）\n\n- **模型 ID：** `jina-reader-v1`\n- **能力：** 将网页 URL 高效转换为大模型友好的 Markdown 或结构化 JSON 文本，支持 CSS 选择器过滤、图片摘要与按输出 Token 结算。\n- **鉴权：** 标准网关 Bearer `sk-...` 凭据。\n\n## 社媒席位管理（`GET /api/social/v1/seats`）\n\n- 查询当前用户绑定的社媒账号数量、席位配额容量与可用空坑状态。"
-      },
-      "schema_version": 1
-    },
-    {
-      "id": "2026-08-16-index-tts-ltx-docs",
-      "published_at": "2026-08-16",
-      "type": "model_launch",
-      "modality": [
-        "audio",
-        "video"
-      ],
-      "title": {
-        "en": "Index TTS voice clone plus LTX digital-human contract",
-        "zh": "上架 Index TTS 声音克隆，并更正 LTX 数字人合同"
-      },
-      "summary": {
-        "en": "`index-tts` is live for GxgenAI voice clone. `ltx2.3-kj` docs now describe required photo + audio nodeInfoList, not text-to-video.",
-        "zh": "`index-tts` 已上架，用于 GxgenAI 声音克隆。`ltx2.3-kj` 文档改为必填人设图+音频 nodeInfoList，不再写成文生视频。"
-      },
-      "models": [
-        "index-tts",
-        "ltx-2-3-kj"
-      ],
-      "tags": [
-        "audio",
-        "video",
-        "gxgenai"
-      ],
-      "links": [
-        {
-          "label": {
-            "en": "Index TTS",
-            "zh": "Index TTS"
-          },
-          "href": {
-            "en": "/en/api-reference/audio-series/models/index-tts",
-            "zh": "/zh/api-reference/audio-series/models/index-tts"
-          }
-        },
-        {
-          "label": {
-            "en": "LTX digital human",
-            "zh": "LTX 数字人对口型"
-          },
-          "href": {
-            "en": "/en/api-reference/video-series/models/ltx-2-3-kj",
-            "zh": "/zh/api-reference/video-series/models/ltx-2-3-kj"
-          }
-        }
-      ],
-      "body": {
-        "en": "## New model\n\n- **Model ID:** `index-tts`\n- **Path:** `POST` / `GET` `/v1/video/generations` (GxgenAI task path; result is audio)\n- **Contract:** `metadata.nodeInfoList` required — node `4/audio` (reference clip) and `7/text` (script)\n\n## Docs fix\n\n- **`ltx-2-3-kj`** is a photo + audio lip-sync model. Prompt-only text-to-video examples were incorrect. Send image node `444` and audio node `1755`.",
-        "zh": "## 新模型\n\n- **模型 ID：** `index-tts`\n- **路径：** `POST` / `GET` `/v1/video/generations`（GxgenAI 任务路径，产物为音频）\n- **合同：** 必须传 `metadata.nodeInfoList` — 节点 `4/audio`（参考音）和 `7/text`（文稿）\n\n## 文档更正\n\n- **`ltx-2-3-kj`** 是人设静帧 + 音频对口型，不是文生视频。请传图片节点 `444` 和音频节点 `1755`。"
       },
       "schema_version": 1
     }

@@ -1,0 +1,139 @@
+---
+title: "MiniMax Voice Clone, Design & Management API"
+sidebarTitle: "MiniMax Voice Clone & Design"
+description: "Create tenant-isolated cloned or designed MiniMax voices, list system and caller-owned custom voices, and delete custom voices safely."
+api: "POST https://api.omnimux.ai/v1/audio/voices/clone"
+---
+
+- Voice Clone (`minimax-voice-clone`): `POST /v1/audio/voices/clone` (`multipart/form-data` or JSON base64)
+- Voice Design (`minimax-voice-design`): `POST /v1/audio/voices/design` (JSON prompt description)
+- Voice Management: `GET /v1/audio/voices` and `DELETE /v1/audio/voices/{voice_id}`
+- Strict multi-tenant isolation: cloned voices use the `omnimux_mm_vc_` prefix and designed voices use `omnimux_mm_vd_`; callers can view, synthesize with, or delete only their own custom voices
+
+## Identity
+
+| Field | Value |
+| --- | --- |
+| Series | Audio series |
+| Brand | MiniMax |
+| model | `minimax-voice-clone`, `minimax-voice-design` |
+
+## Endpoints
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| `POST` | `/v1/audio/voices/clone` | Upload sample audio and clone a dedicated voice in one step |
+| `POST` | `/v1/audio/voices/design` | Design a new voice from natural-language description and preview text |
+| `GET` | `/v1/audio/voices` | List system voices and caller-owned custom voices |
+| `DELETE` | `/v1/audio/voices/{voice_id}` | Delete a caller-owned custom voice and revoke local ownership |
+
+Base URL: `https://api.omnimux.ai`
+
+## Authorizations
+
+| Name | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `Authorization` | header | string | yes | `Bearer sk-...` (API key) |
+
+## Voice Cloning (`POST /v1/audio/voices/clone`)
+
+Submit `multipart/form-data` (file upload) or JSON (`audio_data` base64 + `format`):
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | `minimax-voice-clone` |
+| `file` / `audio_data` | file \| string | yes | Audio in `mp3`, `m4a`, or `wav`, 10s to 300s, up to 20 MB |
+| `prompt_audio` | file \| string | no | Optional example clip (under 8 seconds) |
+| `text` | string | no | Optional preview synthesis text, up to 1,000 characters |
+| `text_validation` | string | no | Optional transcript text for similarity check, up to 200 characters |
+| `accuracy` | number | no | Similarity threshold in `[0, 1]`, default `0.7` |
+| `need_noise_reduction` | boolean | no | Enable noise reduction, default `false` |
+| `need_volume_normalization` | boolean | no | Enable volume normalization, default `false` |
+| `preview_model` | string | no | TTS model for optional preview synthesis |
+
+- Client-supplied `file_id` and `clone_prompt.prompt_audio` references are rejected.
+
+## Voice Design (`POST /v1/audio/voices/design`)
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | `minimax-voice-design` |
+| `prompt` | string | yes | Natural-language description of the target voice |
+| `preview_text` | string | yes | Preview synthesis text, up to 500 characters |
+| `voice_id` | string | no | Optional custom ID (namespaced under `omnimux_mm_vd_`) |
+
+## Voice Management (`GET` / `DELETE`)
+
+- `GET /v1/audio/voices`: query `voice_type` (`system`, `voice_cloning`, `voice_generation`, or `all`). When querying a single `voice_type`, optional `page_size` (`1..500`) and opaque `cursor` enable pagination. Local-only listing (`voice_cloning` / `voice_generation`) works even when the API key is scoped to clone or design models.
+- `DELETE /v1/audio/voices/{voice_id}`: verifies caller ownership and MiniMax platform scope before deleting upstream; marks the local record deleted so future synthesis fails closed. Foreign or non-MiniMax voice IDs return `403`.
+
+## Billing & Pricing
+
+- **Voice Clone (`minimax-voice-clone`)**: charged upfront at creation at `$1.50 / voice` plus optional preview text (gateway built-in default `$100 / 1M` billable chars). Subsequent TTS calls bill characters only.
+- **Voice Design (`minimax-voice-design`)**: charged upfront at creation at `$3.00 / voice` plus preview text at `$30 / 1M` billable chars. Subsequent TTS calls bill characters only.
+- Check live rates on [OmniMux Pricing](https://omnimux.ai/pricing).
+
+<Panel>
+
+<RequestExample>
+
+```bash cURL (Voice Clone)
+curl --request POST \
+  --url https://api.omnimux.ai/v1/audio/voices/clone \
+  --header 'Authorization: Bearer sk-...' \
+  --form 'model=minimax-voice-clone' \
+  --form 'file=@sample.mp3' \
+  --form 'text=Hello, this is my cloned voice preview.' \
+  --form 'need_noise_reduction=true'
+```
+
+```bash cURL (Voice Design)
+curl --request POST \
+  --url https://api.omnimux.ai/v1/audio/voices/design \
+  --header 'Authorization: Bearer sk-...' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "minimax-voice-design",
+    "prompt": "Warm, calm documentary narrator with clear articulation.",
+    "preview_text": "Welcome to our new series on modern engineering."
+  }'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200 OK (Voice Clone)
+{
+  "voice_id": "omnimux_mm_vc_9a8b7c6d",
+  "demo_audio": "https://cdn.example.com/demo.mp3",
+  "usage_characters": 39
+}
+```
+
+```json 200 OK (Voice List)
+{
+  "system_voice": [
+    { "voice_id": "male-qn-qingse", "voice_name": "Qingse" }
+  ],
+  "voice_cloning": [
+    { "voice_id": "omnimux_mm_vc_9a8b7c6d", "description": [], "created_time": "2027-01-02" }
+  ],
+  "voice_generation": [],
+  "base_resp": { "status_code": 0, "status_msg": "success" }
+}
+```
+
+```json 402 Payment Required
+{
+  "error": {
+    "message": "insufficient_quota: Account balance or subscription quota is insufficient for this request.",
+    "type": "insufficient_quota",
+    "code": "insufficient_quota"
+  }
+}
+```
+
+</ResponseExample>
+
+</Panel>

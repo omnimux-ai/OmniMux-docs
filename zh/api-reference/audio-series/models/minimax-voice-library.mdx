@@ -1,0 +1,139 @@
+---
+title: "MiniMax 音色克隆、设计与管理 API"
+sidebarTitle: "MiniMax 音色克隆与设计"
+description: "创建多租户隔离的 MiniMax 复刻或设计音色，查询系统音色及本人名下专属音色，并安全删除自定义音色。"
+api: "POST https://api.omnimux.ai/v1/audio/voices/clone"
+---
+
+- 音色复刻（`minimax-voice-clone`）：`POST /v1/audio/voices/clone`（`multipart/form-data` 或 JSON base64）
+- 音色设计（`minimax-voice-design`）：`POST /v1/audio/voices/design`（JSON 文本描述）
+- 音色管理：`GET /v1/audio/voices` 与 `DELETE /v1/audio/voices/{voice_id}`
+- 严格多租户隔离：复刻音色自动使用 `omnimux_mm_vc_` 前缀，设计音色使用 `omnimux_mm_vd_` 前缀；调用方仅能查询、合成与删除本人名下音色
+
+## 身份
+
+| 字段 | 值 |
+| --- | --- |
+| 系列 | 音频系列 |
+| 品牌 | MiniMax |
+| model | `minimax-voice-clone`、`minimax-voice-design` |
+
+## 接口
+
+| 方法 | 路径 | 用途 |
+| --- | --- | --- |
+| `POST` | `/v1/audio/voices/clone` | 一步完成音频上传与专属音色复刻 |
+| `POST` | `/v1/audio/voices/design` | 根据自然语言描述与试听文本设计新音色 |
+| `GET` | `/v1/audio/voices` | 查询系统音色与本人名下自定义音色 |
+| `DELETE` | `/v1/audio/voices/{voice_id}` | 删除本人名下自定义音色并吊销本地归属记录 |
+
+Base URL：`https://api.omnimux.ai`
+
+## 鉴权
+
+| 名称 | 位置 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- | --- |
+| `Authorization` | header | string | 是 | `Bearer sk-...`（API Key） |
+
+## 音色复刻（`POST /v1/audio/voices/clone`）
+
+支持 `multipart/form-data` 上传文件或 JSON（`audio_data` base64 + `format`）：
+
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `model` | string | 是 | `minimax-voice-clone` |
+| `file` / `audio_data` | file \| string | 是 | `mp3`、`m4a` 或 `wav` 音频，时长 10 秒至 300 秒，大小不超过 20 MB |
+| `prompt_audio` | file \| string | 否 | 可选示例音频（少于 8 秒） |
+| `text` | string | 否 | 可选试听文本，不超过 1000 字符 |
+| `text_validation` | string | 否 | 可选识别校验文本，不超过 200 字符 |
+| `accuracy` | number | 否 | 相似度阈值 `[0, 1]`，默认 `0.7` |
+| `need_noise_reduction` | boolean | 否 | 是否开启降噪，默认 `false` |
+| `need_volume_normalization` | boolean | 否 | 是否开启音量归一化，默认 `false` |
+| `preview_model` | string | 否 | 可选试听合成使用的 TTS 模型 |
+
+- 拒绝客户端自带的 `file_id` 与 `clone_prompt.prompt_audio` 引用。
+
+## 音色设计（`POST /v1/audio/voices/design`）
+
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `model` | string | 是 | `minimax-voice-design` |
+| `prompt` | string | 是 | 目标音色的自然语言描述 |
+| `preview_text` | string | 是 | 试听合成文本，不超过 500 字符 |
+| `voice_id` | string | 否 | 可选自定义 ID（自动冠以 `omnimux_mm_vd_` 命名空间） |
+
+## 音色管理（`GET` / `DELETE`）
+
+- `GET /v1/audio/voices`：参数 `voice_type` 可选 `system`、`voice_cloning`、`voice_generation` 或 `all`。查询单一 `voice_type` 时支持 `page_size`（`1..500`）与游标 `cursor` 分页；仅查本地自有列表（`voice_cloning` / `voice_generation`）时，仅授权克隆或设计模型的密钥也可正常调用。
+- `DELETE /v1/audio/voices/{voice_id}`：先校验调用方归属与 MiniMax 平台归属，再调用上游删除并将本地记录标记为已删除，后续合成请求将拒绝访问；他人或非 MiniMax 音色返回 `403`。
+
+## 计费与定价
+
+- **音色复刻（`minimax-voice-clone`）**：创建时一次性收费 `$1.50 / 音色` 加可选试听字符费（网关内置默认按保守高清档 `$100 / 百万` 计费字符结算）。后续 TTS 合成仅按字符计费。
+- **音色设计（`minimax-voice-design`）**：创建时一次性收费 `$3.00 / 音色` 加试听文本按 `$30 / 百万` 计费字符结算。后续 TTS 合成仅按字符计费。
+- 实时费率见 [OmniMux 定价目录](https://omnimux.ai/pricing)。
+
+<Panel>
+
+<RequestExample>
+
+```bash cURL（音色复刻）
+curl --request POST \
+  --url https://api.omnimux.ai/v1/audio/voices/clone \
+  --header 'Authorization: Bearer sk-...' \
+  --form 'model=minimax-voice-clone' \
+  --form 'file=@sample.mp3' \
+  --form 'text=你好，这是我的专属复刻音色试听。' \
+  --form 'need_noise_reduction=true'
+```
+
+```bash cURL（音色设计）
+curl --request POST \
+  --url https://api.omnimux.ai/v1/audio/voices/design \
+  --header 'Authorization: Bearer sk-...' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "minimax-voice-design",
+    "prompt": "温暖沉稳的纪录片旁白，吐字清晰。",
+    "preview_text": "欢迎来到全新的现代工程系列节目。"
+  }'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200 OK（音色复刻）
+{
+  "voice_id": "omnimux_mm_vc_9a8b7c6d",
+  "demo_audio": "https://cdn.example.com/demo.mp3",
+  "usage_characters": 30
+}
+```
+
+```json 200 OK（音色列表）
+{
+  "system_voice": [
+    { "voice_id": "male-qn-qingse", "voice_name": "Qingse" }
+  ],
+  "voice_cloning": [
+    { "voice_id": "omnimux_mm_vc_9a8b7c6d", "description": [], "created_time": "2027-01-02" }
+  ],
+  "voice_generation": [],
+  "base_resp": { "status_code": 0, "status_msg": "success" }
+}
+```
+
+```json 402 Payment Required
+{
+  "error": {
+    "message": "insufficient_quota: Account balance or subscription quota is insufficient for this request.",
+    "type": "insufficient_quota",
+    "code": "insufficient_quota"
+  }
+}
+```
+
+</ResponseExample>
+
+</Panel>

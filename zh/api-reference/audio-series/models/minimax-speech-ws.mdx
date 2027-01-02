@@ -1,0 +1,138 @@
+---
+title: "MiniMax 实时 WebSocket 语音合成 API"
+sidebarTitle: "MiniMax 实时流式合成"
+description: "通过 GET wss://api.omnimux.ai/v1/audio/speech/ws 与 /v1/audio/speech/ws/bidi 实时流式调用 MiniMax Speech 2.8，支持严格增量预扣与单次结算。"
+api: "GET https://api.omnimux.ai/v1/audio/speech/ws"
+---
+
+- 同步逐句端点：`GET wss://api.omnimux.ai/v1/audio/speech/ws`
+- 双向流式端点：`GET wss://api.omnimux.ai/v1/audio/speech/ws/bidi`（支持 `task_cancel` 取消）
+- 支持模型：`minimax-speech-2.8-hd`、`minimax-speech-2.8-turbo` 及兼容 `speech-*` 别名
+- 每次 `task_continue` 发送前严格执行增量预扣，会话关闭时单次结算，未产出音频时全额退款
+
+## 身份
+
+| 字段 | 值 |
+| --- | --- |
+| 系列 | 音频系列 |
+| 品牌 | MiniMax |
+| model | `minimax-speech-2.8-hd`、`minimax-speech-2.8-turbo` |
+
+## 接口
+
+| 方法 | URL | 模式 |
+| --- | --- | --- |
+| `GET` | `wss://api.omnimux.ai/v1/audio/speech/ws` | 同步 WebSocket 合成 |
+| `GET` | `wss://api.omnimux.ai/v1/audio/speech/ws/bidi` | 双向流式合成（支持 `task_flush` 与 `task_cancel`） |
+
+## 鉴权
+
+| 名称 | 位置 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- | --- |
+| `Authorization` | header | string | 是 | `Bearer sk-...`（API Key） |
+
+## 会话流程与事件
+
+1. 建连成功后，服务端立即返回 `connected_success`。
+2. 客户端发送 `task_start`，携带 `model`、`voice_setting`、`audio_setting`，可选 `voice_modify` 与 `timbre_weights`（最多 4 个音色）；网关在拨号上游前校验 `omnimux_*` 音色归属。
+3. 服务端返回 `task_started`。
+4. 客户端发送一个或多个 `task_continue` 帧携带 `text`（单帧上限 10000 计费字符）；网关在转发前执行严格增量预扣。
+5. 客户端可选发送 `task_flush`（两端点均支持）或 `task_cancel`（仅 `/ws/bidi` 支持）。
+6. 客户端发送 `task_finish`；服务端回复 `task_finished`，完成单次结算并关闭连接。
+
+## 错误码与保活
+
+| 状态码 | 含义 | 会话行为 |
+| --- | --- | --- |
+| `2204` | 单帧 `task_continue` 超过 10000 计费字符 | 软失败，跳过当前帧且保持会话不中断 |
+| `2206` | 首条事件非 `task_start` 或重复发送 `task_start` | 返回错误事件并关闭连接 |
+| `2202` | JSON 非法、事件不支持，或在非双向端点发送 `task_cancel` | 拒绝转发 |
+| `1008` | 账户余额、令牌额度不足或存在欠费 | 转发前拦截并关闭连接（不允许透支） |
+
+- 空闲超时：上游约 120 秒无活动会断开连接。请客户端定期发送 WebSocket `Ping` 帧，网关会自动转发至上游以刷新保活计时。
+
+## 计费与定价
+
+- 与同步 HTTP 采用相同字符基准价（`minimax-speech-2.8-hd` 为 `$100 / 百万` 计费字符，`minimax-speech-2.8-turbo` 为 `$60 / 百万` 计费字符；汉字计 2 字符，其余字符计 1 字符）。
+- 会话结束时单次结算；若未产出任何音频且无上游用量，则全额退还已预扣额度。实时费率见 [OmniMux 定价目录](https://omnimux.ai/pricing)。
+
+<Panel>
+
+<RequestExample>
+
+```json task_start
+{
+  "event": "task_start",
+  "model": "minimax-speech-2.8-hd",
+  "voice_setting": {
+    "voice_id": "male-qn-qingse",
+    "speed": 1.0,
+    "vol": 1.0,
+    "pitch": 0
+  },
+  "audio_setting": {
+    "format": "mp3"
+  }
+}
+```
+
+```json task_continue
+{
+  "event": "task_continue",
+  "text": "你好，这是实时 WebSocket 流式合成测试。"
+}
+```
+
+```json task_finish
+{
+  "event": "task_finish"
+}
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json connected_success
+{
+  "event": "connected_success",
+  "session_id": "sess_01j9x8k2...",
+  "trace_id": "tr_01j9x8k2...",
+  "base_resp": {
+    "status_code": 0,
+    "status_msg": "success"
+  }
+}
+```
+
+```json task_continued
+{
+  "event": "task_continued",
+  "data": {
+    "audio": "<hex-encoded audio chunk>"
+  },
+  "extra_info": {
+    "usage_characters": 34
+  },
+  "is_final": true,
+  "base_resp": {
+    "status_code": 0,
+    "status_msg": "success"
+  }
+}
+```
+
+```json 1008 Insufficient Quota
+{
+  "event": "task_failed",
+  "session_id": "sess_01j9x8k2...",
+  "base_resp": {
+    "status_code": 1008,
+    "status_msg": "insufficient quota"
+  }
+}
+```
+
+</ResponseExample>
+
+</Panel>

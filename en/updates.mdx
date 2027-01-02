@@ -9,6 +9,34 @@ Stay up to date with OmniMux gateway model launches and platform changes. The fu
 
 Pages: **Page 1** · [Page 2](/en/updates/page-2) · [Page 3](/en/updates/page-3)
 
+<a id="2027-01-02-minimax-speech-suite"></a>
+
+<Update label="January 2, 2027" tags={["New models", "Audio"]} rss={{ title: "MiniMax Speech Suite: ASR, Speech 2.8 Sync/Async/WebSocket TTS, Voice Clone & Design" }}>
+
+  ## MiniMax Speech Suite
+
+  OmniMux now integrates the MiniMax Speech model suite across HTTP, SSE, asynchronous jobs, voice lifecycle management, and real-time WebSocket synthesis (music generation excluded).
+
+  ### New models
+
+  - **Speech-to-Text (`minimax-asr-1.0`):** `POST /v1/audio/transcriptions` supporting multipart uploads up to 50 MB and 500 seconds, `json`, `verbose_json`, `srt`, `vtt`, word/segment timestamps, and SSE streaming (built-in base `$0.38 / hour` at 1,000 audio tokens per minute).
+  - **Speech 2.8 TTS (`minimax-speech-2.8-hd`, `minimax-speech-2.8-turbo`):** Sync HTTP/SSE via `POST /v1/audio/speech` (up to 10,000 billable chars, 40 languages, `response_format` audio codecs, `timbre_weights`, `voice_modify`), plus async long-text and `.txt`/`.zip` jobs via `POST /v1/audio/speech/async` (up to 100,000 chars per text or `.txt`, up to 1,000,000 chars per `.zip`). Built-in base rates: `$100 / 1M` billable chars (HD) and `$60 / 1M` (Turbo); 2 per Han character, 1 per other character.
+  - **Real-Time WebSocket TTS:** `GET wss://api.omnimux.ai/v1/audio/speech/ws` and `/v1/audio/speech/ws/bidi` with `task_start` / `task_continue` / `task_flush` / `task_cancel` (bidi only) / `task_finish`, Ping keepalive forwarding, strict incremental quota reservation, and single-shot settlement with full refund if no audio is delivered.
+  - **Voice Clone & Design (`minimax-voice-clone`, `minimax-voice-design`):** One-step upload/clone (`$1.50 / voice` + optional preview chars) and text-to-voice design (`$3.00 / voice` + `$30 / 1M` preview chars), billed upfront at creation. Tenant-isolated custom voices (`omnimux_mm_vc_`, `omnimux_mm_vd_`) are managed via `GET /v1/audio/voices` and `DELETE /v1/audio/voices/{voice_id}`.
+
+  ### Compatibility
+
+  - Compatible aliases `asr-1.0`, `speech-2.8-hd`, `speech-2.8-turbo`, `speech-2.6-hd`, `speech-2.6-turbo`, `speech-02-hd`, `speech-02-turbo`, `speech-01-hd`, and `speech-01-turbo` are supported.
+
+  ### Links
+
+  - [MiniMax ASR 1.0 Reference](/en/api-reference/audio-series/models/minimax-asr)
+  - [MiniMax Speech 2.8 Sync & Async Reference](/en/api-reference/audio-series/models/minimax-speech)
+  - [MiniMax WebSocket TTS Reference](/en/api-reference/audio-series/models/minimax-speech-ws)
+  - [MiniMax Voice Clone, Design & Management Reference](/en/api-reference/audio-series/models/minimax-voice-library)
+
+</Update>
+
 <a id="2027-01-02-extended-social-ecommerce-data-apis"></a>
 
 <Update label="January 2, 2027" tags={["New models", "Social data"]} rss={{ title: "11 new social and e-commerce data models (Facebook, Reddit, Threads, Pinterest, Amazon, Shopify, WeChat OA)" }}>
@@ -1078,44 +1106,6 @@ Pages: **Page 1** · [Page 2](/en/updates/page-2) · [Page 3](/en/updates/page-3
   ### Links
 
   - [MiniMax H3 video line](/en/api-reference/video-series/models/minimax-h3-video)
-
-</Update>
-
-<a id="2026-10-23-wan-video-resolution-tiers"></a>
-
-<Update label="October 23, 2026" tags={["Pricing", "Video"]} rss={{ title: "Wan 3.0: one public ID with resolution-based tiers" }}>
-
-  ## Change
-
-  `wan-3.0` now exposes one public model ID. The tier is not a second model ID and is not chosen by the caller: the gateway selects the tier group from the request's `resolution` (or `size`), so `720p` and `1080p` resolve to the `wan-3.0-720p` and `wan-3.0-1080p` groups respectively.
-
-  Automatic selection applies to both `POST /v1/video/generations` and the console's `POST /pg/video/generations`. An explicit caller choice always wins: the `X-Omnimux-Group` header, a body `group`, or a `model@group` suffix is never overridden by automatic tier selection.
-
-  ## Tiers and prices
-
-  Billed per second, in CNY:
-
-  | Tier | Resolution | Price |
-  | --- | --- | --- |
-  | 720p | `720p` | ¥0.60/second |
-  | 1080p | `1080p` | ¥1.80/second |
-
-  The base anchors the official 1080P list price of ¥1.20/second; the 720p tier is 0.5× and the 1080p tier is 1.5×. The duration envelope is 4–30 seconds, and with a reference video the cap is lower (up to 15 seconds).
-
-  ## Impact
-
-  - Callers send `model: "wan-3.0"` plus a `resolution` (required); no model or group selection is required.
-  - Sizes are classified by their shorter side, so `1280x720` / `720x1280` and `1920x1080` / `1080x1920` cost the same.
-  - The resolution is required: it selects the tier and therefore the channel, so omitting it is rejected (`400`), as is any value other than `720p` / `1080p`.
-  - The public pricing endpoint and the pre-submission quote remain authoritative for any individual request.
-
-  ## Documentation
-
-  - [Wan 3.0 video generation](/en/api-reference/video-series/models/wan-3.0)
-
-  ### Links
-
-  - [Wan 3.0 video generation](/en/api-reference/video-series/models/wan-3.0)
 
 </Update>
 
